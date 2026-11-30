@@ -1,9 +1,16 @@
+import type { TechnicalDensity } from "../../../catalog/diagnostics/technical/technical-density.js";
 import type { ContentGapCampaigns } from "../../../catalog/diagnostics/coverage/content-gap-campaigns.js";
 import type { GapPopulation } from "../../../catalog/diagnostics/coverage/content-gap-population.js";
 import type { analyzePreparedSpecificationStage, compareSpecificationStages } from "../../../catalog/diagnostics/coverage/specification-stages.js";
 import { printReportLine } from "../terminal.js";
 
 type Stage = ReturnType<typeof analyzePreparedSpecificationStage>;
+
+export const formatTechnicalBalanceSummary = (balance: TechnicalDensity["balance"]): string => {
+  const { totals, reference } = balance;
+  const { bands, interpretedConcepts } = totals;
+  return `EQUILIBRIO TÉCNICO | referencia orientativa ${reference} conceptos | ${totals.below}/${totals.products} por debajo | ${totals.equal} iguales | ${totals.above} por encima | déficit aritmético ${totals.deficit} no acreditado | media ${interpretedConcepts.mean?.toFixed(2) ?? "n/d"} | bandas 0–5: ${bands.zeroToFive} / 6–11: ${bands.sixToEleven} / 12–17: ${bands.twelveToSeventeen} / 18+: ${bands.eighteenOrMore}`;
+};
 
 export const printTechnicalPreparation = (report: {
   readonly matched: Stage;
@@ -15,6 +22,7 @@ export const printTechnicalPreparation = (report: {
     printReportLine(`${label} | fichas ${population.products} | ready ${population.ready} | review ${population.review} | bajo objetivo ${technicalDensity.target.below} | faltantes al mínimo ${technicalDensity.target.missing}`);
     const richness = technicalDensity.richness.totals;
     printReportLine(`${label} | riqueza mediana ${richness.p50 ?? "n/d"} | alias acreditados ${richness.accreditedRedundancyProducts} fichas | posibles ${richness.possibleRedundancyProducts} | conflictos ${richness.conflictingAliasProducts} | no interpretables ${richness.unresolvedProducts} | cobertura esencial no observada ${richness.essentialUnobservedProducts} fichas | no evaluable ${richness.essentialNotEvaluableProducts}`);
+    printReportLine(`${label} | ${formatTechnicalBalanceSummary(technicalDensity.balance)}`);
     if (specificationImprovements && technicalSemantics && technicalOpportunities) {
       printReportLine(`${label} | avisos orientativos ${specificationImprovements.totals.totalPending} | cobertura ${specificationImprovements.totals.coveragePending} | diferenciación ${specificationImprovements.totals.differentiationPending} | señales semánticas ${technicalSemantics.totals.findings} | oportunidades con pista propia ${technicalOpportunities.totals.sourceEvidence}`);
       const value = technicalOpportunities.value;

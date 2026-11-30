@@ -158,3 +158,58 @@ test("la equivalencia entre metros y milímetros reutiliza la conversión exacta
   assert.deepEqual(report.richness.essentialPriorities.map(({ key, priority, notObserved }) => [key, priority, notObserved]),
     [["capacidad", "P1", 1], ["dimensiones_plataforma", "P1", 1]]);
 });
+
+test("el equilibrio conserva la referencia orientativa y todas las fronteras de planificación", () => {
+  const entries: readonly (readonly [string, ImportCandidate["spec"][string]])[] = [
+    ["Altura de trabajo (mm)", "8000 mm"], ["Altura de plataforma", "6 m"], ["Capacidad de carga (kg)", "230 kg"],
+    ["Capacidad a máxima altura de elevación", "180 kg"], ["Longitud de plataforma", "2 m"], ["Anchura de plataforma", "1 m"],
+    ["Elevación libre disponible", false], ["Distancia al suelo", "0 mm"], ["Peso (kg)", "3500 kg"],
+    ["Potencia del motor", "20 kW"], ["Anchura (mm)", "1500 mm"], ["Longitud (mm)", "3500 mm"], ["Altura (mm)", "2000 mm"],
+    ["Profundidad máxima de excavación", "3000 mm"], ["Potencia del motor de tracción", "12 kW"],
+    ["Potencia del motor de elevación", "12 kW"], ["Dimensiones cesta (mm)", "1,4 x 0,7 m"],
+    ["Dimensiones horquillas (mm)", "1400 x 700 x 50 mm"], ["Velocidad de desplazamiento (km/h)", "15 km/h"]
+  ];
+  const counts = [0, 5, 6, 11, 12, 17, 18, 19];
+  const products = counts.map((count, index) => ({ ...candidate(`limite-${index}`, Object.fromEntries(entries.slice(0, count)), index % 2 ? "otro" : "proveedor"),
+    title: "Plataforma de tijera", category: "Plataformas de tijera" }));
+  const report = analyzeTechnicalDensity(products);
+  const { totals, providers, families, providerFamilies } = report.balance;
+  assert.equal(report.target.minimum, 6);
+  assert.equal(report.balance.reference, 12);
+  assert.deepEqual(report.richness.cases.map(({ interpretedConcepts }) => interpretedConcepts).sort((a, b) => a - b), counts);
+  assert.deepEqual(totals.bands, { zeroToFive: 2, sixToEleven: 2, twelveToSeventeen: 2, eighteenOrMore: 2 });
+  assert.deepEqual([totals.below, totals.equal, totals.above, totals.deficit], [4, 1, 3, 26]);
+  assert.deepEqual(totals.histogram, counts.map((count) => ({ count, products: 1 })));
+  assert.deepEqual(totals.interpretedConcepts, { total: 88, minimum: 0, maximum: 19, mean: 11, p25: 5.75, p50: 11.5, p75: 17.25, p90: 18.3 });
+  assert.equal(totals.essentials.observed + totals.essentials.notObserved + totals.essentials.notEvaluable, 24);
+  assert.equal(providers.length, 2);
+  assert.equal(families.length, 1);
+  assert.equal(providerFamilies.length, 2);
+  for (const cohorts of [providers, families, providerFamilies]) {
+    assert.equal(cohorts.reduce((sum, item) => sum + item.products, 0), totals.products);
+    assert.equal(cohorts.reduce((sum, item) => sum + item.deficit, 0), totals.deficit);
+  }
+  assert.deepEqual(analyzeTechnicalDensity([...products].reverse()).balance, report.balance);
+});
+
+test("el equilibrio distingue claves, conceptos, alias y estados familiares sin inventar esenciales", () => {
+  const products = [
+    { ...candidate("concordante", { Marca: "Marca", "Altura de trabajo (m)": "8 m", "Altura de trabajo (mm)": "8000 mm", "Campo desconocido": "Texto", Peso: "" }), title: "Plataforma de tijera" },
+    { ...candidate("conflicto", { "Altura de trabajo (m)": "8 m", "Altura de trabajo (mm)": "9000 mm", "Ancho de plataforma": "1 kg", "Anchura de plataforma": "1 m" }), title: "Excavadora", category: "Plataformas de tijera" },
+    { ...candidate("sin-criterio", {}), title: "Martillo para miniexcavadora", category: null },
+    candidate("desconocida", {})
+  ];
+  const report = analyzeTechnicalDensity(products);
+  const { totals, families } = report.balance;
+  assert.equal(totals.nonEmptyKeys.total, 8);
+  assert.equal(totals.technicalKeys.total, 6);
+  assert.equal(totals.interpretedConcepts.total, 1);
+  assert.deepEqual(totals.observations, { unresolved: 5, accreditedAliases: 1, possibleAliases: 1, conflictingAliases: 1 });
+  assert.deepEqual(totals.essentials, { observed: 1, notObserved: 2, notEvaluable: 0, productsWithoutCriteria: 3 });
+  assert.deepEqual(families.map(({ familyStatus }) => familyStatus).sort(), ["contradictoria", "desconocida", "identificada", "sin_criterio"]);
+  assert.equal(families.every(({ products, interpretedConcepts }) => products === 1 && interpretedConcepts.p25 === interpretedConcepts.p90), true);
+  const empty = analyzeTechnicalDensity([]).balance;
+  assert.deepEqual(empty.totals.interpretedConcepts, { total: 0, minimum: null, maximum: null, mean: null, p25: null, p50: null, p75: null, p90: null });
+  assert.deepEqual(empty.totals.bands, { zeroToFive: 0, sixToEleven: 0, twelveToSeventeen: 0, eighteenOrMore: 0 });
+  assert.deepEqual([empty.providers, empty.families, empty.providerFamilies, empty.totals.histogram], [[], [], [], []]);
+});

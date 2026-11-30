@@ -1,3 +1,4 @@
+import { formatTechnicalBalanceSummary } from "../../../reporting/audits/technical-preparation-output.js";
 import type { TechnicalDensity } from "../../../../catalog/diagnostics/technical/technical-density.js";
 
 export const formatTechnicalDensityReport = (density: TechnicalDensity, limit: number, detailed = false): readonly string[] => {
@@ -26,5 +27,10 @@ export const formatTechnicalDensityReport = (density: TechnicalDensity, limit: n
   }
   if (detailed) lines.push(`RIQUEZA CRITERIO | ${richness.note}`);
   if (detailed) lines.push(`DENSIDAD CRITERIO | ${density.note} El objetivo de 6 no es un requisito de publicación ni prueba de carencia.`);
+  lines.push(formatTechnicalBalanceSummary(density.balance));
+  if (detailed) {
+    lines.push(`EQUILIBRIO CRITERIO | ${density.balance.note}`);
+    lines.push("EQUILIBRIO DETALLE | claves no vacías, claves técnicas, conceptos, percentiles, frecuencias y cohortes por proveedor, familia y cruce en --json");
+  }
   return lines;
 };

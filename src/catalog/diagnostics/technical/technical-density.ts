@@ -1,3 +1,4 @@
+import { analyzeTechnicalBalance, type TechnicalKeyCounts } from "./technical-balance.js";
 import { analyzeTechnicalRichness } from "./technical-richness.js";
 import { fold } from "../../../preparation/classification/category-utils.js";
 import { normalizedSpecKey, specHasValue } from "../coverage/content-gaps-source.js";
@@ -50,6 +51,7 @@ export type TechnicalDensityModel = {
 
 export type TechnicalDensity = {
   readonly richness: ReturnType<typeof analyzeTechnicalRichness>;
+  readonly balance: ReturnType<typeof analyzeTechnicalBalance>;
   readonly criteria: typeof TECHNICAL_DENSITY_CRITERIA;
   readonly note: string;
   readonly totals: { readonly products: number; readonly sparse: number; readonly medium: number };
@@ -86,13 +88,13 @@ export const analyzeTechnicalDensity = (products: readonly ImportCandidate[]): T
   const targetProviders = new Map<string, { below: number; missing: number }>();
   const providers = new Map<string, { counts: number[]; sparse: number; medium: number }>();
   const models = new Map<string, { providerId: string; brand: string; model: string; products: number; sparse: number; medium: number; examples: string[] }>();
-  const identities = new Set<string>();
+  const keyCounts = new Map<string, TechnicalKeyCounts>();
   for (const product of products) {
     const identity = JSON.stringify([product.providerId, product.reference, product.sourceUrl]);
-    if (identities.has(identity)) throw new Error(`Ficha duplicada en densidad técnica: ${identity}`);
-    identities.add(identity);
+    if (keyCounts.has(identity)) throw new Error(`Ficha duplicada en densidad técnica: ${identity}`);
     const technicalKeys = technicalSpecificationKeys(product.spec);
     const technicalCount = technicalKeys.length;
+    keyCounts.set(identity, { nonEmptyKeys: Object.values(product.spec).filter(specHasValue).length, technicalKeys: technicalCount });
     if (technicalCount < MINIMUM_TECHNICAL_SPECS_TARGET) {
       const missingToTarget = MINIMUM_TECHNICAL_SPECS_TARGET - technicalCount;
       targetCases.push({ providerId: product.providerId, reference: product.reference, url: product.sourceUrl,
@@ -136,8 +138,10 @@ export const analyzeTechnicalDensity = (products: readonly ImportCandidate[]): T
     const group = models.get(key);
     if (group) group.products++;
   }
+  const richness = analyzeTechnicalRichness(products, isTechnicalSpecificationKey);
   return {
-    richness: analyzeTechnicalRichness(products, isTechnicalSpecificationKey),
+    richness,
+    balance: analyzeTechnicalBalance(richness.cases, keyCounts),
     criteria: TECHNICAL_DENSITY_CRITERIA,
     note: "Prioridad editorial exploratoria: alta con 0–2 prestaciones, media con 3 y sin incidencia desde 4; objetivo de mejora en 6. La densidad por sí sola no acredita una carencia. Excluye metadatos de identificación, uso, estado y certificación; requiere comprobación por tipo, modelo y unidad. Sin bloqueo de publicación.",
     totals: { products: products.length, sparse: cases.length, medium: mediumCases.length },

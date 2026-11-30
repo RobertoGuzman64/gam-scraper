@@ -62,7 +62,7 @@ export const observeTechnicalSpecifications = (specs: SpecsMap) => {
   return { count, accepted: accepted.sort(compare), unresolved, aliases };
 };
 
-const percentile = (sorted: readonly number[], proportion: number): number | null => {
+export const percentile = (sorted: readonly number[], proportion: number): number | null => {
   if (!sorted.length) return null;
   const index = (sorted.length - 1) * proportion;
   const lower = sorted[Math.floor(index)]!;
