@@ -1,6 +1,6 @@
 {
-  "startedAt": "2026-11-11T17:01:50.069Z",
-  "endedAt": "2026-11-11T17:02:43.325Z",
+  "startedAt": "2026-12-18T10:18:15.326Z",
+  "endedAt": "2026-12-18T10:23:31.037Z",
   "quality": {
     "status": "complete",
     "reasons": [],
@@ -9,14 +9,14 @@
   "totals": {
     "categories": 1,
     "discoveredProductUrls": 633,
-    "scrapedProductsRaw": 547,
-    "scrapedProductsByCategorySum": 547,
-    "scrapedProducts": 547,
-    "excludedProductUrls": 86,
+    "scrapedProductsRaw": 545,
+    "scrapedProductsByCategorySum": 545,
+    "scrapedProducts": 545,
+    "excludedProductUrls": 88,
     "failures": 0,
     "dedupe": {
       "withinCategories": {
-        "kept": 547,
+        "kept": 545,
         "removed": 0,
         "byReason": {
           "reference": 0,
@@ -25,7 +25,7 @@
         }
       },
       "globalAll": {
-        "kept": 547,
+        "kept": 545,
         "removed": 0,
         "byReason": {
           "reference": 0,
@@ -41,12 +41,12 @@
       "name": "Maquinaria de ocasión",
       "url": "https://www.gomarizrent.com/venta/",
       "discoveredProductUrls": 633,
-      "scrapedProductsRaw": 547,
-      "scrapedProducts": 547,
-      "excludedProductUrls": 86,
+      "scrapedProductsRaw": 545,
+      "scrapedProducts": 545,
+      "excludedProductUrls": 88,
       "failures": 0,
       "dedupe": {
-        "kept": 547,
+        "kept": 545,
         "removed": 0,
         "byReason": {
           "reference": 0,
@@ -57,8 +57,8 @@
     }
   ],
   "artifacts": {
-    "csvSha256": "bf5071a07ef9302fe35cc8897e25abdb207f3592318067672ebb6c768fb56b33",
-    "preparationSha256": "9d05d1166f38aec8c64b3236270a4a83b998a3b2c11610c12e6f781135e46ff7",
-    "catalogSha256": "87e2fc58e39f9f00d7226e623ead5a154f933c3880b8503de2dc1a2375c3901b"
+    "csvSha256": "58defaa2a2b48b47c144b940d81605c632b482d2b06dc5310168c7ddf0b1c614",
+    "preparationSha256": "ee343aa67dd92732a297d1357855eabd55f47bd67bf26979678518524b99da4d",
+    "catalogSha256": "788a6756b24ee90e208f04eb8755209717dfa2ec1561caed441fc1c4fe72d3b4"
   }
 }

@@ -110,7 +110,7 @@ const renderWithBrowser = async (
     await send("activar página", "Page.enable", {}, sessionId);
     await send("activar JavaScript", "Runtime.enable", {}, sessionId);
     await send("activar red", "Network.enable", {}, sessionId);
-    return collectMercaelevaPages({
+    return await collectMercaelevaPages({
       send, sessionId, url, timeoutMs, maxPages, delayMs, navigationTimeoutMs, commandTimeoutMs,
       extractLinks: extractMercaelevaLinks, onState: (state) => { lastState = state; }, onProgress
     });
