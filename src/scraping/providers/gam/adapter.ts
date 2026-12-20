@@ -1,4 +1,5 @@
 import { fetchHtmlResponse } from "../../../infrastructure/network/fetch-html.js";
+import { isGamHostname } from "../../../shared/gam-domain.js";
 import { resolveGamCategoryRedirect } from "./category-redirect.js";
 import type { ScraperProvider } from "../../provider.js";
 import { DEFAULT_CATEGORIES, DEFAULT_OPTIONS } from "./config.js";
@@ -27,7 +28,11 @@ export const gamProvider: ScraperProvider = {
   extractReference,
   discoverCategoryTree,
   resolveCategoryRedirect: async (category, options) => {
-    const response = await fetchHtmlResponse(category.url, { timeoutMs: options.timeoutMs, userAgent: options.userAgent });
-    return resolveGamCategoryRedirect(category.url, response.url, DEFAULT_CATEGORIES);
+    if (!isGamHostname(new URL(category.url).hostname)) return null;
+    const response = await fetchHtmlResponse(category.url, { timeoutMs: options.timeoutMs, userAgent: options.userAgent })
+      .catch((error: unknown) => {
+        throw new Error(`No se pudo leer ninguna página del listado de ${category.key}: 1`, { cause: error });
+      });
+    return resolveGamCategoryRedirect(category.url, response.url || category.url, DEFAULT_CATEGORIES);
   }
 };
