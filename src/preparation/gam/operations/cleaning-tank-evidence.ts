@@ -1,3 +1,4 @@
+import { isGamHostname } from "../../../shared/gam-domain.js";
 import type { ProductRecord, SpecsMap } from "../../../contracts/catalog.js";
 import { identifiedGamMachineModel } from "../measurements/evidence/measured-machine-specs.js";
 
@@ -33,7 +34,7 @@ const verifiedResidualCleaningIdentity = (record: ProductRecord): boolean => {
     const url = new URL(record.url);
     const path = url.pathname.split("/").filter(Boolean);
     const slug = model.toLowerCase().replace(/\s+/g, "-");
-    return url.hostname === "online.gamrentals.com" && !url.search && !url.hash && path.length === 3 &&
+    return isGamHostname(url.hostname) && !url.search && !url.hash && path.length === 3 &&
       path[0] === "es" && path[2]?.startsWith(`${record.reference}-`) === true &&
       path[2]?.endsWith(slug) === true;
   } catch {
@@ -55,7 +56,7 @@ const matchesSourceIdentity = (record: ProductRecord): boolean => {
     const parts = url.pathname.split("/").filter(Boolean);
     const model = record.model?.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
     const slug = parts[2]?.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
-    return url.hostname === "online.gamrentals.com" && parts[0] === "es" &&
+    return isGamHostname(url.hostname) && parts[0] === "es" &&
       parts[2]?.split("-")[0] === record.reference &&
       ["tennant", "fregadoras-industriales-nuevas"].includes(parts[1] ?? "") &&
       Boolean(model && slug?.includes(model));
@@ -108,7 +109,7 @@ const verifiedAdditionalHopperIdentity = (record: ProductRecord): boolean => {
     const parts = url.pathname.split("/").filter(Boolean);
     const compact = (value: string): string => value.toLowerCase().normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
-    return url.hostname === "online.gamrentals.com" && !url.search && !url.hash &&
+    return isGamHostname(url.hostname) && !url.search && !url.hash &&
       parts.length === 3 && parts[0] === "es" &&
       ["tennant", "barredoras-industriales-nuevas", "fregadoras-industriales-nuevas"].includes(parts[1] ?? "") &&
       parts[2]?.startsWith(`${record.reference}-`) === true &&
@@ -136,7 +137,7 @@ const verifiedSweeperIdentity = (record: ProductRecord): boolean => {
     const url = new URL(record.url);
     const parts = url.pathname.split("/").filter(Boolean);
     const compact = (value: string): string => value.toLowerCase().replace(/[^a-z0-9]/g, "");
-    return url.hostname === "online.gamrentals.com" && !url.search && !url.hash && parts.length === 3 &&
+    return isGamHostname(url.hostname) && !url.search && !url.hash && parts.length === 3 &&
       parts[0] === "es" && ["tennant", "barredoras-industriales-nuevas"].includes(parts[1] ?? "") &&
       parts[2]?.startsWith(`${record.reference}-`) === true &&
       compact(parts[2]).includes(compact(record.model ?? ""));

@@ -1,3 +1,4 @@
+import { isGamHostname } from "../../../shared/gam-domain.js";
 import type { ProductRecord, SpecsMap } from "../../../contracts/catalog.js";
 
 const normalize = (value: string): string => value.toLowerCase().normalize("NFD")
@@ -26,7 +27,7 @@ export const recoverGamUsedForkliftFuel = (record: ProductRecord, specs: SpecsMa
   }
   const path = url.pathname.split("/").filter(Boolean);
   const slug = path[2];
-  if (url.hostname !== "online.gamrentals.com" || url.search || url.hash ||
+  if (!isGamHostname(url.hostname) || url.search || url.hash ||
     path.length !== 3 || path[0] !== "es" ||
     path[1] !== "carretillas-elevadoras-glp-segunda-mano" ||
     !slug?.startsWith(`${record.reference}-`) ||

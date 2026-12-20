@@ -3,21 +3,31 @@ import type { CategoryConfig, CategoryScrapeResult, Summary } from "../../../con
 import type { CategoryProgress, ScrapeEvent, ScrapeMessage } from "../../../contracts/progress.js";
 import { LiveStatus, formatDuration } from "../live-status.js";
 import { errorDetail } from "../errors.js";
-import { formatProgressBar, formatStatus, printReportLine } from "../terminal.js";
+import { formatProgressBar, formatStatus, printReportLine, supportsAnimation } from "../terminal.js";
 
 const seconds = (startedAt: string, endedAt: string): string =>
   formatDuration(Math.max(0, Date.parse(endedAt) - Date.parse(startedAt)));
 
 export type { CategoryProgress } from "../../../contracts/progress.js";
 
-export const formatCategoryProgress = (progress: CategoryProgress, spinner: string): string => {
+export const formatCategoryProgress = (
+  progress: CategoryProgress, spinner: string, interactive = true, showElapsed = true
+): string => {
   const prefix = `[${progress.position}/${progress.count}] ${progress.categoryName}`;
   const activity = progress.phase === "listing"
     ? `${progress.listingStage ?? "buscando fichas"} | ${progress.pagesScanned} págs. | ${progress.found} encontradas`
     : `${progress.processed}/${progress.totalProducts} fichas procesadas`;
   const idle = progress.idleSeconds >= 25 ? ` | sin novedades ${formatDuration(progress.idleSeconds * 1000)}` : "";
-  const bar = progress.phase === "products" ? formatProgressBar(progress.processed, progress.totalProducts, 10) : "";
-  return `  ${prefix} | ${spinner} ${activity} | ${formatDuration(progress.elapsedSeconds * 1000)}${bar ? ` | ${bar}` : ""}${idle}`;
+  const bar = progress.phase === "products" && interactive
+    ? formatProgressBar(progress.processed, progress.totalProducts, 10) : "";
+  const phaseSeconds = progress.phaseElapsedSeconds;
+  const rate = progress.phase === "products" && phaseSeconds !== undefined && phaseSeconds >= 10 &&
+    progress.processed >= 2 && progress.totalProducts >= progress.processed && progress.totalProducts > 0
+    ? progress.processed / phaseSeconds : null;
+  const speed = rate !== null ? ` | ${(rate * 60).toFixed(1)} fichas/min` : "";
+  const remaining = rate !== null && rate > 0 && progress.processed < progress.totalProducts
+    ? ` | ETA aprox. ${formatDuration(Math.ceil((progress.totalProducts - progress.processed) / rate) * 1000)}` : "";
+  return `  ${prefix} | ${spinner ? `${spinner} ` : ""}${activity}${showElapsed ? ` | ${formatDuration(progress.elapsedSeconds * 1000)}` : ""}${bar ? ` | ${bar}` : ""}${speed}${remaining}${idle}`;
 };
 
 export const formatRunSummary = (providerId: string, outDir: string, outPrefix: string, summary: Summary, failed: boolean): readonly string[] => {
@@ -58,6 +68,7 @@ export class ScrapeConsole {
   private processed = 0;
   private totalProducts = 0;
   private categoryStartedAt = 0;
+  private productsStartedAt: number | null = null;
   private lastActivityAt = Date.now();
   private lastForwardAt = 0;
   private readonly seenFailures = new Set<string>();
@@ -79,7 +90,7 @@ export class ScrapeConsole {
   }
 
   stage(stage: string, resource?: string): void {
-    this.status.update(`${this.providerId.toUpperCase()} | ${stage}${resource ? ` | ${resource}` : ""}`);
+    this.status.update(`${this.providerId.toUpperCase()} | ${stage}${resource ? ` | ${resource}` : ""}`, true, true);
     this.forward({ type: "stage", stage, ...(resource ? { resource } : {}) });
   }
 
@@ -99,26 +110,29 @@ ${formatStatus("RUN", `${this.providerId.toUpperCase()} | ${total} categorías`)
     this.processed = 0;
     this.totalProducts = 0;
     this.categoryStartedAt = Date.now();
+    this.productsStartedAt = null;
     this.lastActivityAt = this.categoryStartedAt;
     this.lastForwardAt = 0;
     this.seenFailures.clear();
-    this.publish(true);
+    this.publish(true, true);
   }
 
   listingProgress(pages: number, total: number, stage?: string): void {
-    this.pagesScanned += pages;
-    this.found = total;
+    const advanced = pages > 0 || total > this.found;
+    if (Number.isSafeInteger(pages) && pages > 0) this.pagesScanned += pages;
+    if (Number.isSafeInteger(total) && total > this.found) this.found = total;
     if (stage) this.listingStage = stage;
-    this.lastActivityAt = Date.now();
+    if (advanced) this.lastActivityAt = Date.now();
     this.publish(true);
   }
 
   listingDone(total: number): void {
-    this.found = total;
+    this.found = Math.max(this.found, total);
     this.phase = "products";
     this.totalProducts = total;
-    this.lastActivityAt = Date.now();
-    this.publish(true);
+    this.productsStartedAt = Date.now();
+    this.lastActivityAt = this.productsStartedAt;
+    this.publish(true, true);
   }
 
   productDone(done: number, total: number): void {
@@ -140,6 +154,11 @@ ${formatStatus("RUN", `${this.providerId.toUpperCase()} | ${total} categorías`)
   endCategory(result: CategoryScrapeResult): void {
     this.publish(true);
     this.status.stop();
+    if (result.redirectedTo !== undefined) {
+      this.status.log(`  ${formatStatus("PASS", `[${this.position}/${this.count}] ${result.category.name} | redirigida a ${result.redirectedTo} | ${formatDuration(Date.now() - this.categoryStartedAt)}`)}`);
+      this.category = null;
+      return;
+    }
     this.status.log(`  ${formatStatus(result.failures.length ? "WARN" : "PASS", `[${this.position}/${this.count}] ${result.category.name} | ${result.products.length}/${result.discoveredProductUrls} fichas | ${result.exclusions?.length ? `${result.exclusions.length} sin existencias | ` : ""}${result.failures.length} fallos | ${formatDuration(Date.now() - this.categoryStartedAt)}`)}`);
     for (const failure of result.failures) this.failure(result.category.name, failure.url, failure.error);
     this.category = null;
@@ -185,17 +204,19 @@ ${formatStatus("FAIL", `${this.providerId.toUpperCase()} | ${seconds(startedAt, 
       phase: this.phase, pagesScanned: this.pagesScanned, listingStage: this.listingStage,
       found: this.found, processed: this.processed, totalProducts: this.totalProducts,
       elapsedSeconds: Math.floor((now - this.categoryStartedAt) / 1000),
+      ...(this.phase === "products" && this.productsStartedAt !== null
+        ? { phaseElapsedSeconds: Math.floor((now - this.productsStartedAt) / 1000) } : {}),
       idleSeconds: Math.floor((now - this.lastActivityAt) / 1000)
     };
   }
 
-  private publish(immediate: boolean): void {
+  private publish(immediate: boolean, announce = false): void {
     if (!this.category) return;
     const now = Date.now();
     if (!immediate && now - this.lastForwardAt < 250) return;
     this.lastForwardAt = now;
     const progress = this.snapshot(now);
-    this.status.update(`${this.providerId.toUpperCase()} | ${formatCategoryProgress(progress, "").trim()}`);
+    this.status.update(`${this.providerId.toUpperCase()} | ${formatCategoryProgress(progress, "", !this.verbose && supportsAnimation(), false).trim()}`, true, announce);
     this.forward({ type: "progress", progress });
   }
 }

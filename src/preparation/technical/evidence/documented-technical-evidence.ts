@@ -1,3 +1,4 @@
+import { isGamHttpsUrl } from "../../../shared/gam-domain.js";
 import { createHash } from "node:crypto";
 import { matchesTechnicalDocumentVerification } from "../../../contracts/technical-provenance.js";
 import { originalRecordFingerprint } from "../../../catalog/identity-fingerprint.js";
@@ -46,7 +47,7 @@ export const documentedTechnicalReference = (record: ProductRecord, url: string 
   } catch {
     return undefined;
   }
-  const productListing = /^https:\/\/(?:online\.gamrentals\.com|sales\.mercaeleva\.com)\//u.test(url);
+  const productListing = isGamHttpsUrl(url) || /^https:\/\/sales\.mercaeleva\.com\//u.test(url);
   const isOwnListing = url === record.url || productListing && !!record.reference &&
     (record.providerId === "gam" && pathname.split("/").some((segment) => segment.startsWith(`${record.reference}-`)) ||
       record.providerId === "mercaeleva" && pathname.endsWith(`-${record.reference}`));
@@ -124,8 +125,7 @@ const documentedFieldReference = (
     const url = matches[0]!;
     const direct = documentedTechnicalReference(record, url);
     if (direct) return direct;
-    if (record.providerId === "gam" && /^https:\/\/online\.gamrentals\.com\//u.test(url) &&
-      url !== record.url) {
+    if (record.providerId === "gam" && isGamHttpsUrl(url) && url !== record.url) {
       return { scope: "document-reference", document: reviewedCatalogModelIdentity(record, url) ??
         { url, brand: record.brand, model: record.model } };
     }

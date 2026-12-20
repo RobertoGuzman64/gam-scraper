@@ -1,3 +1,4 @@
+import { isGamHttpsUrl } from "../../../../shared/gam-domain.js";
 import { applyDocumentedTechnicalEvidence } from "../../../technical/evidence/documented-technical-evidence.js";
 import type { ProductRecord, SpecsMap } from "../../../../contracts/catalog.js";
 import type { TechnicalRecoveryObservation } from "../../../provenance/technical-recovery-observation.js";
@@ -149,4 +150,4 @@ const documentedUnits: Readonly<Record<string, DocumentedUnit>> = {
 };
 
 export const recoverGamDocumentedMultiUnitLotSpecs = (record: ProductRecord, specs: SpecsMap, observe?: TechnicalRecoveryObservation): SpecsMap =>
-  applyDocumentedTechnicalEvidence(record, specs, documentedUnits, { providerId: "gam", isEligible: (value) => value.url.startsWith("https://online.gamrentals.com/"), exactTitleAndUrl: true }, observe, "src/preparation/gam/technical/models/documented-multi-unit-lot-specs.ts");
+  applyDocumentedTechnicalEvidence(record, specs, documentedUnits, { providerId: "gam", isEligible: (value) => isGamHttpsUrl(value.url), exactTitleAndUrl: true }, observe, "src/preparation/gam/technical/models/documented-multi-unit-lot-specs.ts");

@@ -1,3 +1,4 @@
+import { isGamHostname } from "../../../../shared/gam-domain.js";
 import type { ProductRecord } from "../../../../contracts/catalog.js";
 
 export const normalizedElectricalIdentity = (value: string): string => value.toLowerCase().normalize("NFD")
@@ -17,7 +18,7 @@ export const verifiedGamElectricalIdentity = (record: ProductRecord): boolean =>
   try {
     const url = new URL(record.url);
     const path = url.pathname.split("/").filter(Boolean);
-    return url.hostname === "online.gamrentals.com" && !url.search && !url.hash &&
+    return isGamHostname(url.hostname) && !url.search && !url.hash &&
       path.length === 3 && path[0] === "es" && path[2]?.startsWith(`${record.reference}-`) === true &&
       normalizedElectricalIdentity(path[2] ?? "").includes(model) &&
       (isCleaning || normalizedElectricalIdentity(path[2] ?? "").includes(brand));

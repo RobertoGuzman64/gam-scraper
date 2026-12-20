@@ -1,3 +1,4 @@
+import { isGamHostname } from "../../../shared/gam-domain.js";
 import type { ImportCandidate } from "../../../commercial/legacy-export/contracts.js";
 
 const normalize = (value: string): string => value.trim().toLocaleUpperCase("es");
@@ -9,7 +10,7 @@ export const gamNewForkliftIdentityIssues = (product: ImportCandidate): readonly
   try {
     const url = new URL(product.sourceUrl);
     const parts = url.pathname.split("/").filter(Boolean);
-    if (url.hostname !== "online.gamrentals.com" || parts[0] !== "es" ||
+    if (!isGamHostname(url.hostname) || parts[0] !== "es" ||
       parts.length !== 3 || !parts[2]?.startsWith(`${product.reference}-`)) return [];
     if (parts[1] === "hyster" || parts[1] === "carretillas-elevadoras-electricas-hyster") {
       brand = "HYSTER";

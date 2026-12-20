@@ -1,3 +1,4 @@
+import { GAM_HOSTNAMES } from "../../../../shared/gam-domain.js";
 import type { ProductRecord } from "../../../../contracts/catalog.js";
 import { containsEditorialBrandModel, containsEditorialIdentity } from "../../../editorial/identity/editorial-identity-match.js";
 import { verifiedEditorialUrl } from "../../../editorial/source/editorial-source-url.js";
@@ -22,7 +23,7 @@ export const hasCrossedGamEditorialIdentity = (source: ProductRecord): boolean =
     compact(String(source.specs?.Marca ?? "")) !== compact(brand) ||
     compact(String(source.specs?.Modelo ?? "")) !== compact(model) ||
     [title, summary, general].some((value) => containsEditorialBrandModel(value, brand, model))) return false;
-  const url = verifiedEditorialUrl(source.url, ["online.gamrentals.com"]);
+  const url = verifiedEditorialUrl(source.url, GAM_HOSTNAMES);
   const path = url?.pathname.split("/").filter(Boolean);
   if (path?.length !== 3 || path[0] !== "es" || !path[2]?.startsWith(`${reference}-`)) return false;
   const announced = sourceSummaryIdentity(summary);
@@ -43,14 +44,14 @@ export const hasGamModelTitleDisagreement = (source: ProductRecord): boolean => 
     compact(String(source.specs?.Marca ?? "")) !== compact(brand) ||
     compact(String(source.specs?.Modelo ?? "")) !== compact(model) ||
     !compact(title).includes(compact(brand)) || containsEditorialBrandModel(title, brand, model)) return false;
-  const url = verifiedEditorialUrl(source.url, ["online.gamrentals.com"]);
+  const url = verifiedEditorialUrl(source.url, GAM_HOSTNAMES);
   const path = url?.pathname.split("/").filter(Boolean);
   return Boolean(path?.length === 3 && path[0] === "es" && path[2]?.startsWith(`${source.reference}-`));
 };
 
 export const hasGamCorroboratedModelVariantConflict = (source: ProductRecord): boolean => {
   if (!hasGamModelTitleDisagreement(source)) return false;
-  const url = verifiedEditorialUrl(source.url, ["online.gamrentals.com"]);
+  const url = verifiedEditorialUrl(source.url, GAM_HOSTNAMES);
   const slug = url?.pathname.split("/").filter(Boolean).at(-1) ?? "";
   const brand = source.brand?.trim() ?? "";
   const model = source.model?.trim() ?? "";

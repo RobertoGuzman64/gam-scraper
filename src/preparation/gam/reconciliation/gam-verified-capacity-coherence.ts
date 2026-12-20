@@ -1,3 +1,4 @@
+import { isGamHostname } from "../../../shared/gam-domain.js";
 import type { ProductRecord, SpecsMap } from "../../../contracts/catalog.js";
 import { fold } from "../../classification/attribute-utils.js";
 
@@ -44,7 +45,7 @@ const verifiedUrl = (record: ProductRecord): boolean => {
   try {
     const url = new URL(record.url);
     const parts = url.pathname.split("/").filter(Boolean);
-    return url.protocol === "https:" && url.hostname === "online.gamrentals.com" && !url.search && !url.hash &&
+    return url.protocol === "https:" && isGamHostname(url.hostname) && !url.search && !url.hash &&
       parts.length === 3 && parts[0] === "es" && (parts[2] ?? "").startsWith(`${record.reference}-`);
   } catch {
     return false;

@@ -1,9 +1,10 @@
+import { gamUrl, isGamHostname } from "../../../shared/gam-domain.js";
 import type { ProductRecord } from "../../../contracts/catalog.js";
 
 const gamImageName = (value: string): string | null => {
   try {
     const url = new URL(value);
-    if (url.protocol !== "https:" || url.hostname !== "online.gamrentals.com" || url.search || url.hash) return null;
+    if (url.protocol !== "https:" || !isGamHostname(url.hostname) || url.search || url.hash) return null;
     const match = /^\/\d+-product_main_2x\/([^/]+\.(?:jpe?g|png|webp|avif))$/iu.exec(url.pathname);
     return match?.[1]?.toLowerCase() ?? null;
   } catch {
@@ -12,10 +13,16 @@ const gamImageName = (value: string): string | null => {
 };
 
 const gamImageIdentifier = (value: string): number | null => {
-  const match = /^https:\/\/online\.gamrentals\.com\/(\d+)-product_main_2x\/[^/?#]+\.(?:jpe?g|png|webp|avif)$/iu.exec(value);
-  if (!match) return null;
-  const identifier = Number(match[1]);
-  return Number.isSafeInteger(identifier) ? identifier : null;
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:" || !isGamHostname(url.hostname) || url.search || url.hash) return null;
+    const match = /^\/(\d+)-product_main_2x\/[^/?#]+\.(?:jpe?g|png|webp|avif)$/iu.exec(url.pathname);
+    if (!match) return null;
+    const identifier = Number(match[1]);
+    return Number.isSafeInteger(identifier) ? identifier : null;
+  } catch {
+    return null;
+  }
 };
 
 const hasSeparatedGamMediaGroups = (images: readonly string[]): boolean => {
@@ -176,13 +183,21 @@ const yaleGp80vxCover = "https://online.gamrentals.com/14287-product_main_2x/car
 const unitBathroomCover = "https://online.gamrentals.com/58917-product_main_2x/modulo-bano-unitario.jpg";
 const doubleBathroomCover = "https://online.gamrentals.com/58928-product_main_2x/modulo-bano-doble-wc.jpg";
 
+const sameGamImage = (value: string | undefined, expected: string): boolean => {
+  if (!value) return false;
+  const current = gamUrl(value);
+  const evidence = gamUrl(expected);
+  return current !== null && evidence !== null && !current.search && !current.hash &&
+    current.pathname === evidence.pathname;
+};
+
 export const excludeGamRelatedProductImages = (
   images: readonly string[], source?: ProductRecord
 ): readonly string[] => {
   const own = excludeGamRecognizedSiblingModels(modelSpecificGamImages(selectGamOwnImages(images), source), source);
-  const withoutYale = own[0] === yaleGp80vxCover
-    ? own : own.filter((image) => image !== yaleGp80vxCover);
-  if (withoutYale[0] !== unitBathroomCover ||
+  const withoutYale = sameGamImage(own[0], yaleGp80vxCover)
+    ? own : own.filter((image) => !sameGamImage(image, yaleGp80vxCover));
+  if (!sameGamImage(withoutYale[0], unitBathroomCover) ||
     withoutYale.filter((image) => gamImageName(image) === "modulo-bano-unitario.jpg").length < 5) return withoutYale;
-  return withoutYale.filter((image) => image !== doubleBathroomCover);
+  return withoutYale.filter((image) => !sameGamImage(image, doubleBathroomCover));
 };

@@ -1,3 +1,4 @@
+import { isGamHostname } from "../../shared/gam-domain.js";
 import type { ProductRecord } from "../../contracts/catalog.js";
 import type { ImportCandidate } from "../legacy-export/contracts.js";
 import { fold } from "../../preparation/classification/category-utils.js";
@@ -8,7 +9,7 @@ const sourceRoute = (source: ProductRecord): string | null => {
   try {
     const url = new URL(source.url);
     const segments = url.pathname.split("/").filter(Boolean);
-    if (source.providerId === "gam" && url.hostname === "online.gamrentals.com" && segments[0] === "es") {
+    if (source.providerId === "gam" && isGamHostname(url.hostname) && segments[0] === "es") {
       return segments.at(-2) ?? null;
     }
     if (source.providerId === "gomariz" && ["www.gomarizrent.com", "gomarizrent.com"].includes(url.hostname) &&

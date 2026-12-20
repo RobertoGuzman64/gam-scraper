@@ -1,3 +1,4 @@
+import { isGamHostname, isGamUrlPathPrefix } from "../../../shared/gam-domain.js";
 import type { ProductRecord, SpecsMap } from "../../../contracts/catalog.js";
 import { verifiedGamElectricalIdentity } from "../identity/evidence/electrical-identity-evidence.js";
 
@@ -40,7 +41,7 @@ const verifiedDimension = (record: ProductRecord, key: VerifiedDimension["key"],
   try {
     const url = new URL(record.url);
     const path = url.pathname.split("/").filter(Boolean);
-    return url.hostname === "online.gamrentals.com" && !url.search && !url.hash &&
+    return isGamHostname(url.hostname) && !url.search && !url.hash &&
       path.length === 3 && path[0] === "es" && path[1] === entry.family &&
       path[2]?.startsWith(`${entry.reference}-`) === true ? entry.normalized : null;
   } catch {
@@ -58,7 +59,7 @@ export const reconcileGamSpreadsheetLiftHeight = (record: ProductRecord): Produc
 const isUnverifiedYalePlatformHeight = (record: ProductRecord, value: string): boolean =>
   record.brand?.toUpperCase() === "YALE" && record.model === "MS20XD" &&
   record.specs?.Modelo === "MS20XD" && value === "4.8mm metros" &&
-  record.url.startsWith("https://online.gamrentals.com/es/apiladores-yale/1714-") &&
+  isGamUrlPathPrefix(record.url, "/es/apiladores-yale/1714-") &&
   record.title?.includes("Yale MS20XD") === true;
 
 const isVerifiedYaleOrderPickerPlatform = (record: ProductRecord, value: string): boolean => {
@@ -69,7 +70,7 @@ const isVerifiedYaleOrderPickerPlatform = (record: ProductRecord, value: string)
   try {
     const url = new URL(record.url);
     const parts = url.pathname.split("/").filter(Boolean);
-    return url.hostname === "online.gamrentals.com" && parts[0] === "es" &&
+    return isGamHostname(url.hostname) && parts[0] === "es" &&
       (parts[1] === "recogepedidos-yale" || parts[1] === "yale");
   } catch {
     return false;
@@ -83,7 +84,7 @@ const mislabeledTrailerCaddyVoltage = (record: ProductRecord, specs: SpecsMap): 
   let path: string[];
   try {
     const url = new URL(record.url);
-    if (url.hostname !== "online.gamrentals.com") return null;
+    if (!isGamHostname(url.hostname)) return null;
     path = url.pathname.split("/").filter(Boolean);
   } catch { return null; }
   if (path.length !== 3 || path[0] !== "es" || path[1] !== "bts" ||
@@ -108,7 +109,7 @@ const unusableHysterMeasurement = (record: ProductRecord, key: string, value: un
   try {
     const url = new URL(record.url);
     const path = url.pathname.split("/").filter(Boolean);
-    if (url.hostname !== "online.gamrentals.com" || url.search || url.hash ||
+    if (!isGamHostname(url.hostname) || url.search || url.hash ||
       path.length !== 3 || path[0] !== "es" || !path[2]?.startsWith(`${record.reference}-`)) return false;
     family = path[1] ?? "";
   } catch {

@@ -1,3 +1,4 @@
+import { isGamHostname } from "../../../shared/gam-domain.js";
 import type { ProductRecord } from "../../../contracts/catalog.js";
 
 const normalized = (value: string): string => value.normalize("NFD")
@@ -26,7 +27,7 @@ export const hasGamSourceUnitIdentity = (record: ProductRecord, general: string)
     const url = new URL(record.url);
     const path = url.pathname.split("/").filter(Boolean);
     const slug = path[2];
-    return url.protocol === "https:" && url.hostname === "online.gamrentals.com" &&
+    return url.protocol === "https:" && isGamHostname(url.hostname) &&
       !url.search && !url.hash && path.length === 3 && path[0] === "es" &&
       Boolean(slug?.startsWith(`${record.reference}-`) &&
         normalized(slug).includes(normalized(brand)) &&

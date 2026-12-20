@@ -12,7 +12,7 @@ const isAbortError = (e: unknown): boolean => {
   return e.name === "AbortError" || /aborted/i.test(e.message);
 };
 
-export const fetchHtml = async (url: string, opts: FetchOpts): Promise<string> => {
+export const fetchHtmlResponse = async (url: string, opts: FetchOpts): Promise<{ readonly html: string; readonly url: string }> => {
   const maxAttempts = 4;
 
   for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
@@ -47,7 +47,7 @@ export const fetchHtml = async (url: string, opts: FetchOpts): Promise<string> =
       }
 
       clearTimeout(t);
-      return text;
+      return { html: text, url: res.url };
     } catch (e) {
       clearTimeout(t);
 
@@ -60,3 +60,6 @@ export const fetchHtml = async (url: string, opts: FetchOpts): Promise<string> =
 
   throw new Error(`Failed to fetch: ${url}`);
 };
+
+export const fetchHtml = async (url: string, opts: FetchOpts): Promise<string> =>
+  (await fetchHtmlResponse(url, opts)).html;

@@ -1,3 +1,4 @@
+import { isGamHostname } from "../../../../shared/gam-domain.js";
 import type { ProductRecord } from "../../../../contracts/catalog.js";
 
 const normalized = (value: string): string => value.toLowerCase().normalize("NFD")
@@ -17,7 +18,7 @@ export const verifiedGamSourceVariant = (record: ProductRecord): boolean => {
   try {
     const url = new URL(record.url);
     const parts = url.pathname.split("/").filter(Boolean);
-    return url.hostname === "online.gamrentals.com" && !url.search && !url.hash &&
+    return isGamHostname(url.hostname) && !url.search && !url.hash &&
       parts.length === 3 && parts[0] === "es" &&
       parts[2]?.startsWith(`${record.reference}-`) === true &&
       normalized(parts[2]).includes(model);

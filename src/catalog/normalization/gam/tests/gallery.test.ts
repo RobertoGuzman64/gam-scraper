@@ -210,3 +210,22 @@ test("GAM: separa una portada aislada solo tras cinco fotografías con identific
   assert.deepEqual(excludeGamRelatedProductImages([...originals, recommendation, photo(310, "other")]),
     [...originals, recommendation, photo(310, "other")]);
 });
+
+
+test("GAM: el dominio vigente conserva la misma separación de galería que el legado", () => {
+  const current = [...own, ...related].map((image) =>
+    image.replace("online.gamrentals.com", "online.gamsoluciones.com"));
+  assert.deepEqual(excludeGamRelatedProductImages(current), current.slice(0, own.length));
+  const foreign = current.map((image) => image.replace("online.gamsoluciones.com", "example.com"));
+  assert.deepEqual(excludeGamRelatedProductImages(foreign), foreign);
+});
+
+test("GAM: las exclusiones acreditadas de portadas conservan identidad al migrar de host", () => {
+  const currentYale = "https://online.gamsoluciones.com/14287-product_main_2x/carretilla-elevadora-diesel-yale-gp80vx-9.jpg";
+  assert.deepEqual(excludeGamRelatedProductImages([own[0]!, currentYale]), [own[0]!]);
+
+  const unit = Array.from({ length: 5 }, (_, index) =>
+    `https://online.gamsoluciones.com/${58917 + index}-product_main_2x/modulo-bano-unitario.jpg`);
+  const double = "https://online.gamsoluciones.com/58928-product_main_2x/modulo-bano-doble-wc.jpg";
+  assert.deepEqual(excludeGamRelatedProductImages([...unit, double]), unit);
+});

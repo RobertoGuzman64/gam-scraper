@@ -1,3 +1,4 @@
+import { isGamHostname } from "../../shared/gam-domain.js";
 import type { ProductRecord } from "../../contracts/catalog.js";
 import { fold } from "../classification/category-utils.js";
 import { gamDocumentedSourceType } from "../gam/identity/evidence/source-category.js";
@@ -27,10 +28,10 @@ const typeSignals: readonly { readonly source: RegExp; readonly title: RegExp }[
 const sourcePath = (record: ProductRecord): readonly string[] | null => {
   try {
     const url = new URL(record.url);
-    const expected = record.providerId === "gam" ? "online.gamrentals.com" :
-      record.providerId === "gomariz" ? "www.gomarizrent.com" :
-        record.providerId === "mercaeleva" ? "sales.mercaeleva.com" : null;
-    return url.hostname === expected ? url.pathname.split("/").filter(Boolean) : null;
+    const validHostname = record.providerId === "gam" ? isGamHostname(url.hostname) :
+      record.providerId === "gomariz" ? url.hostname === "www.gomarizrent.com" :
+        record.providerId === "mercaeleva" ? url.hostname === "sales.mercaeleva.com" : false;
+    return validHostname ? url.pathname.split("/").filter(Boolean) : null;
   } catch {
     return null;
   }

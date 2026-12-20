@@ -1,10 +1,10 @@
 {
   "version": 1,
   "providerId": "mercaeleva",
-  "prefix": "scrape-mercaeleva",
+  "prefix": "mercaeleva-completa-20261029-234332",
   "scope": "f42abbe29471bb2c",
-  "startedAt": "2026-12-18T10:34:41.988Z",
-  "endedAt": "2026-12-18T10:35:20.521Z",
-  "productCount": 220,
-  "catalogSha256": "ce7c0a07cfab692f3890515a585b0cca164d48fa9f83bf9f898d01eea2cac9ba"
+  "startedAt": "2026-10-29T22:43:36.778Z",
+  "endedAt": "2026-10-29T22:44:15.165Z",
+  "productCount": 221,
+  "catalogSha256": "83e0265743ba1ec0b6ebb1c1bc8bbb9cd3b26eba77d208d659d35e7a62bba792"
 }

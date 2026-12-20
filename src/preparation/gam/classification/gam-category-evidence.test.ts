@@ -164,3 +164,14 @@ test("tractor Hyster T8.0HS4: exige evidencia eléctrica de la propia ficha", ()
   assert.equal(slug({ ...tractor, condition: "Segunda mano" }), null);
   assert.equal(slug({ ...tractor, providerId: "gomariz" }), null);
 });
+
+
+test("GAM: la clasificación acepta el dominio vigente sin ampliar la confianza a hosts ajenos", () => {
+  const source = machine("carretillas-elevadoras-diesel-hyster", "Carretilla elevadora diésel Hyster H4.0FT",
+    "Venta de carretilla elevadora diésel", "Carretilla elevadora diésel Hyster H4.0FT",
+    { "Tipo motor": "Diésel" }, "Nuevo", "carretillas-nuevas");
+  const current = { ...source, url: source.url.replace("online.gamrentals.com", "online.gamsoluciones.com") };
+  assert.equal(slug(source), "carretilla-elevadora-diesel");
+  assert.equal(slug(current), "carretilla-elevadora-diesel");
+  assert.equal(slug({ ...source, url: source.url.replace("online.gamrentals.com", "example.com") }), null);
+});

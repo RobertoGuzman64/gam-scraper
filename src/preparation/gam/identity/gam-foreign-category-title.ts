@@ -1,3 +1,4 @@
+import { GAM_HOSTNAMES } from "../../../shared/gam-domain.js";
 import type { ProductRecord } from "../../../contracts/catalog.js";
 import { containsEditorialIdentity } from "../../editorial/identity/editorial-identity-match.js";
 import { editorialFamilyName, editorialFamilyOf } from "../../editorial/core/editorial-families.js";
@@ -17,7 +18,7 @@ export const reconcileGamForeignCategoryTitle = (record: ProductRecord): Product
     /\bsegunda mano\b/u.test(normalized(`${short} ${general}`)) ||
     containsEditorialIdentity(title, model) ||
     typeof record.specs?.Modelo !== "string" || normalized(record.specs.Modelo) !== normalized(model)) return record;
-  const url = verifiedEditorialUrl(record.url, ["online.gamrentals.com"]);
+  const url = verifiedEditorialUrl(record.url, GAM_HOSTNAMES);
   const path = url?.pathname.split("/").filter(Boolean);
   if (path?.length !== 3 || path[0] !== "es" || !path[2]?.startsWith(`${record.reference}-`) ||
     /(?:segunda-mano|de-ocasion)/iu.test(path[1] ?? "") ||

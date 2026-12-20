@@ -22,6 +22,7 @@ export type ScrapeOptions = {
 export type CategoryScrapeResult = {
   readonly category: CategoryConfig;
   readonly discoveredProductUrls: number;
+  readonly redirectedTo?: string;
   readonly expectedProductUrls?: number;
   readonly products: readonly ProductRecord[];
   readonly exclusions?: readonly { readonly url: string; readonly reason: string }[];
@@ -55,6 +56,7 @@ export type Summary = {
     readonly name: string;
     readonly url: string;
     readonly discoveredProductUrls: number;
+    readonly redirectedTo?: string;
     readonly expectedProductUrls?: number;
     readonly scrapedProductsRaw: number;
     readonly scrapedProducts: number;

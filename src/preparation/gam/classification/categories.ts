@@ -1,3 +1,4 @@
+import { isGamHostname } from "../../../shared/gam-domain.js";
 import type { ProductRecord } from "../../../contracts/catalog.js";
 import { fold } from "../../classification/category-utils.js";
 import { gamCategories, gamNewCategories, gamNewTitleCategories } from "./category-rules.js";
@@ -10,7 +11,7 @@ export const newCategorySlug = (record: ProductRecord): string | null => {
   try { url = new URL(record.url); }
   catch { return null; }
   const segments = url.pathname.split("/").filter(Boolean);
-  if (url.hostname !== "online.gamrentals.com" || segments[0] !== "es") return null;
+  if (!isGamHostname(url.hostname) || segments[0] !== "es") return null;
   const parent = segments.at(-2) ?? "";
   if (/(?:segunda-mano|de-ocasion)/.test(parent)) return null;
   const title = fold(record.title ?? "");
@@ -33,7 +34,7 @@ export const newCategorySlug = (record: ProductRecord): string | null => {
 };
 
 export const gamUsedCategorySlug = (record: ProductRecord, path: readonly string[], hostname: string): string | null => {
-  if (hostname === "online.gamrentals.com" && path[0] === "es") {
+  if (isGamHostname(hostname) && path[0] === "es") {
     const parent = path.at(-2) ?? "";
     const title = fold(record.title ?? "");
     if (parent === "mini-cargadoras-segunda-mano" && /\bminiexcavadora\b/.test(title)) {

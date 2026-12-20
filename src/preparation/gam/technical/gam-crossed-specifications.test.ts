@@ -47,6 +47,9 @@ test("GAM: los campos cruzados del apilador Yale se reubican solo con evidencia 
     assert.deepEqual(resolveAttribute(source, attribute("Altura de elevación")), { status: "resolved", value: 5076 });
     assert.deepEqual(resolveAttribute(source, attribute("Peso")), { status: "resolved", value: weight });
     assert.deepEqual(resolveAttribute(source, attribute("Batería (V / Ah)")), { status: "resolved", value: "24 V / 400 Ah" });
+    const current = { ...source, url: source.url.replace("online.gamrentals.com", "online.gamsoluciones.com") };
+    assert.deepEqual(resolveAttribute(current, attribute("Altura de elevación")), { status: "resolved", value: 5076 });
+    assert.deepEqual(resolveAttribute(current, attribute("Batería (V / Ah)")), { status: "resolved", value: "24 V / 400 Ah" });
     assert.ok(!prepareSourceProduct(source).issues.includes("Atributo no normalizable: Radio de giro"));
     assert.equal(source.specs?.["Radio de giro"], "24V / 400Ah(V/Ah)");
   }

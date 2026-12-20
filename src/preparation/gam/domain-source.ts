@@ -1,3 +1,4 @@
+import { GAM_HOSTNAMES } from "../../shared/gam-domain.js";
 import type { ProductRecord } from "../../contracts/catalog.js";
 import type { EditorialSource } from "../editorial/core/editorial-source-contract.js";
 import { verifiedEditorialUrl } from "../editorial/source/editorial-source-url.js";
@@ -8,7 +9,7 @@ export const resolveGamEditorialDomainSource = (record: ProductRecord): Editoria
   const brand = record.brand?.trim();
   const model = record.model?.trim();
   if (!brand || !model) return null;
-  const url = verifiedEditorialUrl(record.url, ["online.gamrentals.com"]);
+  const url = verifiedEditorialUrl(record.url, GAM_HOSTNAMES);
   if (!url) return null;
   const path = url.pathname.split("/").filter(Boolean);
   if (path.length !== 3 || path[0] !== "es" ||
@@ -28,7 +29,7 @@ export const resolveGamEditorialDomainSource = (record: ProductRecord): Editoria
 
 export const verifiedGamUnbrandedEditorialSource = (record: ProductRecord): boolean => {
   if (record.providerId !== "gam" || !record.reference || record.brand || record.model || !record.title) return false;
-  const url = verifiedEditorialUrl(record.url, ["online.gamrentals.com"]);
+  const url = verifiedEditorialUrl(record.url, GAM_HOSTNAMES);
   if (!url) return false;
   const path = url.pathname.split("/").filter(Boolean);
   return path.length === 3 && path[0] === "es" &&

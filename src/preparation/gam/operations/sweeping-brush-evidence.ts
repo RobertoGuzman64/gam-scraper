@@ -1,3 +1,4 @@
+import { isGamHostname } from "../../../shared/gam-domain.js";
 import type { ProductRecord, SpecsMap } from "../../../contracts/catalog.js";
 
 const brushMain = "Anchura del cepillo principal (mm)";
@@ -27,7 +28,7 @@ const sourceIdentity = (record: ProductRecord): boolean => {
   try {
     const url = new URL(record.url);
     const parts = url.pathname.split("/").filter(Boolean);
-    return url.hostname === "online.gamrentals.com" && !url.search && !url.hash &&
+    return isGamHostname(url.hostname) && !url.search && !url.hash &&
       parts.length === 3 && parts[0] === "es" &&
       ["tennant", "barredoras-industriales-nuevas", "fregadoras-industriales-nuevas"].includes(parts[1] ?? "") &&
       parts[2]?.startsWith(`${record.reference}-`) === true &&

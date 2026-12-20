@@ -1,3 +1,4 @@
+import { isGamHostname } from "../../../shared/gam-domain.js";
 import type { ProductRecord } from "../../../contracts/catalog.js";
 import type { Attribute, Candidate } from "../../classification/attribute-types.js";
 import { fold, numberToken } from "../../classification/attribute-utils.js";
@@ -6,7 +7,7 @@ const gamSourceFamily = (record: ProductRecord, family: string): boolean => {
   try {
     const url = new URL(record.url);
     const parts = url.pathname.split("/").filter(Boolean);
-    return url.hostname === "online.gamrentals.com" && parts[0] === "es" && parts[1] === family;
+    return isGamHostname(url.hostname) && parts[0] === "es" && parts[1] === family;
   } catch {
     return false;
   }

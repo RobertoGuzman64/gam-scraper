@@ -1,3 +1,4 @@
+import { isGamHostname } from "../../../shared/gam-domain.js";
 import type { ProductRecord, SpecsMap } from "../../../contracts/catalog.js";
 import { identifiedGamMachineModel } from "../measurements/evidence/measured-machine-specs.js";
 import { verifiedGamElectricalIdentity } from "../identity/evidence/electrical-identity-evidence.js";
@@ -27,7 +28,7 @@ const matchesIdentity = (record: ProductRecord, categories: ReadonlySet<string>)
   try {
     const url = new URL(record.url);
     const path = url.pathname.split("/").filter(Boolean);
-    return url.hostname === "online.gamrentals.com" && path[0] === "es" &&
+    return isGamHostname(url.hostname) && path[0] === "es" &&
       path[2]?.startsWith(`${record.reference}-`) === true &&
       normalize(path[2]).includes(normalize(record.model ?? ""));
   } catch {

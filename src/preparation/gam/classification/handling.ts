@@ -1,3 +1,4 @@
+import { isGamHostname } from "../../../shared/gam-domain.js";
 import type { ProductRecord } from "../../../contracts/catalog.js";
 import type { Attribute, Candidate } from "../../classification/attribute-types.js";
 import { parseDimension, parseMeasuredLength } from "../../../catalog/normalization/spec-parsers.js";
@@ -9,7 +10,7 @@ export const relevantGamHandlingRecord = (record: ProductRecord): boolean => {
   if (record.providerId !== "gam" || !["manutencion", "carretillas-nuevas", "apiladores-nuevos", "marcas-nuevas"].includes(record.categoryKey)) return false;
   try {
     const url = new URL(record.url);
-    if (url.hostname !== "online.gamrentals.com" || url.pathname.split("/").filter(Boolean)[0] !== "es") return false;
+    if (!isGamHostname(url.hostname) || url.pathname.split("/").filter(Boolean)[0] !== "es") return false;
   } catch {
     return false;
   }

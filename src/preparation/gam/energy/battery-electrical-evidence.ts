@@ -1,3 +1,4 @@
+import { isGamHostname } from "../../../shared/gam-domain.js";
 import type { ProductRecord, SpecsMap } from "../../../contracts/catalog.js";
 import { normalizedElectricalIdentity, verifiedGamElectricalIdentity } from "../identity/evidence/electrical-identity-evidence.js";
 import { verifiedGamSourceVariant } from "../identity/evidence/source-variant-identity.js";
@@ -98,7 +99,7 @@ const verifiedLithiumVariant = (record: ProductRecord): boolean => {
   try {
     const url = new URL(record.url);
     const path = url.pathname.split("/").filter(Boolean);
-    return url.hostname === "online.gamrentals.com" && !url.search && !url.hash && path.length === 3 &&
+    return isGamHostname(url.hostname) && !url.search && !url.hash && path.length === 3 &&
       path[0] === "es" && path[2]?.startsWith(`${record.reference}-`) === true &&
       normalizedElectricalIdentity(path[2]).includes(model);
   } catch {

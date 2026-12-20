@@ -26,6 +26,20 @@ export const assessCatalogQuality = (
   if (products.length === 0) reasons.push("Catálogo sin productos válidos");
 
   for (const result of results) {
+    if (result.redirectedTo !== undefined) {
+      const targets = results.filter((candidate) => candidate.category.key === result.redirectedTo);
+      const target = targets.length === 1 ? targets[0] : undefined;
+      if (!target || target === result || target.redirectedTo !== undefined ||
+        target.failures.length > 0 || target.products.length === 0 ||
+        target.discoveredProductUrls !== target.expectedProductUrls ||
+        target.products.length + (target.exclusions?.length ?? 0) !== target.discoveredProductUrls ||
+        result.products.length > 0 || result.discoveredProductUrls !== 0 ||
+        result.expectedProductUrls !== undefined || result.failures.length > 0 ||
+        (result.exclusions?.length ?? 0) > 0) {
+        reasons.push(`Redirección de categoría sin cobertura acreditada: ${result.category.key} → ${result.redirectedTo}`);
+      }
+      continue;
+    }
     if (result.products.length === 0) reasons.push(`Categoría sin productos: ${result.category.key}`);
     if (result.exclusions?.length) {
       const excludedUrls = new Set(result.exclusions.map((entry) => entry.url));
@@ -51,7 +65,8 @@ export const assessCatalogQuality = (
   const abnormalDrop = previousCount >= 10 && observedCount < previousCount / 2;
   if (abnormalDrop) reasons.push(`Caída anómala sin justificar: ${previousCount} → ${observedCount}`);
 
-  const blocked = invalidExclusions || identityConflicts.length > 0 || results.length === 0 || products.length === 0 || results.some((r) => r.products.length === 0)
+  const blocked = invalidExclusions || identityConflicts.length > 0 || results.length === 0 || products.length === 0 || results.some((r) => r.products.length === 0 && r.redirectedTo === undefined) ||
+    reasons.some((reason) => reason.startsWith("Redirección de categoría sin cobertura acreditada:"))
     || abnormalDrop;
   const status = blocked ? "blocked" : reasons.length > 0 ? "partial" : "complete";
   return { status, reasons: [...reasons, ...serialWarnings.map((warning) => `Advertencia: ${warning}`)], published: status === "complete" };

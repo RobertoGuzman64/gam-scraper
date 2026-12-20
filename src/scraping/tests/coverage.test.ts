@@ -4,6 +4,7 @@ import { DEFAULT_CATEGORIES } from "../providers/gam/config.js";
 import {
   extractExpectedTotalFromListing,
   extractProductLinksFromListing,
+  isCategoryUrl,
   isProductUrl,
   parseProductPage
 } from "../providers/gam/parsers.js";
@@ -11,6 +12,31 @@ import { parseMercaelevaProduct } from "../providers/mercaeleva/parsers.js";
 
 const listing = "https://online.gamrentals.com/es/34-carretillas-elevadoras-nuevas";
 const productUrl = `${listing}/8000-carretilla-hyster.html`;
+
+const currentListing = "https://online.gamsoluciones.com/es/8-plataformas-elevadoras-segunda-mano";
+const currentProductUrl = "https://online.gamsoluciones.com/es/plataformas-elevadoras-articuladas-diesel-segunda-mano/6607-2012-genie-z45-25-j";
+
+test("GAM utiliza el dominio canónico vigente en todas las categorías configuradas", () => {
+  assert.ok(DEFAULT_CATEGORIES.length > 0);
+  assert.ok(DEFAULT_CATEGORIES.every((category) => new URL(category.url).hostname === "online.gamsoluciones.com"));
+});
+
+test("GAM acepta producto y categoría del dominio vigente y mantiene compatibilidad con el legado", () => {
+  assert.equal(isProductUrl(currentProductUrl), true);
+  assert.equal(isCategoryUrl(currentListing), true);
+  assert.equal(isProductUrl("https://online.gamrentals.com/es/yale/6746-preparapedidos-yale-mo10e"), true);
+  assert.equal(isCategoryUrl("https://online.gamrentals.com/es/8-plataformas-elevadoras-segunda-mano"), true);
+  assert.equal(isProductUrl("https://example.com/es/yale/6746-preparapedidos-yale-mo10e"), false);
+  assert.equal(isCategoryUrl("https://example.com/es/8-plataformas-elevadoras-segunda-mano"), false);
+});
+
+test("GAM descubre fichas del dominio vigente mediante el fallback de anchors", () => {
+  const page = `<main>
+    <a href="${currentProductUrl}">Ficha</a>
+    <a href="https://example.com/es/yale/6746-preparapedidos-yale-mo10e">Externa</a>
+  </main>`;
+  assert.deepEqual(extractProductLinksFromListing(currentListing, page), [currentProductUrl]);
+});
 
 const sample = `
   <html><head><meta property="product:price:amount" content="21000.00"></head><body>

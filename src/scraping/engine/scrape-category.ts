@@ -39,6 +39,13 @@ export const scrapeCategory = async (
   };
   const failureDetail = (error: unknown): string => error instanceof Error ? error.stack ?? error.message : String(error);
 
+  const redirectedTo = await provider.resolveCategoryRedirect?.(category, options) ?? null;
+  if (redirectedTo !== null) {
+    progress?.onListingDone(0);
+    report("category", `redirect key=${category.key} target=${redirectedTo}`);
+    return { category, redirectedTo, discoveredProductUrls: 0, products: [], failures };
+  }
+
   const { urls, expectedProductUrls } = await discoverProductUrls(
     category, options, provider, concurrentPages, recordFailure, failureDetail, report, progress
   );

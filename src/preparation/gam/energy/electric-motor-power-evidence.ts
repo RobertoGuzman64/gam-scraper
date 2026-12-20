@@ -1,3 +1,4 @@
+import { isGamHostname } from "../../../shared/gam-domain.js";
 import type { ProductRecord, SpecsMap } from "../../../contracts/catalog.js";
 import { identifiedGamMachineModel } from "../measurements/evidence/measured-machine-specs.js";
 
@@ -19,7 +20,7 @@ const correctIdentity = (record: ProductRecord): boolean => {
   try {
     const url = new URL(record.url);
     const path = url.pathname.split("/").filter(Boolean);
-    return url.hostname === "online.gamrentals.com" && path[0] === "es" &&
+    return isGamHostname(url.hostname) && path[0] === "es" &&
       path[2]?.startsWith(`${record.reference}-`) === true &&
       normalizedIdentity(path[2]).includes(normalizedIdentity(record.model ?? ""));
   } catch {

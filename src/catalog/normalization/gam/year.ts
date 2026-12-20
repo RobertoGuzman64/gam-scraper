@@ -1,3 +1,4 @@
+import { isGamHostname } from "../../../shared/gam-domain.js";
 import type { ProductRecord } from "../../../contracts/catalog.js";
 
 export const explicitGamTitleYear = (title: string | null): string | null => {
@@ -18,7 +19,7 @@ export const gamSourceYear = (record: Pick<ProductRecord,
 export const gamUrlYear = (value: string, reference?: string | null): string | null => {
   try {
     const url = new URL(value);
-    if (url.protocol !== "https:" || url.hostname !== "online.gamrentals.com" ||
+    if (url.protocol !== "https:" || !isGamHostname(url.hostname) ||
       url.search || url.hash) return null;
     const parts = url.pathname.split("/").filter(Boolean);
     if (parts[0] !== "es" || parts.length !== 3) return null;

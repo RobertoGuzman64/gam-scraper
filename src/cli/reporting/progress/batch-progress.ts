@@ -3,11 +3,13 @@ import type { ProviderRun } from "../../../scraping/batch/report.js";
 import type { BatchObserver } from "../../../scraping/batch/run.js";
 import { formatCategoryProgress } from "./scrape-progress.js";
 import { LiveStatus, formatDuration } from "../live-status.js";
-import { formatStatus, printStatus, printReportLine } from "../terminal.js";
+import { formatStatus, printStatus, printReportLine, supportsAnimation } from "../terminal.js";
 
 export class BatchConsole implements BatchObserver {
   private readonly status = new LiveStatus();
   private current = "";
+  private lastCategory = 0;
+  private lastPhase: "listing" | "products" | null = null;
   private loggedFailure = false;
   private completed = 0;
   private total = 0;
@@ -25,15 +27,20 @@ export class BatchConsole implements BatchObserver {
   begin(providerId: string, position: number, count: number): void {
     this.current = providerId;
     this.loggedFailure = false;
-    this.status.update(`${providerId.toUpperCase()} | ${position}/${count} proveedores | iniciando scraper`);
+    this.lastCategory = 0;
+    this.lastPhase = null;
+    this.status.update(`${providerId.toUpperCase()} | ${position}/${count} proveedores | iniciando scraper`, true, true);
   }
 
   progress(providerId: string, event: ScrapeEvent): void {
     if (providerId !== this.current) return;
     if (event.type === "stage") {
-      this.status.update(`${providerId} | ${event.stage}${event.resource ? ` | ${event.resource}` : ""}`);
+      this.status.update(`${providerId} | ${event.stage}${event.resource ? ` | ${event.resource}` : ""}`, true, true);
     } else if (event.type === "progress") {
-      this.status.update(`${providerId} | ${formatCategoryProgress(event.progress, "").trim()}`);
+      const announce = event.progress.position !== this.lastCategory || event.progress.phase !== this.lastPhase;
+      this.lastCategory = event.progress.position;
+      this.lastPhase = event.progress.phase;
+      this.status.update(`${providerId} | ${formatCategoryProgress(event.progress, "", supportsAnimation(), false).trim()}`, true, announce);
     } else {
       this.loggedFailure = true;
       this.status.log(`  ${formatStatus("FAIL", `${providerId} | ${event.stage} | ${event.resource}`)}\n  Causa: ${event.reason}`, true);

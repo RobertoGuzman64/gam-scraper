@@ -165,3 +165,40 @@ test("las columnas se ajustan al contenido sin truncar cifras ni introducir cód
   assert.deepEqual(formatCommandColumns([[], ["1 ready"]]), ["", "1 ready"]);
   assert.doesNotMatch(aligned.join("\n"), /\u001b/);
 });
+
+
+test("lote anuncia una vez las etapas de listado y procesamiento sin barras en salida redirigida", () => {
+  const lines: string[] = [];
+  const log = mock.method(console, "log", (value: string) => { lines.push(value); });
+  const write = mock.method(process.stdout, "write", (value: string | Uint8Array) => {
+    lines.push(typeof value === "string" ? value : value.toString());
+    return true;
+  });
+  try {
+    const batch = new BatchConsole();
+    batch.begin("gam", 1, 1);
+    batch.progress("gam", { type: "progress", progress: {
+      categoryName: "Elevación", position: 1, count: 15, phase: "listing",
+      pagesScanned: 2, found: 30, processed: 0, totalProducts: 0,
+      elapsedSeconds: 8, idleSeconds: 0
+    } });
+    batch.progress("gam", { type: "progress", progress: {
+      categoryName: "Elevación", position: 1, count: 15, phase: "listing",
+      pagesScanned: 3, found: 45, processed: 0, totalProducts: 0,
+      elapsedSeconds: 9, idleSeconds: 0
+    } });
+    batch.progress("gam", { type: "progress", progress: {
+      categoryName: "Elevación", position: 1, count: 15, phase: "products",
+      pagesScanned: 3, found: 45, processed: 0, totalProducts: 45,
+      elapsedSeconds: 10, phaseElapsedSeconds: 0, idleSeconds: 0
+    } });
+    batch.stop();
+  } finally {
+    write.mock.restore();
+    log.mock.restore();
+  }
+  const output = lines.join("\n").replace(/\u001b\[[0-9;]*m/g, "");
+  assert.equal((output.match(/2 págs\./g) ?? []).length, 1);
+  assert.equal((output.match(/0\/45 fichas procesadas/g) ?? []).length, 1);
+  assert.doesNotMatch(output, /3 págs\.|█|░|ETA/);
+});

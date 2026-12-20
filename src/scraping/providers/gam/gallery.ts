@@ -2,6 +2,7 @@ import type * as cheerio from "cheerio";
 import { collectProductImages } from "../../parsing/image-gallery.js";
 import { excludeGamRelatedProductImages } from "../../../catalog/normalization/gam/gallery.js";
 import { unrelatedDetails } from "./selectors.js";
+import { isGamHostname } from "../../../shared/gam-domain.js";
 
 type ValueMap = Record<string, unknown>;
 
@@ -10,7 +11,7 @@ const isObject = (value: unknown): value is ValueMap =>
 
 const preferGamLargeImage = (value: string): string => {
   const url = new URL(value);
-  if (url.hostname !== "online.gamrentals.com") return value;
+  if (!isGamHostname(url.hostname)) return value;
   url.pathname = url.pathname.replace(
     /^(\/\d+)-(?:large_default|medium_default|small_default|home_default|cart_default|thickbox_default|product_main)(\/)/i,
     "$1-product_main_2x$2"
@@ -223,7 +224,7 @@ export const extractGamGallery = ($: cheerio.CheerioAPI, pageUrl: string): reado
       if (/(?:logo|sprite|placeholder|avatar|icon|favicon|no-image|es-default)/i.test(url.pathname)) continue;
       const preferred = preferGamLargeImage(url.toString());
       const media = new URL(preferred);
-      const key = media.hostname === "online.gamrentals.com" &&
+      const key = isGamHostname(media.hostname) &&
         /^\/\d+-product_main_2x\//u.test(media.pathname)
         ? `${media.origin}${media.pathname}`
         : preferred;

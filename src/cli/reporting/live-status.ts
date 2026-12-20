@@ -22,7 +22,7 @@ export class LiveStatus {
     this.interactive = !disableAnimation && supportsAnimation();
   }
 
-  update(label: string, changed = true): void {
+  update(label: string, changed = true, announce = false): void {
     if (this.label === label && !changed) return;
     this.label = label;
     if (changed) this.updatedAt = Date.now();
@@ -31,7 +31,7 @@ export class LiveStatus {
       this.timer.unref();
     }
     if (this.interactive) this.render();
-    else if (this.printedAt === 0 || (changed && Date.now() - this.printedAt >= 3000)) this.print();
+    else if (announce || this.printedAt === 0 || (changed && Date.now() - this.printedAt >= 15_000)) this.print();
   }
 
   stop(): void {
@@ -62,7 +62,7 @@ export class LiveStatus {
   private tick(): void {
     if (!this.label) return;
     if (this.interactive) this.render();
-    else if (Date.now() - this.printedAt >= 15_000) this.print();
+    else if (Date.now() - this.printedAt >= 30_000) this.print();
   }
 
   private content(): string {

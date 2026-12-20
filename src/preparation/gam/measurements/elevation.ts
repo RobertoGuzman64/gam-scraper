@@ -1,3 +1,4 @@
+import { isGamHostname } from "../../../shared/gam-domain.js";
 import { parseMeasuredLength } from "../../../catalog/normalization/spec-parsers.js";
 import type { ProductRecord } from "../../../contracts/catalog.js";
 import type { Attribute, Candidate } from "../../classification/attribute-types.js";
@@ -7,7 +8,7 @@ const elevationRecord = (record: ProductRecord): boolean => {
   if (record.providerId !== "gam" || !["elevacion", "elevacion-nueva"].includes(record.categoryKey)) return false;
   try {
     const url = new URL(record.url);
-    if (url.hostname !== "online.gamrentals.com" || url.pathname.split("/").filter(Boolean)[0] !== "es") return false;
+    if (!isGamHostname(url.hostname) || url.pathname.split("/").filter(Boolean)[0] !== "es") return false;
   } catch {
     return false;
   }

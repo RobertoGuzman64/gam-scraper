@@ -1,3 +1,4 @@
+import { GAM_HOSTNAMES } from "../../../shared/gam-domain.js";
 import type { ProductRecord } from "../../../contracts/catalog.js";
 import { containsEditorialIdentity } from "../../editorial/identity/editorial-identity-match.js";
 import { verifiedEditorialIdentity } from "../../editorial/core/editorial-source-contract.js";
@@ -9,7 +10,7 @@ const compact = (value: string): string => value.normalize("NFD")
 export const reconcileGamCorroboratedSummaryModel = (record: ProductRecord): ProductRecord => {
   if (record.providerId !== "gam" || !record.reference || !record.brand || !record.model ||
     !record.shortDescription || !record.longDescription || !verifiedEditorialIdentity(record)) return record;
-  const url = verifiedEditorialUrl(record.url, ["online.gamrentals.com"]);
+  const url = verifiedEditorialUrl(record.url, GAM_HOSTNAMES);
   const path = url?.pathname.split("/").filter(Boolean);
   if (path?.length !== 3 || path[0] !== "es" || !path[2]?.startsWith(`${record.reference}-`) ||
     !containsEditorialSourceSlugModel(path[2], record.model, undefined) ||

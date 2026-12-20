@@ -1,3 +1,4 @@
+import { isGamHostname } from "../../../shared/gam-domain.js";
 import type { ProductRecord } from "../../../contracts/catalog.js";
 import type { Attribute } from "../../classification/attribute-types.js";
 import { fold, scalar } from "../../classification/attribute-utils.js";
@@ -75,7 +76,7 @@ const unrepresentableTurningRadius = (record: ProductRecord): boolean => {
   try {
     const url = new URL(record.url);
     const route = url.pathname.split("/").filter(Boolean)[1];
-    if (url.hostname !== "online.gamrentals.com" ||
+    if (!isGamHostname(url.hostname) ||
       !["carretillas-elevadoras-electricas-yale", "yale"].includes(route ?? "")) return false;
   } catch { return false; }
   const raw = singleSpec(record, ["radio de giro"]);
@@ -94,7 +95,7 @@ const unrepresentableLoadCentre = (record: ProductRecord): boolean => {
   let route = "";
   try {
     const url = new URL(record.url);
-    if (url.hostname !== "online.gamrentals.com") return false;
+    if (!isGamHostname(url.hostname)) return false;
     route = url.pathname.split("/").filter(Boolean)[1] ?? "";
   } catch { return false; }
   if (route !== "carretillas-elevadoras-diesel-hyster") return false;
@@ -114,7 +115,7 @@ const unrepresentableLoadCapacity = (record: ProductRecord): boolean => {
   let route = "";
   try {
     const url = new URL(record.url);
-    if (url.hostname !== "online.gamrentals.com" || url.pathname.split("/").filter(Boolean)[0] !== "es") return false;
+    if (!isGamHostname(url.hostname) || url.pathname.split("/").filter(Boolean)[0] !== "es") return false;
     route = url.pathname.split("/").filter(Boolean)[1] ?? "";
   } catch { return false; }
   if (route !== "transpaletas-logitrans") return false;
@@ -148,7 +149,7 @@ const unrepresentableOrderPickerVariant = (record: ProductRecord, attribute: Att
   try {
     const url = new URL(record.url);
     const segments = url.pathname.split("/").filter(Boolean);
-    if (url.hostname !== "online.gamrentals.com" || segments[0] !== "es") return false;
+    if (!isGamHostname(url.hostname) || segments[0] !== "es") return false;
     family = segments[1] ?? "";
   } catch { return false; }
   if (!["recogepedidos-hyster", "recogepedidos-yale"].includes(family) &&
@@ -180,7 +181,7 @@ const gamSourceFamily = (record: ProductRecord): string | null => {
   try {
     const parsed = new URL(record.url);
     const parts = parsed.pathname.split("/").filter(Boolean);
-    return parsed.hostname === "online.gamrentals.com" && parts[0] === "es" ? parts[1] ?? null : null;
+    return isGamHostname(parsed.hostname) && parts[0] === "es" ? parts[1] ?? null : null;
   } catch {
     return null;
   }
@@ -220,7 +221,7 @@ const unrepresentableBasketLoad = (record: ProductRecord): boolean => {
   try {
     const url = new URL(record.url);
     const segments = url.pathname.split("/").filter(Boolean);
-    if (url.hostname !== "online.gamrentals.com" || segments[0] !== "es" ||
+    if (!isGamHostname(url.hostname) || segments[0] !== "es" ||
       !segments.at(-1)?.startsWith(`${record.reference}-`)) return false;
   } catch { return false; }
   if (record.reference === "4792" && model === "xgs58e1" && capacity === "450 KG") {

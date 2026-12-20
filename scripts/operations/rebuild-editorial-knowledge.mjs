@@ -29,7 +29,8 @@ for (const provider of ["gam", "gomariz", "mercaeleva"]) {
 }
 const current = read("data/editorial/knowledge/verified-units.json");
 if (current.version !== 1 || !Array.isArray(current.entries)) throw new Error("Índice editorial inválido");
-const identityKeys = new Set();
+const activeIdentityKeys = new Set();
+const dormantIdentityKeys = new Set();
 const seen = new Set();
 const fold = (value) => String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/gu, "").trim().toLowerCase();
 for (const entry of current.entries) {
@@ -58,18 +59,25 @@ for (const entry of current.entries) {
     }
   }
   const record = byKey.get(entry.key);
-  if (!record || record.url !== entry.sourceUrl ||
-    fold(record.brand) !== fold(entry.brand) || fold(record.model) !== fold(entry.model) ||
-    digest(record) !== entry.sourceDigest) {
-    throw new Error(`Conocimiento sin identidad o huella de original vigente: ${entry.key}`);
+  if (record) {
+    if (record.url !== entry.sourceUrl ||
+      fold(record.brand) !== fold(entry.brand) || fold(record.model) !== fold(entry.model) ||
+      digest(record) !== entry.sourceDigest) {
+      throw new Error(`Conocimiento sin identidad o huella de original vigente: ${entry.key}`);
+    }
+    activeIdentityKeys.add(entry.key);
+  } else {
+    dormantIdentityKeys.add(entry.key);
   }
   const signature = JSON.stringify([entry.key, entry.sourceDigest, entry.short, entry.general, entry.title, entry.priority, entry.usage ?? null]);
   if (seen.has(signature)) throw new Error(`Conocimiento firmado duplicado: ${entry.key}`);
   seen.add(signature);
-  identityKeys.add(entry.key);
 }
 const output = JSON.stringify(current, null, 2) + "\n";
 if (!process.argv.includes("--check")) {
   writeFileSync(indexPath, output);
 }
-console.log(formatScriptStatus("PASS", `CONOCIMIENTO EDITORIAL | ${current.entries.length} entradas · ${identityKeys.size} unidades · huellas y procedencias válidas`));
+const lifecycle = dormantIdentityKeys.size > 0
+  ? `${activeIdentityKeys.size} unidades vigentes · ${dormantIdentityKeys.size} en reserva inactiva`
+  : `${activeIdentityKeys.size} unidades vigentes`;
+console.log(formatScriptStatus("PASS", `CONOCIMIENTO EDITORIAL | ${current.entries.length} entradas · ${lifecycle} · integridad vigente verificada`));

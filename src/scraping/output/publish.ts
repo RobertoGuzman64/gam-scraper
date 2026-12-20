@@ -77,6 +77,7 @@ const publish = async (
     categories: deduped.map(({ result, unique, report }) => ({
       ...result.category,
       discoveredProductUrls: result.discoveredProductUrls,
+      ...(result.redirectedTo === undefined ? {} : { redirectedTo: result.redirectedTo }),
       ...(result.expectedProductUrls === undefined ? {} : { expectedProductUrls: result.expectedProductUrls }),
       scrapedProductsRaw: result.products.length,
       scrapedProducts: unique.length,

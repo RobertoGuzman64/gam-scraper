@@ -1,3 +1,4 @@
+import { isGamHostname } from "../../../../shared/gam-domain.js";
 import type { ProductRecord, SpecsMap } from "../../../../contracts/catalog.js";
 import { identifiedGamMachineModel } from "./measured-machine-specs.js";
 import { verifiedGamSourceVariant } from "../../identity/evidence/source-variant-identity.js";
@@ -23,7 +24,7 @@ const verifiedIdentity = (record: ProductRecord): boolean => {
   try {
     const url = new URL(record.url);
     const parts = url.pathname.split("/").filter(Boolean);
-    return url.hostname === "online.gamrentals.com" && !url.search && !url.hash &&
+    return isGamHostname(url.hostname) && !url.search && !url.hash &&
       parts.length === 3 && parts[0] === "es" && parts[2]?.startsWith(`${record.reference}-`) === true &&
       normalize(parts[2]).includes(normalize(record.model));
   } catch {
@@ -92,7 +93,7 @@ const identifiedLowDischargeSweeper = (record: ProductRecord): boolean => {
   try {
     const url = new URL(record.url);
     const parts = url.pathname.split("/").filter(Boolean);
-    return url.hostname === "online.gamrentals.com" && !url.search && !url.hash &&
+    return isGamHostname(url.hostname) && !url.search && !url.hash &&
       parts.length === 3 && parts[0] === "es" && parts[1] === "barredoras-industriales-nuevas" &&
       parts[2] === `${record.reference}-bcs-s16l-descarga-baja`;
   } catch {

@@ -1,3 +1,4 @@
+import { isGamHostname } from "../../../shared/gam-domain.js";
 import type { ProductRecord, SpecsMap } from "../../../contracts/catalog.js";
 import { validMercaelevaTechnicalSource } from "../../mercaeleva/technical/technical.js";
 
@@ -6,7 +7,7 @@ const hasYear = (text: string): boolean => /\b(?:19|20)\d{2}\b/u.test(text);
 const sourceYearInGamDescription = (record: ProductRecord, year: string): boolean => {
   try {
     const url = new URL(record.url);
-    if (url.protocol !== "https:" || url.hostname !== "online.gamrentals.com" ||
+    if (url.protocol !== "https:" || !isGamHostname(url.hostname) ||
       !url.pathname.includes(`/${record.reference}-`)) return false;
   } catch {
     return false;

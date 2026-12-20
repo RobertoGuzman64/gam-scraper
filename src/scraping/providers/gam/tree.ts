@@ -1,7 +1,8 @@
 import type { CategoryConfig, ScrapeOptions } from "../../../contracts/scraping.js";
 
 import { fetchHtml, sleep } from "../../../infrastructure/network/fetch-html.js";
-import { normalizeSpace } from "./parsers.js";
+import { isCategoryUrl } from "./listing.js";
+import { normalizeSpace } from "./text.js";
 import * as cheerio from "cheerio";
 
 const BLOCKED_CATEGORY_IDS = new Set<string>(["3", "32"]);
@@ -28,15 +29,6 @@ const extractCategoryNameFromHtml = (html: string): string | null => {
 
     const h1 = normalizeSpace($("h1").first().text());
     return h1 || null;
-};
-
-const isCategoryUrl = (url: string): boolean => {
-    const u = new URL(url);
-    if (u.hostname !== "online.gamrentals.com") return false;
-    const parts = u.pathname.split("/").filter(Boolean);
-    if (parts.length !== 2) return false;
-    if (parts[0] !== "es") return false;
-    return /^\d+-/.test(parts[1] ?? "");
 };
 
 const extractCandidateCategoryLinks = (baseUrl: string, html: string): readonly string[] => {

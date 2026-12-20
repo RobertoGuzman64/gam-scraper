@@ -9,6 +9,7 @@ export type CategoryProgress = {
   readonly processed: number;
   readonly totalProducts: number;
   readonly elapsedSeconds: number;
+  readonly phaseElapsedSeconds?: number;
   readonly idleSeconds: number;
 };
 
@@ -37,5 +38,6 @@ export const isScrapeMessage = (value: unknown): value is ScrapeMessage => {
     (p.listingStage === undefined || typeof p.listingStage === "string") &&
     typeof p.found === "number" && typeof p.processed === "number" &&
     typeof p.totalProducts === "number" && typeof p.elapsedSeconds === "number" &&
+    (p.phaseElapsedSeconds === undefined || (typeof p.phaseElapsedSeconds === "number" && Number.isSafeInteger(p.phaseElapsedSeconds) && p.phaseElapsedSeconds >= 0)) &&
     typeof p.idleSeconds === "number";
 };

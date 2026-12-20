@@ -1,3 +1,4 @@
+import { isGamHttpsUrl } from "../../../../shared/gam-domain.js";
 import { createHash } from "node:crypto";
 import type { ProductRecord, SpecsMap } from "../../../../contracts/catalog.js";
 import type { TechnicalRecoveryObservation } from "../../../provenance/technical-recovery-observation.js";
@@ -174,7 +175,7 @@ const documentedUnits: Readonly<Record<string, DocumentedUnit>> = {
 export const recoverGamDocumentedModulaStorageSpecs = (record: ProductRecord, specs: SpecsMap, observe?: TechnicalRecoveryObservation): SpecsMap => {
   if (record.providerId !== "gam" || record.categoryKey !== "marcas-nuevas" ||
     !record.reference || !record.specs ||
-    !record.url.startsWith("https://online.gamrentals.com/")) return specs;
+    !isGamHttpsUrl(record.url)) return specs;
   const unit = documentedUnits[record.reference];
   if (!unit || record.brand !== unit.brand || record.model !== unit.model ||
     record.categoryKey !== unit.categoryKey ||

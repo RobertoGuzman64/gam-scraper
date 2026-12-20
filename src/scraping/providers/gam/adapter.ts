@@ -1,3 +1,5 @@
+import { fetchHtmlResponse } from "../../../infrastructure/network/fetch-html.js";
+import { resolveGamCategoryRedirect } from "./category-redirect.js";
 import type { ScraperProvider } from "../../provider.js";
 import { DEFAULT_CATEGORIES, DEFAULT_OPTIONS } from "./config.js";
 import { buildPagedUrl, extractExpectedTotalFromListing, extractProductLinksFromListing, parseProductPage } from "./parsers.js";
@@ -23,5 +25,9 @@ export const gamProvider: ScraperProvider = {
   parseProductPage,
   resolveCondition: resolveGamCondition,
   extractReference,
-  discoverCategoryTree
+  discoverCategoryTree,
+  resolveCategoryRedirect: async (category, options) => {
+    const response = await fetchHtmlResponse(category.url, { timeoutMs: options.timeoutMs, userAgent: options.userAgent });
+    return resolveGamCategoryRedirect(category.url, response.url, DEFAULT_CATEGORIES);
+  }
 };

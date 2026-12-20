@@ -1,3 +1,4 @@
+import { isGamSpanishUrl } from "../../../../shared/gam-domain.js";
 import { createHash } from "node:crypto";
 import type { ProductRecord, SpecsMap } from "../../../../contracts/catalog.js";
 import type { TechnicalRecoveryObservation } from "../../../provenance/technical-recovery-observation.js";
@@ -243,7 +244,7 @@ const documentedUnits: Readonly<Record<string, DocumentedLogitransUnit>> = {
 
 export const recoverGamDocumentedLogitransHandlingSpecs = (record: ProductRecord, specs: SpecsMap, observe?: TechnicalRecoveryObservation): SpecsMap => {
   if (record.providerId !== "gam" || record.condition !== "Nuevo" || !record.reference ||
-    !record.url.startsWith("https://online.gamrentals.com/es/") || !record.specs) return specs;
+    !isGamSpanishUrl(record.url) || !record.specs) return specs;
   const unit = documentedUnits[record.reference];
   if (!unit || record.categoryKey !== unit.categoryKey || record.brand !== unit.brand ||
     record.model !== unit.model || createHash("sha256").update(JSON.stringify(record)).digest("hex") !== unit.fingerprint ||

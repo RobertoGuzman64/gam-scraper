@@ -1,3 +1,4 @@
+import { isGamHostname } from "../../../../shared/gam-domain.js";
 import type { ProductRecord } from "../../../../contracts/catalog.js";
 
 const compact = (value: string): string => value.normalize("NFD")
@@ -16,7 +17,7 @@ export const isGamDocumentedYaleDimensionsSource = (record: ProductRecord): bool
   try {
     const url = new URL(record.url);
     const path = url.pathname.split("/").filter(Boolean);
-    return url.protocol === "https:" && url.hostname === "online.gamrentals.com" &&
+    return url.protocol === "https:" && isGamHostname(url.hostname) &&
       !url.search && !url.hash && path.length === 3 && path[0] === "es" &&
       path[1] === "carretillas-elevadora-diesel-yale" &&
       path[2]?.startsWith(`${record.reference}-`) === true &&

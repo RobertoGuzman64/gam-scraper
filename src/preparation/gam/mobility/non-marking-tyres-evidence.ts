@@ -1,3 +1,4 @@
+import { isGamHostname } from "../../../shared/gam-domain.js";
 import type { ProductRecord, SpecsMap } from "../../../contracts/catalog.js";
 import { identifiedGamMachineModel } from "../measurements/evidence/measured-machine-specs.js";
 
@@ -27,7 +28,7 @@ const identifiedXcmgVariant = (record: ProductRecord): boolean => {
   try {
     const url = new URL(record.url);
     const parts = url.pathname.split("/").filter(Boolean);
-    return url.hostname === "online.gamrentals.com" && !url.search && !url.hash &&
+    return isGamHostname(url.hostname) && !url.search && !url.hash &&
       parts.length === 3 && parts[0] === "es" &&
       parts[2]?.startsWith(`${record.reference}-`) === true &&
       normalize(parts[2]).includes(model);
@@ -59,7 +60,7 @@ const identifiedHysterElectricForklift = (record: ProductRecord): boolean => {
   try {
     const url = new URL(record.url);
     const parts = url.pathname.split("/").filter(Boolean);
-    return url.hostname === "online.gamrentals.com" && !url.search && !url.hash &&
+    return isGamHostname(url.hostname) && !url.search && !url.hash &&
       parts.length === 3 && parts[0] === "es" &&
       parts[1] === "carretillas-elevadoras-electricas-hyster" &&
       parts[2]?.startsWith(`${record.reference}-`) === true &&
@@ -101,7 +102,7 @@ export const recoverGamYaleSuperelasticTyresSpec = (record: ProductRecord): Spec
   try {
     const url = new URL(record.url);
     const parts = url.pathname.split("/").filter(Boolean);
-    if (url.hostname !== "online.gamrentals.com" || url.search || url.hash || parts.length !== 3 ||
+    if (!isGamHostname(url.hostname) || url.search || url.hash || parts.length !== 3 ||
       parts[0] !== "es" || !["yale", "carretillas-elevadoras-electricas-yale"].includes(parts[1] ?? "") ||
       !parts[2]?.startsWith(`${record.reference}-`) || !normalize(parts[2]).includes(model)) return source;
   } catch {
@@ -135,7 +136,7 @@ const identifiedSuperelasticForklift = (record: ProductRecord): boolean => {
   try {
     const url = new URL(record.url);
     const parts = url.pathname.split("/").filter(Boolean);
-    if (url.hostname !== "online.gamrentals.com" || url.search || url.hash ||
+    if (!isGamHostname(url.hostname) || url.search || url.hash ||
       parts.length !== 3 || parts[0] !== "es" ||
       !parts[2]?.startsWith(`${record.reference}-`) ||
       !normalize(parts[2]).includes(normalize(coreModel))) return false;
@@ -192,7 +193,7 @@ const verifiedMaterialIdentity = (record: ProductRecord): boolean => {
   try {
     const url = new URL(record.url);
     const parts = url.pathname.split("/").filter(Boolean);
-    return url.hostname === "online.gamrentals.com" && !url.search && !url.hash &&
+    return isGamHostname(url.hostname) && !url.search && !url.hash &&
       parts.length === 3 && parts[0] === "es" &&
       parts[2]?.startsWith(`${record.reference}-`) === true &&
       normalize(parts[2]).includes(model);

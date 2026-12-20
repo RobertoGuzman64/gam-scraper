@@ -1,21 +1,26 @@
 {
-  "startedAt": "2026-12-18T10:34:41.988Z",
-  "endedAt": "2026-12-18T10:35:20.521Z",
+  "startedAt": "2026-10-29T22:43:36.778Z",
+  "endedAt": "2026-10-29T22:44:15.165Z",
   "quality": {
     "status": "complete",
     "reasons": [],
     "published": true
   },
+  "artifacts": {
+    "csvSha256": "e3a72463782634f0e8d38adc26662a9d094ac6838b37321bc5380e6a24a3b6b2",
+    "preparationSha256": "ab2bd3f646f7d61d80bfa3622fe5ba205093f3a0f99d785bfeaf7595610c7f3a",
+    "catalogSha256": "83e0265743ba1ec0b6ebb1c1bc8bbb9cd3b26eba77d208d659d35e7a62bba792"
+  },
   "totals": {
     "categories": 1,
-    "discoveredProductUrls": 220,
-    "scrapedProductsRaw": 220,
-    "scrapedProductsByCategorySum": 220,
-    "scrapedProducts": 220,
+    "discoveredProductUrls": 221,
+    "scrapedProductsRaw": 221,
+    "scrapedProductsByCategorySum": 221,
+    "scrapedProducts": 221,
     "failures": 0,
     "dedupe": {
       "withinCategories": {
-        "kept": 220,
+        "kept": 221,
         "removed": 0,
         "byReason": {
           "reference": 0,
@@ -24,7 +29,7 @@
         }
       },
       "globalAll": {
-        "kept": 220,
+        "kept": 221,
         "removed": 0,
         "byReason": {
           "reference": 0,
@@ -39,13 +44,13 @@
       "key": "venta",
       "name": "Maquinaria en venta",
       "url": "https://sales.mercaeleva.com/es/for-sale",
-      "discoveredProductUrls": 220,
-      "expectedProductUrls": 220,
-      "scrapedProductsRaw": 220,
-      "scrapedProducts": 220,
+      "discoveredProductUrls": 221,
+      "expectedProductUrls": 221,
+      "scrapedProductsRaw": 221,
+      "scrapedProducts": 221,
       "failures": 0,
       "dedupe": {
-        "kept": 220,
+        "kept": 221,
         "removed": 0,
         "byReason": {
           "reference": 0,
@@ -54,10 +59,5 @@
         }
       }
     }
-  ],
-  "artifacts": {
-    "csvSha256": "4b7707d57860bf7c1be213a4bd8cde84312555280439fad3755ba902edf5bdfd",
-    "preparationSha256": "c956d7367c73fb0650a47d4301d959da098de95ea454396e9c4d8d03b01da97d",
-    "catalogSha256": "ce7c0a07cfab692f3890515a585b0cca164d48fa9f83bf9f898d01eea2cac9ba"
-  }
+  ]
 }

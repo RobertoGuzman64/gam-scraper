@@ -19,5 +19,6 @@ export interface ScraperProvider {
   loadListingHtml?(url: string, options: ScrapeOptions): Promise<string>;
   loadProductHtml?(url: string, options: ScrapeOptions): Promise<string>;
   discoverListing?(category: CategoryConfig, options: ScrapeOptions, onProgress?: (pages: number, found: number, stage?: string) => void): Promise<{ readonly urls: readonly string[]; readonly expectedTotal: number }>;
+  resolveCategoryRedirect?(category: CategoryConfig, options: ScrapeOptions): Promise<string | null>;
   discoverCategoryTree(rootUrl: string, options: ScrapeOptions): Promise<readonly CategoryConfig[]>;
 }

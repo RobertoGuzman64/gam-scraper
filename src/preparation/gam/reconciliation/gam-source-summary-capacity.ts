@@ -1,3 +1,4 @@
+import { GAM_HOSTNAMES } from "../../../shared/gam-domain.js";
 import type { ProductRecord } from "../../../contracts/catalog.js";
 import { numberToken } from "../../classification/attribute-utils.js";
 import { containsEditorialBrandModel, containsEditorialIdentity } from "../../editorial/identity/editorial-identity-match.js";
@@ -36,7 +37,7 @@ export const reconcileGamCorroboratedSummaryCapacity = (record: ProductRecord): 
     !containsEditorialBrandModel(title, brand, model) ||
     !containsEditorialBrandModel(longDescription, brand, model) ||
     record.specs.Marca !== brand || record.specs.Modelo !== model) return record;
-  const url = verifiedEditorialUrl(record.url, ["online.gamrentals.com"]);
+  const url = verifiedEditorialUrl(record.url, GAM_HOSTNAMES);
   const path = url?.pathname.split("/").filter(Boolean);
   const slug = path?.[2];
   if (path?.length !== 3 || path[0] !== "es" || !slug?.startsWith(`${reference}-`) ||

@@ -14,8 +14,11 @@ test("los años de fabricación declarados expresamente en un título son distin
 
 test("solo extrae un año del segmento de unidad de la URL oficial exacta", () => {
   const url = "https://online.gamrentals.com/es/preparapedidos-segunda-mano/6588-2019-yale-mo20p";
+  const currentUrl = url.replace("online.gamrentals.com", "online.gamsoluciones.com");
   assert.equal(gamUrlYear(url, "6588"), "2019");
   assert.equal(gamUrlYear(url), "2019");
+  assert.equal(gamUrlYear(currentUrl, "6588"), "2019");
+  assert.equal(gamUrlYear(currentUrl), "2019");
   for (const other of [
     [url, "6590"],
     [url.replace("6588-2019-", "6588-preparapedidos-"), "6588"],

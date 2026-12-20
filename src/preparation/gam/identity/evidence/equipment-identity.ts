@@ -1,3 +1,4 @@
+import { isGamHostname } from "../../../../shared/gam-domain.js";
 import type { ProductRecord } from "../../../../contracts/catalog.js";
 import type { Attribute, Candidate } from "../../../classification/attribute-types.js";
 import { fold } from "../../../classification/attribute-utils.js";
@@ -36,7 +37,7 @@ export const gamEquipmentIdentityCandidate = (record: ProductRecord, attribute: 
   try {
     const url = new URL(record.url);
     const path = url.pathname.split("/").filter(Boolean);
-    if (url.hostname !== "online.gamrentals.com" || path[0] !== "es") return null;
+    if (!isGamHostname(url.hostname) || path[0] !== "es") return null;
     section = path[1] ?? "";
   } catch {
     return null;

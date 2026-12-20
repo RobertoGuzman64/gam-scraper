@@ -1,3 +1,4 @@
+import { isGamHostname } from "../../../shared/gam-domain.js";
 import type { ProductRecord } from "../../../contracts/catalog.js";
 import { parseBatteryConfiguration } from "../../../catalog/normalization/spec-parsers.js";
 import { SPEC_KEY_NORMALIZATION } from "../../../catalog/normalization/spec-rules.js";
@@ -28,7 +29,7 @@ export const gamUnspecifiedTurningRadius = (record: ProductRecord): boolean => {
   let route = "";
   try {
     const url = new URL(record.url);
-    if (url.hostname !== "online.gamrentals.com") return false;
+    if (!isGamHostname(url.hostname)) return false;
     route = url.pathname.split("/").filter(Boolean)[1] ?? "";
   } catch { return false; }
   if (route !== "carretillas-elevadoras-electricas-yale") return false;
@@ -61,7 +62,7 @@ export const applyGamAliasesDetailed = (record: ProductRecord, attribute: Attrib
     let trustedSource = false;
     try {
       const url = new URL(record.url);
-      trustedSource = url.hostname === "online.gamrentals.com" && url.pathname.startsWith("/es/");
+      trustedSource = isGamHostname(url.hostname) && url.pathname.startsWith("/es/");
     } catch { trustedSource = false; }
     if (trustedSource && typeof motor === "string" && fold(motor) === "electrico" &&
       record.specs?.["Motorización"] === undefined && !hasDirectValue &&
@@ -85,7 +86,7 @@ export const applyGamAliasesDetailed = (record: ProductRecord, attribute: Attrib
   try {
     const url = new URL(record.url);
     const path = url.pathname.split("/").filter(Boolean);
-    if (url.hostname === "online.gamrentals.com" && path[0] === "es") family = path[1] ?? "";
+    if (isGamHostname(url.hostname) && path[0] === "es") family = path[1] ?? "";
   } catch { family = ""; }
   if (gamElevationIdentityConflict(record)) {
     if (attribute.name === "Modelo") return "rejected";

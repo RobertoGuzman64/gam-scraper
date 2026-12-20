@@ -1,4 +1,5 @@
 import * as cheerio from "cheerio";
+import { isGamHostname } from "../../../shared/gam-domain.js";
 import { normalizeSpace } from "./text.js";
 
 export const buildPagedUrl = (categoryUrl: string, page: number): string => {
@@ -21,7 +22,7 @@ const canonicalizeNoQueryNoHash = (url: string): string => {
 export const isProductUrl = (url: string): boolean => {
   try {
     const u = new URL(url);
-    if (u.hostname !== "online.gamrentals.com") return false;
+    if (!isGamHostname(u.hostname)) return false;
     if (!u.pathname.startsWith("/es/")) return false;
     if (u.searchParams.has("action")) return false;
 
@@ -39,7 +40,7 @@ export const isProductUrl = (url: string): boolean => {
 export const isCategoryUrl = (url: string): boolean => {
   try {
     const u = new URL(url);
-    if (u.hostname !== "online.gamrentals.com") return false;
+    if (!isGamHostname(u.hostname)) return false;
     if (!u.pathname.startsWith("/es/")) return false;
     if (u.searchParams.has("action")) return false;
 

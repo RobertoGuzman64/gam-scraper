@@ -1,3 +1,4 @@
+import { isGamHostname } from "../../../shared/gam-domain.js";
 import type { ProductRecord, SpecsMap } from "../../../contracts/catalog.js";
 import type { TechnicalRecoveryObservation } from "../../provenance/technical-recovery-observation.js";
 import type { Attribute, Candidate } from "../../classification/attribute-types.js";
@@ -8,7 +9,7 @@ const sourceFamily = (record: ProductRecord): string | null => {
   try {
     const url = new URL(record.url);
     const parts = url.pathname.split("/").filter(Boolean);
-    return url.hostname === "online.gamrentals.com" && parts[0] === "es" ? parts[1] ?? null : null;
+    return isGamHostname(url.hostname) && parts[0] === "es" ? parts[1] ?? null : null;
   } catch {
     return null;
   }
@@ -111,7 +112,7 @@ const matchesSourceReference = (record: ProductRecord): boolean => {
   try {
     const url = new URL(record.url);
     const parts = url.pathname.split("/").filter(Boolean);
-    return url.hostname === "online.gamrentals.com" && !url.search && !url.hash &&
+    return isGamHostname(url.hostname) && !url.search && !url.hash &&
       parts.length === 3 && parts[0] === "es" && parts[2]?.startsWith(`${record.reference}-`) === true;
   } catch {
     return false;

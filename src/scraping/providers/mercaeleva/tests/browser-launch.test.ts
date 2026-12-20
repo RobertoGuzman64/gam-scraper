@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { waitForDebuggingPort } from "../browser.js";
 
@@ -15,6 +16,13 @@ const withProfile = async (run: (profile: string) => Promise<void>): Promise<voi
     await rm(profile, { recursive: true, force: true });
   }
 };
+
+test("Mercaeleva: espera la paginación antes de cerrar la conexión de depuración", async () => {
+  const browserPath = fileURLToPath(new URL("../../../../../src/scraping/providers/mercaeleva/browser.ts", import.meta.url));
+  const source = await readFile(browserPath, "utf8");
+  assert.match(source, /return await collectMercaelevaPages\(\{/u);
+  assert.doesNotMatch(source, /return collectMercaelevaPages\(\{/u);
+});
 
 test("Mercaeleva: reconoce el puerto aunque el proceso inicial de Chrome haya terminado con código cero", async () => {
   await withProfile(async (profile) => {

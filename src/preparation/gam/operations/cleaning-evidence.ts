@@ -1,3 +1,4 @@
+import { isGamHostname } from "../../../shared/gam-domain.js";
 import type { ProductRecord } from "../../../contracts/catalog.js";
 import { gamHandlingModelEvidence } from "../classification/handling.js";
 
@@ -11,7 +12,7 @@ export const cleaningFamily = (record: ProductRecord): "fregadora" | "barredora"
   let section = "";
   try {
     const url = new URL(record.url);
-    if (url.hostname !== "online.gamrentals.com") return null;
+    if (!isGamHostname(url.hostname)) return null;
     const path = url.pathname.split("/").filter(Boolean);
     if (path[0] !== "es") return null;
     section = path[1] ?? "";

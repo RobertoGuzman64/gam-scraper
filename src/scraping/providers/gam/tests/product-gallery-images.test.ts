@@ -3,6 +3,19 @@ import test from "node:test";
 import { parseProductPage } from "../parsers.js";
 import { base, fixture } from "./product-details-fixture.js";
 
+test("GAM: promueve y deduplica imágenes del dominio vigente sin incorporar recomendaciones", () => {
+  const url = "https://online.gamsoluciones.com/es/plataformas-elevadoras-articuladas-diesel-segunda-mano/6607-2012-genie-z45-25-j";
+  const preferred = "https://online.gamsoluciones.com/60451-product_main_2x/2012-genie-z45-25-j.jpg";
+  const related = "https://online.gamsoluciones.com/14287-product_main_2x/carretilla-elevadora-diesel-yale-gp80vx-9.jpg";
+  const html = fixture(`<div id="product">
+    <div class="product-cover"><img src="/60451-large_default/2012-genie-z45-25-j.jpg" data-image-large-src="${preferred}?v=2"/></div>
+    <section class="related-products"><div class="product-miniature"><img src="${related}"/></div></section>
+  </div>`);
+  const parsed = parseProductPage(html, url);
+  assert.deepEqual(parsed.images, [preferred]);
+  assert.equal(parsed.image, preferred);
+});
+
 test("GAM: el respaldo de galería corta no incorpora portadas de otros productos", () => {
   const url = "https://online.gamrentals.com/es/yale/6746-preparapedidos-yale-mo10e";
   const own = "https://online.gamrentals.com/58026-product_main_2x/preparapedidos-yale-mo10e.jpg";
