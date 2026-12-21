@@ -1,30 +1,23 @@
 {
-  "startedAt": "2026-10-29T17:25:59.177Z",
-  "endedAt": "2026-10-29T17:30:38.677Z",
+  "startedAt": "2026-12-21T08:05:36.783Z",
+  "endedAt": "2026-12-21T08:10:30.080Z",
   "quality": {
     "status": "complete",
     "reasons": [
-      "Advertencia: Número de serie P177B10585U asociado a referencias distintas en gam: 6682 (https://online.gamrentals.com/es/carretillas-elevadoras-glp-segunda-mano/6682-2020-hyster-h35ft) / 6703 (https://online.gamrentals.com/es/carretillas-elevadoras-glp-segunda-mano/6703-2020-hyster-h35ft)",
-      "Advertencia: Número de serie A976B08243T asociado a referencias distintas en gam: 6835 (https://online.gamrentals.com/es/carretillas-elevadoras-electricas-segunda-mano/6835-2019-yale-erp35vl) / 6858 (https://online.gamrentals.com/es/carretillas-elevadoras-electricas-segunda-mano/6858-2019-yale-erp35vl)",
-      "Advertencia: Número de serie NRXL3AALS10000101 asociado a referencias distintas en gam: 6807 (https://online.gamrentals.com/es/motocicletas-electricas-segunda-mano/6807-zero-motorcycles-ds-144) / 6806 (https://online.gamrentals.com/es/furgonetas-electricas-de-ocasion/6806-musoshi-pop-up-mini)"
+      "Advertencia: Número de serie NRXL3AALS10000101 asociado a referencias distintas en gam: 6807 (https://online.gamsoluciones.com/es/motocicletas-electricas-segunda-mano/6807-zero-motorcycles-ds-144) / 6806 (https://online.gamsoluciones.com/es/furgonetas-electricas-de-ocasion/6806-musoshi-pop-up-mini)"
     ],
     "published": true
   },
-  "artifacts": {
-    "csvSha256": "e1ee7ee3650a031928a7f1e2575f05b6d29b0f5cd64be290d50d658569fe4722",
-    "preparationSha256": "a931da446e34082bef9c83c686f25d74faea523a7c4cd89a418c7167d147e928",
-    "catalogSha256": "855865e4a99f709cd9b10b68e77d594841b8cbd8c64b4fc9eb851cb397162483"
-  },
   "totals": {
     "categories": 15,
-    "discoveredProductUrls": 1794,
-    "scrapedProductsRaw": 1794,
-    "scrapedProductsByCategorySum": 1794,
-    "scrapedProducts": 983,
+    "discoveredProductUrls": 1668,
+    "scrapedProductsRaw": 1668,
+    "scrapedProductsByCategorySum": 1668,
+    "scrapedProducts": 924,
     "failures": 0,
     "dedupe": {
       "withinCategories": {
-        "kept": 1794,
+        "kept": 1668,
         "removed": 0,
         "byReason": {
           "reference": 0,
@@ -33,10 +26,10 @@
         }
       },
       "globalAll": {
-        "kept": 983,
-        "removed": 811,
+        "kept": 924,
+        "removed": 744,
         "byReason": {
-          "reference": 811,
+          "reference": 744,
           "serialNumber": 0,
           "canonicalUrl": 0
         }
@@ -47,14 +40,14 @@
     {
       "key": "elevacion",
       "name": "Elevación",
-      "url": "https://online.gamrentals.com/es/8-plataformas-elevadoras-segunda-mano",
-      "discoveredProductUrls": 88,
-      "expectedProductUrls": 88,
-      "scrapedProductsRaw": 88,
-      "scrapedProducts": 88,
+      "url": "https://online.gamsoluciones.com/es/8-plataformas-elevadoras-segunda-mano",
+      "discoveredProductUrls": 61,
+      "expectedProductUrls": 61,
+      "scrapedProductsRaw": 61,
+      "scrapedProducts": 61,
       "failures": 0,
       "dedupe": {
-        "kept": 88,
+        "kept": 61,
         "removed": 0,
         "byReason": {
           "reference": 0,
@@ -66,14 +59,14 @@
     {
       "key": "manutencion",
       "name": "Manutención",
-      "url": "https://online.gamrentals.com/es/9-maquinaria-manutencion-segunda-mano",
-      "discoveredProductUrls": 115,
-      "expectedProductUrls": 115,
-      "scrapedProductsRaw": 115,
-      "scrapedProducts": 115,
+      "url": "https://online.gamsoluciones.com/es/9-maquinaria-manutencion-segunda-mano",
+      "discoveredProductUrls": 78,
+      "expectedProductUrls": 78,
+      "scrapedProductsRaw": 78,
+      "scrapedProducts": 78,
       "failures": 0,
       "dedupe": {
-        "kept": 115,
+        "kept": 78,
         "removed": 0,
         "byReason": {
           "reference": 0,
@@ -85,14 +78,14 @@
     {
       "key": "manipulacion",
       "name": "Manipulación",
-      "url": "https://online.gamrentals.com/es/10-maquinaria-manipulacion-segunda-mano",
-      "discoveredProductUrls": 5,
-      "expectedProductUrls": 5,
-      "scrapedProductsRaw": 5,
-      "scrapedProducts": 5,
+      "url": "https://online.gamsoluciones.com/es/10-maquinaria-manipulacion-segunda-mano",
+      "discoveredProductUrls": 4,
+      "expectedProductUrls": 4,
+      "scrapedProductsRaw": 4,
+      "scrapedProducts": 4,
       "failures": 0,
       "dedupe": {
-        "kept": 5,
+        "kept": 4,
         "removed": 0,
         "byReason": {
           "reference": 0,
@@ -104,14 +97,14 @@
     {
       "key": "energia",
       "name": "Energía",
-      "url": "https://online.gamrentals.com/es/11-maquinaria-energia-segunda-mano",
-      "discoveredProductUrls": 1,
-      "expectedProductUrls": 1,
-      "scrapedProductsRaw": 1,
-      "scrapedProducts": 1,
+      "url": "https://online.gamsoluciones.com/es/11-maquinaria-energia-segunda-mano",
+      "discoveredProductUrls": 0,
+      "redirectedTo": "maquinaria",
+      "scrapedProductsRaw": 0,
+      "scrapedProducts": 0,
       "failures": 0,
       "dedupe": {
-        "kept": 1,
+        "kept": 0,
         "removed": 0,
         "byReason": {
           "reference": 0,
@@ -123,14 +116,14 @@
     {
       "key": "otros",
       "name": "Otros equipos",
-      "url": "https://online.gamrentals.com/es/12-resto-maquinaria-segunda-mano",
-      "discoveredProductUrls": 13,
-      "expectedProductUrls": 13,
-      "scrapedProductsRaw": 13,
-      "scrapedProducts": 13,
+      "url": "https://online.gamsoluciones.com/es/12-resto-maquinaria-segunda-mano",
+      "discoveredProductUrls": 7,
+      "expectedProductUrls": 7,
+      "scrapedProductsRaw": 7,
+      "scrapedProducts": 7,
       "failures": 0,
       "dedupe": {
-        "kept": 13,
+        "kept": 7,
         "removed": 0,
         "byReason": {
           "reference": 0,
@@ -142,7 +135,7 @@
     {
       "key": "movilidad",
       "name": "Vehículos de ocasión",
-      "url": "https://online.gamrentals.com/es/32-vehiculos-segunda-mano",
+      "url": "https://online.gamsoluciones.com/es/32-vehiculos-segunda-mano",
       "discoveredProductUrls": 5,
       "expectedProductUrls": 5,
       "scrapedProductsRaw": 5,
@@ -161,14 +154,14 @@
     {
       "key": "maquinaria",
       "name": "Maquinaria de ocasión",
-      "url": "https://online.gamrentals.com/es/3-maquinaria-segunda-mano",
-      "discoveredProductUrls": 252,
-      "expectedProductUrls": 252,
-      "scrapedProductsRaw": 252,
-      "scrapedProducts": 252,
+      "url": "https://online.gamsoluciones.com/es/3-maquinaria-segunda-mano",
+      "discoveredProductUrls": 187,
+      "expectedProductUrls": 187,
+      "scrapedProductsRaw": 187,
+      "scrapedProducts": 187,
       "failures": 0,
       "dedupe": {
-        "kept": 252,
+        "kept": 187,
         "removed": 0,
         "byReason": {
           "reference": 0,
@@ -180,14 +173,14 @@
     {
       "key": "elevacion-nueva",
       "name": "Plataformas elevadoras nuevas",
-      "url": "https://online.gamrentals.com/es/33-plataformas-elevadoras-nuevas",
-      "discoveredProductUrls": 120,
-      "expectedProductUrls": 120,
-      "scrapedProductsRaw": 120,
-      "scrapedProducts": 120,
+      "url": "https://online.gamsoluciones.com/es/33-plataformas-elevadoras-nuevas",
+      "discoveredProductUrls": 119,
+      "expectedProductUrls": 119,
+      "scrapedProductsRaw": 119,
+      "scrapedProducts": 119,
       "failures": 0,
       "dedupe": {
-        "kept": 120,
+        "kept": 119,
         "removed": 0,
         "byReason": {
           "reference": 0,
@@ -199,14 +192,14 @@
     {
       "key": "carretillas-nuevas",
       "name": "Carretillas elevadoras nuevas",
-      "url": "https://online.gamrentals.com/es/34-carretillas-elevadoras-nuevas",
-      "discoveredProductUrls": 305,
-      "expectedProductUrls": 305,
-      "scrapedProductsRaw": 305,
-      "scrapedProducts": 305,
+      "url": "https://online.gamsoluciones.com/es/34-carretillas-elevadoras-nuevas",
+      "discoveredProductUrls": 308,
+      "expectedProductUrls": 308,
+      "scrapedProductsRaw": 308,
+      "scrapedProducts": 308,
       "failures": 0,
       "dedupe": {
-        "kept": 305,
+        "kept": 308,
         "removed": 0,
         "byReason": {
           "reference": 0,
@@ -218,7 +211,7 @@
     {
       "key": "apiladores-nuevos",
       "name": "Apiladores nuevos",
-      "url": "https://online.gamrentals.com/es/35-maquinas-apiladoras-nuevas",
+      "url": "https://online.gamsoluciones.com/es/35-maquinas-apiladoras-nuevas",
       "discoveredProductUrls": 59,
       "expectedProductUrls": 59,
       "scrapedProductsRaw": 59,
@@ -237,7 +230,7 @@
     {
       "key": "otros-nuevos",
       "name": "Otros equipos nuevos",
-      "url": "https://online.gamrentals.com/es/37-otra-maquinaria-nueva",
+      "url": "https://online.gamsoluciones.com/es/37-otra-maquinaria-nueva",
       "discoveredProductUrls": 49,
       "expectedProductUrls": 49,
       "scrapedProductsRaw": 49,
@@ -256,7 +249,7 @@
     {
       "key": "portaferetros",
       "name": "Portaféretros nuevos",
-      "url": "https://online.gamrentals.com/es/784-portaferetros-nuevos",
+      "url": "https://online.gamsoluciones.com/es/784-portaferetros-nuevos",
       "discoveredProductUrls": 9,
       "expectedProductUrls": 9,
       "scrapedProductsRaw": 9,
@@ -275,14 +268,14 @@
     {
       "key": "limpieza-barredoras",
       "name": "Barredoras industriales nuevas",
-      "url": "https://online.gamrentals.com/es/152-barredoras-industriales-nuevas",
-      "discoveredProductUrls": 16,
-      "expectedProductUrls": 16,
-      "scrapedProductsRaw": 16,
-      "scrapedProducts": 16,
+      "url": "https://online.gamsoluciones.com/es/152-barredoras-industriales-nuevas",
+      "discoveredProductUrls": 17,
+      "expectedProductUrls": 17,
+      "scrapedProductsRaw": 17,
+      "scrapedProducts": 17,
       "failures": 0,
       "dedupe": {
-        "kept": 16,
+        "kept": 17,
         "removed": 0,
         "byReason": {
           "reference": 0,
@@ -294,14 +287,14 @@
     {
       "key": "limpieza-fregadoras",
       "name": "Fregadoras industriales nuevas",
-      "url": "https://online.gamrentals.com/es/153-fregadoras-industriales-nuevas",
-      "discoveredProductUrls": 35,
-      "expectedProductUrls": 35,
-      "scrapedProductsRaw": 35,
-      "scrapedProducts": 35,
+      "url": "https://online.gamsoluciones.com/es/153-fregadoras-industriales-nuevas",
+      "discoveredProductUrls": 37,
+      "expectedProductUrls": 37,
+      "scrapedProductsRaw": 37,
+      "scrapedProducts": 37,
       "failures": 0,
       "dedupe": {
-        "kept": 35,
+        "kept": 37,
         "removed": 0,
         "byReason": {
           "reference": 0,
@@ -313,14 +306,14 @@
     {
       "key": "marcas-nuevas",
       "name": "Maquinaria nueva por marcas",
-      "url": "https://online.gamrentals.com/es/38-marcas",
-      "discoveredProductUrls": 722,
-      "expectedProductUrls": 722,
-      "scrapedProductsRaw": 722,
-      "scrapedProducts": 722,
+      "url": "https://online.gamsoluciones.com/es/38-marcas",
+      "discoveredProductUrls": 728,
+      "expectedProductUrls": 728,
+      "scrapedProductsRaw": 728,
+      "scrapedProducts": 728,
       "failures": 0,
       "dedupe": {
-        "kept": 722,
+        "kept": 728,
         "removed": 0,
         "byReason": {
           "reference": 0,
@@ -329,5 +322,10 @@
         }
       }
     }
-  ]
+  ],
+  "artifacts": {
+    "csvSha256": "c9c786701ffbaf850f9375cd7d053d361a5cdc62cbd46a5dd3cbe94479cc02f8",
+    "preparationSha256": "4dbc4504ca0269e488901d510488b295494588476982dfebcb611975f4c8eac5",
+    "catalogSha256": "5276ea7a0626eedce08714f82695423cbcc1dc56b2e8e83a8ee54303b82f256c"
+  }
 }

@@ -1,10 +1,10 @@
 {
   "version": 1,
   "providerId": "gam",
-  "prefix": "scrape-gam-marzo-2026",
-  "scope": "10907b02e73059d7",
-  "startedAt": "2026-10-29T17:25:59.177Z",
-  "endedAt": "2026-10-29T17:30:38.677Z",
-  "productCount": 983,
-  "catalogSha256": "855865e4a99f709cd9b10b68e77d594841b8cbd8c64b4fc9eb851cb397162483"
+  "prefix": "scrape-gam",
+  "scope": "c719e574c1d010a8",
+  "startedAt": "2026-12-21T08:05:36.783Z",
+  "endedAt": "2026-12-21T08:10:30.080Z",
+  "productCount": 924,
+  "catalogSha256": "5276ea7a0626eedce08714f82695423cbcc1dc56b2e8e83a8ee54303b82f256c"
 }
