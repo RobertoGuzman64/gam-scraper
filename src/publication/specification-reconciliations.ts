@@ -8,6 +8,7 @@ import { normalizeManainTechnicalSpecs } from "../preparation/manain/normalizati
 import type { ImportCandidate } from "../commercial/legacy-export/contracts.js";
 import { withdrawnTechnicalSpecIdentities } from "../catalog/withdrawn-technical-specs.js";
 import type { PublicationDifference } from "./publication-contracts.js";
+import { isGamProductRouteMigration } from "../shared/gam-domain.js";
 
 export type SpecificationReconciliation = {
   readonly resolved: readonly string[];
@@ -81,6 +82,11 @@ const verifiedMercaelevaRemovals: typeof verifiedCorrections = {
   "ref:m119-9334:Horas laborales": { model: "EPL185", previous: "−1 h", replacement: {} }
 };
 
+const matchesPublishedSource = (
+  providerId: string, previous: string, current: string, reference: string
+): boolean => previous === current || providerId === "gam" &&
+  isGamProductRouteMigration(previous, current, reference);
+
 const reconcilesPreparedTechnicalRemoval = (
   providerId: string, field: string, old: ImportCandidate, updated: ImportCandidate,
   source: ProductRecord
@@ -88,8 +94,8 @@ const reconcilesPreparedTechnicalRemoval = (
   const specs = source.specs;
   if (!specs || source.providerId !== providerId || old.providerId !== providerId || updated.providerId !== providerId ||
     !source.reference || source.reference !== old.reference || source.reference !== updated.reference ||
-    source.url !== old.sourceUrl || source.url !== updated.sourceUrl ||
-    old.externalReference !== updated.externalReference || !Object.hasOwn(specs, field) ||
+    !matchesPublishedSource(providerId, old.sourceUrl, source.url, source.reference) ||
+    source.url !== updated.sourceUrl || old.externalReference !== updated.externalReference || !Object.hasOwn(specs, field) ||
     !isDeepStrictEqual(old.spec[field], specs[field]) || Object.hasOwn(updated.spec, field)) return false;
   if (!isEmptyTechnicalMeasure(field, specs[field])) {
     if (field === "Peso") {
@@ -145,14 +151,16 @@ export const reconcileRemovedSpecifications = (
       item.providerId === providerId && `ref:${item.reference.toLowerCase()}` === identity &&
       item.field === removedKey);
     if (withdrawn && old && updated && old.sourceUrl === withdrawn.sourceUrl &&
-      updated.sourceUrl === withdrawn.sourceUrl && old.reference === withdrawn.reference &&
+      matchesPublishedSource(providerId, withdrawn.sourceUrl, updated.sourceUrl, withdrawn.reference) &&
+      old.reference === withdrawn.reference &&
       updated.reference === withdrawn.reference && (old.spec["Modelo"] ?? null) === withdrawn.model &&
       (updated.spec["Modelo"] ?? null) === withdrawn.model && old.spec[removedKey] === withdrawn.value &&
       !Object.hasOwn(updated.spec, removedKey)) {
       resolved.push(key);
       continue;
     }
-    if (rule && old && updated && old.sourceUrl === updated.sourceUrl &&
+    if (rule && old && updated &&
+      matchesPublishedSource(providerId, old.sourceUrl, updated.sourceUrl, old.reference ?? "") &&
       old.reference === updated.reference && old.spec["Modelo"] === rule.model &&
       updated.spec["Modelo"] === (rule.replacement["Modelo"] ?? rule.model) &&
       old.spec[removedKey] === rule.previous && !Object.hasOwn(updated.spec, removedKey) &&

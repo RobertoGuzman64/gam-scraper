@@ -1,3 +1,4 @@
+import { matchesGamSourceUrl } from "../../../shared/gam-domain.js";
 import { isGamHostname } from "../../../shared/gam-domain.js";
 import type { ProductRecord } from "../../../contracts/catalog.js";
 import type { Attribute, Candidate } from "../../classification/attribute-types.js";
@@ -66,7 +67,7 @@ const unsupportedCommercialPowerTeaser = (record: ProductRecord): boolean => {
 const documentedDevolPower = (record: ProductRecord): Candidate | null => {
   if (record.categoryKey !== "energia" || record.condition !== "Segunda mano" ||
     record.reference !== "6834" ||
-    record.url !== "https://online.gamrentals.com/es/generadores-electricos-segunda-mano/6834-2026-devol-vgr-30" ||
+    !matchesGamSourceUrl(record.url, "https://online.gamrentals.com/es/generadores-electricos-segunda-mano/6834-2026-devol-vgr-30") ||
     record.title !== "Grupo electrógeno DEVOL VGR-30" ||
     record.brand !== "DEVOL" || record.model !== "VGR-30" || record.year !== "2026" ||
     record.specs?.["Marca"] !== "DEVOL" || record.specs?.["Modelo"] !== "VGR-30" ||

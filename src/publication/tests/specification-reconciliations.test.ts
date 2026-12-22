@@ -222,3 +222,17 @@ test("la corrección compuesta histórica exige todos los destinos acreditados",
   }
   assert.equal(evaluate({ ...updated, spec: { ...updated.spec, "Capacidad de la batería (Ah)": "735 Ah" } }).accepted, false);
 });
+
+test("las correcciones técnicas acreditadas conservan su prueba tras la migración GAM", () => {
+  const item = accreditedReconciliationCases.find((entry) => entry.reference === "6688");
+  assert.ok(item);
+  const old = reconciliationProduct(item, item.previousSpec);
+  const updated = {
+    ...reconciliationProduct(item, item.nextSpec),
+    sourceUrl: item.sourceUrl.replace("online.gamrentals.com", "online.gamsoluciones.com")
+  };
+  const diff = differenceBetween("before", "after", [old], [updated]);
+  assert.ok(diff.removedSpecifications.includes("ref:6688:ALFA ROMEO"));
+  assert.ok(reconcileRemovedSpecifications("gam", diff, [old], [updated]).resolved.includes("ref:6688:ALFA ROMEO"));
+  assert.equal(evaluateIndividualPublicationDifference("gam", diff, [old], [updated], null).accepted, false);
+});

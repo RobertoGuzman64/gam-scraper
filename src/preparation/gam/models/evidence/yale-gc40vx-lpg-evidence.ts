@@ -1,3 +1,4 @@
+import { matchesGamSourceUrl } from "../../../../shared/gam-domain.js";
 import { createHash } from "node:crypto";
 import type { ProductRecord } from "../../../../contracts/catalog.js";
 
@@ -14,7 +15,7 @@ const digest = (value: string): string => createHash("sha256").update(value).dig
 
 const identified = (record: ProductRecord): boolean =>
   record.providerId === "gam" && record.reference === evidence.reference &&
-  record.url === evidence.url && record.categoryKey === "carretillas-nuevas" &&
+  matchesGamSourceUrl(record.url, evidence.url) && record.categoryKey === "carretillas-nuevas" &&
   record.condition === "Nuevo" && record.externalReference === evidence.model &&
   record.brand === "YALE" && record.model === evidence.model &&
   record.specs?.["Marca"] === "YALE" && record.specs?.["Modelo"] === evidence.model;

@@ -1,3 +1,4 @@
+import { matchesGamSourceUrl } from "../../../shared/gam-domain.js";
 import type { ProductRecord, SpecsMap } from "../../../contracts/catalog.js";
 import { verifiedGamSourceVariant } from "../identity/evidence/source-variant-identity.js";
 
@@ -7,7 +8,7 @@ const normalized = (text: string): string => text.toLowerCase().normalize("NFD")
 const specialIdentity = (record: ProductRecord): boolean => {
   if (record.reference === "4021" && record.brand === null && record.model === "BF M20" &&
     record.title === "Barredora fregadora TENNANT BF M20" && record.specs?.["Modelo"] === "BF M20" &&
-    record.url === "https://online.gamrentals.com/es/fregadoras-industriales-nuevas/4021-bf-m20") {
+    matchesGamSourceUrl(record.url, "https://online.gamrentals.com/es/fregadoras-industriales-nuevas/4021-bf-m20")) {
     return [record.shortDescription, record.longDescription].every((description) =>
       normalized(description ?? "").includes("tennantbfm20"));
   }
@@ -15,7 +16,7 @@ const specialIdentity = (record: ProductRecord): boolean => {
     record.title === "Preparapedidos 1000 Kg Yale MO10E" &&
     (record.specs?.["Capacidad de carga (kg)"] === undefined ||
       record.specs["Capacidad de carga (kg)"] === "1000 KG") &&
-    record.url === "https://online.gamrentals.com/es/yale/6746-preparapedidos-yale-mo10e") {
+    matchesGamSourceUrl(record.url, "https://online.gamrentals.com/es/yale/6746-preparapedidos-yale-mo10e")) {
     return [record.shortDescription, record.longDescription].every((description) =>
       normalized(description ?? "").includes("yalemo10e"));
   }

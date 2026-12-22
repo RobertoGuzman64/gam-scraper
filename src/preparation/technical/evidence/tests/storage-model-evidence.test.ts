@@ -16,11 +16,13 @@ const offer = (): ProductRecord => ({
 });
 const recover = (record: ProductRecord) => recoverReviewedModelTechnicalSpecs(record, record.specs ?? {});
 
-test("incorpora el paso de posicionamiento acreditado sin inferir alturas ni separaciones fijas", () => {
+test("incorpora el paso y las medidas documentadas sin inferir alturas ni separaciones fijas", () => {
   const record = offer();
   const before = structuredClone(record);
   const result = recover(record);
-  assert.deepEqual(result, { ...record.specs, [field]: "25 mm" });
+  assert.deepEqual(result, { ...record.specs, [field]: "25 mm",
+    "Anchura de bandeja": "2500 mm", "Anchura exterior del almacén": "2917 mm",
+    "Carga neta por bandeja": "250 kg", "Profundidad de bandeja": "857 mm" });
   assert.deepEqual(record, before);
   assert.equal(recoverReviewedModelTechnicalSpecs(record, result), result);
   const prepared = prepareSourceProduct(record);

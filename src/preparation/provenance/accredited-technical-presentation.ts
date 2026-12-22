@@ -1,5 +1,6 @@
 import { isDeepStrictEqual } from "node:util";
 import type { ProductRecord, SpecsMap, SpecValue } from "../../contracts/catalog.js";
+import { isGamProductRouteMigration } from "../../shared/gam-domain.js";
 import type { ImportCandidate } from "../../commercial/legacy-export/contracts.js";
 import { normalizeSpecKey } from "../../catalog/normalization/normalize-specs.js";
 import { prepareSourceProduct } from "../prepare-product.js";
@@ -53,7 +54,9 @@ const identitySpecs = (specs: SpecsMap): SpecsMap => Object.fromEntries(Object.e
 
 const publicationIdentityMatches = (previous: ImportCandidate, candidate: ImportCandidate): boolean =>
   previous.providerId === candidate.providerId && previous.reference === candidate.reference &&
-  previous.sourceUrl === candidate.sourceUrl && previous.externalReference === candidate.externalReference &&
+  (previous.sourceUrl === candidate.sourceUrl || previous.providerId === "gam" &&
+    isGamProductRouteMigration(previous.sourceUrl, candidate.sourceUrl, previous.reference ?? "")) &&
+  previous.externalReference === candidate.externalReference &&
   previous.category === candidate.category && previous.categorySellID === candidate.categorySellID &&
   Boolean(candidate.title?.trim()) && previous.title === candidate.title &&
   isDeepStrictEqual(identitySpecs(previous.spec), identitySpecs(candidate.spec));

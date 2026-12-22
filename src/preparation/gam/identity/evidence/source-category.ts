@@ -1,3 +1,4 @@
+import { matchesGamSourceUrl } from "../../../../shared/gam-domain.js";
 import { createHash } from "node:crypto";
 import type { ProductRecord } from "../../../../contracts/catalog.js";
 import { fold } from "../../../classification/category-utils.js";
@@ -101,7 +102,7 @@ const documentedMusoshiQuadricycle = (record: ProductRecord, title: string, shor
   const specs = record.specs;
   return record.providerId === "gam" && record.categoryKey === "maquinaria" &&
     record.condition === "Segunda mano" && record.reference === "6806" &&
-    record.url === "https://online.gamrentals.com/es/furgonetas-electricas-de-ocasion/6806-musoshi-pop-up-mini" &&
+    matchesGamSourceUrl(record.url, "https://online.gamrentals.com/es/furgonetas-electricas-de-ocasion/6806-musoshi-pop-up-mini") &&
     record.externalReference === "INQ-04323" && record.brand === null &&
     record.model === "P1.6" && record.year === "2024" &&
     record.serialNumber === "NRXL3AALS10000101" &&
@@ -126,7 +127,7 @@ const documentedSkyDeckAccessory = (record: ProductRecord, title: string): boole
   const specs = record.specs;
   return record.providerId === "gam" && record.categoryKey === "marcas-nuevas" &&
     record.condition === "Nuevo" && record.reference === "2364" &&
-    record.url === "https://online.gamrentals.com/es/plataformas-elevadoras-bravi/2364-sky-deck" &&
+    matchesGamSourceUrl(record.url, "https://online.gamrentals.com/es/plataformas-elevadoras-bravi/2364-sky-deck") &&
     record.externalReference === "SKY" && title === "sky deck" &&
     normalize(record.brand) === "bravi" && normalize(record.model) === "sky deck" &&
     !record.shortDescription?.trim() && !record.longDescription?.trim() &&

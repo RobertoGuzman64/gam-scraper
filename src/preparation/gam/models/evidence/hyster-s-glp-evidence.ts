@@ -1,3 +1,4 @@
+import { matchesGamSourceUrl } from "../../../../shared/gam-domain.js";
 import { createHash } from "node:crypto";
 import type { ProductRecord } from "../../../../contracts/catalog.js";
 
@@ -52,7 +53,7 @@ const preparedSummary = (item: VerifiedModel): string =>
 const identified = (record: ProductRecord, item: VerifiedModel): boolean =>
   record.providerId === "gam" && record.reference === item.reference &&
   record.categoryKey === "carretillas-nuevas" && record.condition === "Nuevo" &&
-  record.url === item.url && record.brand === "HYSTER" && record.model === item.model &&
+  matchesGamSourceUrl(record.url, item.url) && record.brand === "HYSTER" && record.model === item.model &&
   record.specs?.["Marca"] === "HYSTER" && record.specs?.["Modelo"] === item.model &&
   record.specs?.["Tipo motor"] === "Kubota 3.8L LPG" &&
   record.specs?.["Capacidad de carga (kg)"] === `${item.capacity} KG`;

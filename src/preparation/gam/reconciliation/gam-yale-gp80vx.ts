@@ -1,3 +1,4 @@
+import { matchesGamSourceUrl } from "../../../shared/gam-domain.js";
 import { createHash } from "node:crypto";
 import type { ProductRecord } from "../../../contracts/catalog.js";
 
@@ -9,7 +10,7 @@ const fingerprint = (record: ProductRecord): string => createHash("sha256")
 
 export const reconcileGamVerifiedYaleGp80vx = (record: ProductRecord): ProductRecord => {
   if (record.providerId !== "gam" || record.reference !== "2328" ||
-    record.url !== "https://online.gamrentals.com/es/carretillas-elevadora-diesel-yale/2328-carretilla-frontal-diesel-yale-gp80svx" ||
+    !matchesGamSourceUrl(record.url, "https://online.gamrentals.com/es/carretillas-elevadora-diesel-yale/2328-carretilla-frontal-diesel-yale-gp80svx") ||
     record.categoryKey !== "carretillas-nuevas" || record.condition !== "Nuevo" ||
     record.brand !== "YALE" || record.model !== "GDP/GLP80VX" ||
     record.specs?.Marca !== "YALE" || record.specs.Modelo !== "GDP/GLP80VX" ||

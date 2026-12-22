@@ -1,3 +1,4 @@
+import { matchesGamSourceUrl } from "../../../shared/gam-domain.js";
 import { isGamHostname } from "../../../shared/gam-domain.js";
 import type { ProductRecord, SpecsMap } from "../../../contracts/catalog.js";
 import { identifiedGamMachineModel } from "../measurements/evidence/measured-machine-specs.js";
@@ -59,7 +60,7 @@ const isVerifiedUsedElectricMobility = (record: ProductRecord): boolean => {
     record.condition !== "Segunda mano" || !record.reference) return false;
   if (record.reference === "6805") {
     return record.title === "LVNENG LX05" && record.brand === null && record.model === null &&
-      record.url === "https://online.gamrentals.com/es/ciclomotores-electricos-segunda-mano/6805-lvneng-lx05" &&
+      matchesGamSourceUrl(record.url, "https://online.gamrentals.com/es/ciclomotores-electricos-segunda-mano/6805-lvneng-lx05") &&
       normalize(record.shortDescription ?? "").includes("lvnenglx05") &&
       normalize(record.longDescription ?? "").includes("lvnenglx05");
   }
@@ -88,7 +89,7 @@ const verifiedLithiumWithoutAlternative = (record: ProductRecord): boolean => {
   if (record.providerId === "gam" && record.categoryKey === "marcas-nuevas" &&
     record.condition === "Nuevo" && record.reference === "915" && record.brand === "YALE" &&
     record.model === "MPC15" && record.specs?.["Marca"] === "YALE" && record.specs?.["Modelo"] === "MPC15" &&
-    record.url === "https://online.gamrentals.com/es/transpaletas-yale/915-transpaleta-propulsada-con-ion-de-litio" &&
+    matchesGamSourceUrl(record.url, "https://online.gamrentals.com/es/transpaletas-yale/915-transpaleta-propulsada-con-ion-de-litio") &&
     [record.title, record.shortDescription, text].every((part) => normalize(part ?? "").includes("yale") &&
       normalize(part ?? "").includes("mpc15"))) return !alternativeChemistry.test(text);
   if (record.providerId === "gam" && record.reference === "2037" &&

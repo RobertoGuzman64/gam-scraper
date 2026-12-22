@@ -1,3 +1,4 @@
+import { matchesGamSourceUrl } from "../../../../shared/gam-domain.js";
 import { createHash } from "node:crypto";
 import type { ProductRecord } from "../../../../contracts/catalog.js";
 import { containsEditorialIdentity } from "../../../editorial/identity/editorial-identity-match.js";
@@ -87,7 +88,7 @@ export const reconcileGamVerifiedManufacturerLoad = (record: ProductRecord): Pro
   if (record.providerId !== "gam" || record.condition !== "Nuevo" || !record.brand || !record.model ||
     !record.title || !record.shortDescription || !record.longDescription) return record;
   const model = record.model;
-  const entry = verified.find((item) => item.reference === record.reference && item.url === record.url &&
+  const entry = verified.find((item) => item.reference === record.reference && matchesGamSourceUrl(record.url, item.url) &&
     item.brand === record.brand && compact(item.model) === compact(model) &&
     item.categoryKey === record.categoryKey && item.capacity === record.specs?.["Capacidad de carga (kg)"]);
   if (!entry || sourceHash(record) !== entry.sourceHash || record.specs?.Marca !== entry.brand || compact(String(record.specs?.Modelo ?? "")) !== compact(entry.model) ||

@@ -1,3 +1,4 @@
+import { matchesGamSourceUrl } from "../../../shared/gam-domain.js";
 import type { ProductRecord, SpecsMap } from "../../../contracts/catalog.js";
 
 type VerifiedUnit = {
@@ -41,7 +42,7 @@ const units: Readonly<Record<string, VerifiedUnit>> = {
 
 const recognized = (record: ProductRecord): VerifiedUnit | null => {
   const unit = record.reference ? units[record.reference] : undefined;
-  if (!unit || record.providerId !== "gam" || record.url !== unit.url ||
+  if (!unit || record.providerId !== "gam" || !matchesGamSourceUrl(record.url, unit.url) ||
     record.categoryKey !== "manutencion" || record.condition !== "Segunda mano" ||
     record.brand !== "HYSTER" || record.model !== "H4.5FTS5" ||
     record.title !== "Carretilla elevadora GLP 4500Kg HYSTER H4.5FTS6" ||

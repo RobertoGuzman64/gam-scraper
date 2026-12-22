@@ -5,6 +5,10 @@ import {
   GAM_HOSTNAMES,
   GAM_LEGACY_HOSTNAME,
   gamUrl,
+  isGamDomainMigration,
+  matchesGamSourceUrl,
+  legacyGamSourceUrl,
+  isGamProductRouteMigration,
   isGamHostname,
   isGamHttpsUrl,
   isGamSpanishUrl,
@@ -32,4 +36,37 @@ test("GAM: las utilidades de URL mantienen HTTPS y la ruta como condiciones inde
   assert.equal(isGamHttpsUrl(current.replace("online.gamsoluciones.com", "example.com")), false);
   assert.equal(isGamHttpsUrl(current.replace("https://", "https://user@")), false);
   assert.equal(isGamHttpsUrl(current.replace("online.gamsoluciones.com", "online.gamsoluciones.com:444")), false);
+});
+
+test("GAM: acredita el cambio de host y separa una migración de ruta de un origen distinto", () => {
+  const old = "https://online.gamrentals.com/es/carretillas-nuevas/6746-yale-mo10e";
+  const current = "https://online.gamsoluciones.com/es/carretillas-nuevas/6746-yale-mo10e";
+  const moved = "https://online.gamsoluciones.com/es/yale/6746-yale-mo10e";
+  assert.equal(isGamDomainMigration(old, current), true);
+  assert.equal(isGamDomainMigration(old, moved), false);
+  assert.equal(isGamProductRouteMigration(old, current, "6746"), true);
+  assert.equal(isGamProductRouteMigration(old, moved, "6746"), true);
+  assert.equal(isGamProductRouteMigration(old, moved, "6747"), false);
+  assert.equal(isGamProductRouteMigration(old, "https://online.gamsoluciones.com/es/yale/6746-otro-modelo", "6746"), true);
+  assert.equal(isGamProductRouteMigration(old, "https://example.com/es/yale/6746-yale-mo10e", "6746"), false);
+  assert.equal(isGamProductRouteMigration(old, "http://online.gamsoluciones.com/es/yale/6746-yale-mo10e", "6746"), false);
+  assert.equal(isGamProductRouteMigration(old, "https://online.gamsoluciones.com/es/yale/9999-yale-mo10e", "6746"), false);
+  assert.equal(isGamDomainMigration(current, old), false);
+  assert.equal(isGamDomainMigration(old, `${current}?variant=other`), false);
+  assert.equal(isGamProductRouteMigration(old, `${current}?variant=other`, "6746"), false);
+});
+
+test("GAM: las evidencias históricas solo se reutilizan con cambio exclusivo de dominio", () => {
+  const legacy = "https://online.gamrentals.com/es/tennant/4023-bca-s7";
+  const current = "https://online.gamsoluciones.com/es/tennant/4023-bca-s7";
+  assert.equal(matchesGamSourceUrl(legacy, legacy), true);
+  assert.equal(matchesGamSourceUrl(current, legacy), true);
+  assert.equal(matchesGamSourceUrl(legacy, current), false);
+  assert.equal(matchesGamSourceUrl(current.replace("/tennant/", "/barredoras/"), legacy), false);
+  assert.equal(matchesGamSourceUrl(`${current}?edition=2`, legacy), false);
+  assert.equal(matchesGamSourceUrl(current.replace("online.gamsoluciones.com", "example.com"), legacy), false);
+  assert.equal(matchesGamSourceUrl(current.replace("https:", "http:"), legacy), false);
+  assert.equal(legacyGamSourceUrl(current), legacy);
+  assert.equal(legacyGamSourceUrl(legacy), null);
+  assert.equal(legacyGamSourceUrl(current.replace("https:", "http:")), null);
 });

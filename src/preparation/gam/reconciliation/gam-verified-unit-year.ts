@@ -1,3 +1,4 @@
+import { matchesGamSourceUrl } from "../../../shared/gam-domain.js";
 import { createHash } from "node:crypto";
 import type { ProductRecord } from "../../../contracts/catalog.js";
 
@@ -83,7 +84,7 @@ export const reconcileGamVerifiedUnitYear = (record: ProductRecord): ProductReco
   const item = byReference.get(record.reference ?? "");
   if (!item || record.providerId !== "gam" || record.categoryKey !== "elevacion" ||
     record.condition !== "Segunda mano" || record.yearSource !== "descripcion" ||
-    record.reference !== item.reference || record.url !== item.url ||
+    record.reference !== item.reference || !matchesGamSourceUrl(record.url, item.url) ||
     record.externalReference !== item.externalReference || record.serialNumber !== item.serialNumber ||
     record.brand !== item.brand || record.model !== item.model || record.title !== item.title ||
     record.year !== item.originalYear || record.shortDescription !== item.shortDescription ||

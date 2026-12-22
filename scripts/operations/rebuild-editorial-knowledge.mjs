@@ -27,6 +27,26 @@ for (const provider of ["gam", "gomariz", "mercaeleva"]) {
     byKey.set(key, record);
   }
 }
+const isRetainedGamLegacyKnowledge = (entry, record) => {
+  if (!entry.key.startsWith("gam:") || record.providerId !== "gam") return false;
+  try {
+    const before = new URL(entry.sourceUrl);
+    const after = new URL(record.url);
+    const reference = entry.key.slice(4);
+    const valid = (url) => {
+      const parts = url.pathname.split("/").filter(Boolean);
+      return parts.length === 3 && parts[0] === "es" &&
+        parts[2].startsWith(`${reference}-`) && parts[2].length > reference.length + 1;
+    };
+    return before.protocol === "https:" && after.protocol === "https:" &&
+      before.hostname === "online.gamrentals.com" && after.hostname === "online.gamsoluciones.com" &&
+      !before.username && !before.password && !before.port &&
+      !after.username && !after.password && !after.port &&
+      before.search === after.search && before.hash === after.hash && valid(before) && valid(after);
+  } catch {
+    return false;
+  }
+};
 const current = read("data/editorial/knowledge/verified-units.json");
 if (current.version !== 1 || !Array.isArray(current.entries)) throw new Error("Índice editorial inválido");
 const activeIdentityKeys = new Set();
@@ -60,12 +80,15 @@ for (const entry of current.entries) {
   }
   const record = byKey.get(entry.key);
   if (record) {
-    if (record.url !== entry.sourceUrl ||
-      fold(record.brand) !== fold(entry.brand) || fold(record.model) !== fold(entry.model) ||
-      digest(record) !== entry.sourceDigest) {
+    if (record.url === entry.sourceUrl &&
+      fold(record.brand) === fold(entry.brand) && fold(record.model) === fold(entry.model) &&
+      digest(record) === entry.sourceDigest) {
+      activeIdentityKeys.add(entry.key);
+    } else if (isRetainedGamLegacyKnowledge(entry, record)) {
+      dormantIdentityKeys.add(entry.key);
+    } else {
       throw new Error(`Conocimiento sin identidad o huella de original vigente: ${entry.key}`);
     }
-    activeIdentityKeys.add(entry.key);
   } else {
     dormantIdentityKeys.add(entry.key);
   }

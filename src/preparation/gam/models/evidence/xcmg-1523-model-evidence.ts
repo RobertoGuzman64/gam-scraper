@@ -1,3 +1,4 @@
+import { matchesGamSourceUrl } from "../../../../shared/gam-domain.js";
 import { createHash } from "node:crypto";
 import type { ProductRecord } from "../../../../contracts/catalog.js";
 
@@ -31,7 +32,7 @@ export const reconcileGamVerifiedXcmg1523Model = (record: ProductRecord): Produc
     record.condition !== "Nuevo" || record.brand !== "XCMG" ||
     record.specs?.["Marca"] !== "XCMG" || !record.longDescription) return record;
   const evidence = verified.find((candidate) => candidate.reference === record.reference);
-  if (!evidence || record.url !== evidence.url || record.title !== evidence.title ||
+  if (!evidence || !matchesGamSourceUrl(record.url, evidence.url) || record.title !== evidence.title ||
     record.shortDescription !== evidence.summary || record.externalReference !== evidence.model ||
     record.model !== evidence.staleModel || record.specs?.["Modelo"] !== evidence.staleModel ||
     digest(record.longDescription) !== evidence.descriptionHash ||

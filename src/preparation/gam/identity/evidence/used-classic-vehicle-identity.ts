@@ -1,3 +1,4 @@
+import { matchesGamSourceUrl } from "../../../../shared/gam-domain.js";
 import type { ProductRecord, SpecsMap } from "../../../../contracts/catalog.js";
 import type { TechnicalRecoveryObservation } from "../../../provenance/technical-recovery-observation.js";
 
@@ -47,7 +48,7 @@ const verifiedVehicles: Readonly<Record<string, ClassicVehicleIdentity>> = {
 
 export const reconcileGamVerifiedClassicVehicleIdentity = (record: ProductRecord, observe?: TechnicalRecoveryObservation): ProductRecord => {
   const evidence = record.reference ? verifiedVehicles[record.reference] : undefined;
-  if (!evidence || record.providerId !== "gam" || record.url !== evidence.url ||
+  if (!evidence || record.providerId !== "gam" || !matchesGamSourceUrl(record.url, evidence.url) ||
     record.categoryKey !== "movilidad" || record.condition !== "Segunda mano" ||
     record.title !== evidence.title || record.shortDescription !== evidence.title ||
     record.brand !== null || record.model !== evidence.sourceModel ||

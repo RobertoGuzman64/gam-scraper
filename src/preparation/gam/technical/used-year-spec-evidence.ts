@@ -1,3 +1,4 @@
+import { matchesGamSourceUrl } from "../../../shared/gam-domain.js";
 import type { ProductRecord, SpecsMap } from "../../../contracts/catalog.js";
 
 type YearEvidence = Readonly<{
@@ -168,7 +169,7 @@ export const recoverGamVerifiedUsedYearSpec = (record: ProductRecord): SpecsMap 
   const item = byReference.get(record.reference ?? "");
   if (!item || record.providerId !== "gam" || record.condition !== (item.condition === undefined ? "Segunda mano" : item.condition) ||
     record.year !== item.year || record.brand !== item.brand || record.model !== item.model ||
-    record.categoryKey !== item.category || record.url !== item.url ||
+    record.categoryKey !== item.category || !matchesGamSourceUrl(record.url, item.url) ||
     (record.yearSource !== "url" && record.yearSource !== "descripcion") ||
     Object.keys(source).some((key) => /^(?:año|año de fabricación)$/iu.test(key))) return source;
 

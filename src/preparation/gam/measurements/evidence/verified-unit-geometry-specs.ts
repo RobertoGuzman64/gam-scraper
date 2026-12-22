@@ -1,3 +1,4 @@
+import { matchesGamSourceUrl } from "../../../../shared/gam-domain.js";
 import type { ProductRecord, SpecsMap } from "../../../../contracts/catalog.js";
 import { verifiedGamSourceVariant } from "../../identity/evidence/source-variant-identity.js";
 
@@ -84,7 +85,7 @@ const evidence: readonly Evidence[] = [
 
 const specialSweeperIdentity = (record: ProductRecord): boolean =>
   record.reference === "4024" && record.title === "Barredora industrial BCA S10" &&
-  record.url === "https://online.gamrentals.com/es/tennant/4024-bca-s10" &&
+  matchesGamSourceUrl(record.url, "https://online.gamrentals.com/es/tennant/4024-bca-s10") &&
   [record.shortDescription, record.longDescription].every((description) => {
     const value = (description ?? "").toLowerCase();
     return value.includes("tennant") && value.includes("bca s10");
@@ -100,7 +101,7 @@ export const recoverGamVerifiedUnitGeometrySpecs = (record: ProductRecord): Spec
     Object.keys(source).some((key) => entry.collision.test(key))) return source;
 
   if (record.reference === "4018" && (record.title !== "Fregadora TENNANT FCS T20 C" ||
-    record.url !== "https://online.gamrentals.com/es/tennant/4018-fcs-t20-c" ||
+    !matchesGamSourceUrl(record.url, "https://online.gamrentals.com/es/tennant/4018-fcs-t20-c") ||
     ![record.shortDescription, record.longDescription].every((value) =>
       (value ?? "").toLowerCase().includes("fcs t20 c")))) return source;
 

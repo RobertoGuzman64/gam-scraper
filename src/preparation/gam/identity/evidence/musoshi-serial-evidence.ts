@@ -1,3 +1,4 @@
+import { matchesGamSourceUrl } from "../../../../shared/gam-domain.js";
 import { createHash } from "node:crypto";
 import type { ProductRecord } from "../../../../contracts/catalog.js";
 import type { findSerialNumberCollisions } from "../../../../catalog/identity-conflicts.js";
@@ -9,7 +10,7 @@ const digest = (value: string): string => createHash("sha256").update(value).dig
 
 const originalMusoshi = (record: ProductRecord): boolean =>
   record.providerId === "gam" && record.reference === "6806" &&
-  record.url === "https://online.gamrentals.com/es/furgonetas-electricas-de-ocasion/6806-musoshi-pop-up-mini" &&
+  matchesGamSourceUrl(record.url, "https://online.gamrentals.com/es/furgonetas-electricas-de-ocasion/6806-musoshi-pop-up-mini") &&
   record.categoryKey === "maquinaria" && record.condition === "Segunda mano" &&
   record.externalReference === "INQ-04323" && record.title === "Musoshi PoP Up Mini" &&
   record.brand === null && record.model === "P1.6" && record.year === "2024" &&
@@ -23,7 +24,7 @@ const originalMusoshi = (record: ProductRecord): boolean =>
 
 const originalZero = (record: ProductRecord): boolean =>
   record.providerId === "gam" && record.reference === "6807" &&
-  record.url === "https://online.gamrentals.com/es/motocicletas-electricas-segunda-mano/6807-zero-motorcycles-ds-144" &&
+  matchesGamSourceUrl(record.url, "https://online.gamrentals.com/es/motocicletas-electricas-segunda-mano/6807-zero-motorcycles-ds-144") &&
   record.categoryKey === "maquinaria" && record.condition === "Segunda mano" &&
   record.externalReference === "INQ-04288" && record.price === "12500" &&
   record.priceText === "12500" && record.title === "Zero Motorcycles DS 14.4" &&

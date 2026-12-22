@@ -77,7 +77,7 @@ export const modulaDocuments: readonly ReviewedModelDocument[] = [
     url: "https://www.modula.eu/wp-content/uploads/2024/07/Modula-Lift-ENG.pdf", brand: "MODULA", model: "MC25D", reviewedOn: "2026-11-25",
     reuse: { compatibility: { family: "almacen-vertical", firstYear: null, lastYear: null, anchoredCatalogOffer: true,
       sourceAnchors: { Marca: "MODULA", Modelo: "MC25D", Altura: "2500 mm" },
-      conflictingEvidence: /\b(?:paso (?:de (?:almacenamiento|bandejas)|entre bandejas)|separacion entre bandejas|tray storage pitch)\b/u }, fields: ["Paso de almacenamiento de bandejas"] }, facts: [
+      conflictingEvidence: /\b(?:paso (?:de (?:almacenamiento|bandejas)|entre bandejas)|separacion entre bandejas|tray storage pitch)\b/u }, fields: ["Paso de almacenamiento de bandejas", "Anchura de bandeja", "Profundidad de bandeja", "Carga neta por bandeja", "Anchura exterior del almacén"] }, facts: [
       { field: "Paso de almacenamiento de bandejas", value: "25 mm", support: "Modula LIFT, página 3, especificaciones técnicas: Tray storage pitch 25 mm; paso de posicionamiento de las bandejas, no separación fija ni altura útil de carga" }
     ]
   },
@@ -85,7 +85,7 @@ export const modulaDocuments: readonly ReviewedModelDocument[] = [
     url: "https://www.modula.eu/wp-content/uploads/2024/07/Modula-Lift-ENG.pdf", brand: "MODULA", model: "MC50D", reviewedOn: "2026-11-25",
     reuse: { compatibility: { family: "almacen-vertical", firstYear: null, lastYear: null, anchoredCatalogOffer: true,
       sourceAnchors: { Marca: "MODULA", Modelo: "MC50D", Altura: "2500 mm" },
-      conflictingEvidence: /\b(?:paso (?:de (?:almacenamiento|bandejas)|entre bandejas)|separacion entre bandejas|tray storage pitch)\b/u }, fields: ["Paso de almacenamiento de bandejas"] }, facts: [
+      conflictingEvidence: /\b(?:paso (?:de (?:almacenamiento|bandejas)|entre bandejas)|separacion entre bandejas|tray storage pitch)\b/u }, fields: ["Paso de almacenamiento de bandejas", "Anchura de bandeja", "Profundidad de bandeja", "Carga neta por bandeja", "Anchura exterior del almacén"] }, facts: [
       { field: "Paso de almacenamiento de bandejas", value: "25 mm", support: "Modula LIFT, página 3, especificaciones técnicas: Tray storage pitch 25 mm; paso de posicionamiento de las bandejas, no separación fija ni altura útil de carga" }
     ]
   },
@@ -93,7 +93,7 @@ export const modulaDocuments: readonly ReviewedModelDocument[] = [
     url: "https://www.modula.eu/wp-content/uploads/2024/07/Modula-Lift-ENG.pdf", brand: "MODULA", model: "MC75D", reviewedOn: "2026-11-25",
     reuse: { compatibility: { family: "almacen-vertical", firstYear: null, lastYear: null, anchoredCatalogOffer: true,
       sourceAnchors: { Marca: "MODULA", Modelo: "MC75D", Altura: "2500 mm" },
-      conflictingEvidence: /\b(?:paso (?:de (?:almacenamiento|bandejas)|entre bandejas)|separacion entre bandejas|tray storage pitch)\b/u }, fields: ["Paso de almacenamiento de bandejas"] }, facts: [
+      conflictingEvidence: /\b(?:paso (?:de (?:almacenamiento|bandejas)|entre bandejas)|separacion entre bandejas|tray storage pitch)\b/u }, fields: ["Paso de almacenamiento de bandejas", "Anchura de bandeja", "Profundidad de bandeja", "Carga neta por bandeja", "Anchura exterior del almacén"] }, facts: [
       { field: "Paso de almacenamiento de bandejas", value: "25 mm", support: "Modula LIFT, página 3, especificaciones técnicas: Tray storage pitch 25 mm; paso de posicionamiento de las bandejas, no separación fija ni altura útil de carga" }
     ]
   },
@@ -101,7 +101,7 @@ export const modulaDocuments: readonly ReviewedModelDocument[] = [
     url: "https://www.modula.eu/wp-content/uploads/2024/07/Modula-Lift-ENG.pdf", brand: "MODULA", model: "MX25D", reviewedOn: "2026-11-25",
     reuse: { compatibility: { family: "almacen-vertical", firstYear: null, lastYear: null, anchoredCatalogOffer: true,
       sourceAnchors: { Marca: "MODULA", Modelo: "MX25D", Altura: "3100 mm" },
-      conflictingEvidence: /\b(?:paso (?:de (?:almacenamiento|bandejas)|entre bandejas)|separacion entre bandejas|tray storage pitch)\b/u }, fields: ["Paso de almacenamiento de bandejas"] }, facts: [
+      conflictingEvidence: /\b(?:paso (?:de (?:almacenamiento|bandejas)|entre bandejas)|separacion entre bandejas|tray storage pitch)\b/u }, fields: ["Paso de almacenamiento de bandejas", "Anchura de bandeja", "Profundidad de bandeja", "Carga neta por bandeja", "Anchura exterior del almacén"] }, facts: [
       { field: "Paso de almacenamiento de bandejas", value: "25 mm", support: "Modula LIFT, página 3, especificaciones técnicas: Tray storage pitch 25 mm; paso de posicionamiento de las bandejas, no separación fija ni altura útil de carga" }
     ]
   },
@@ -109,7 +109,7 @@ export const modulaDocuments: readonly ReviewedModelDocument[] = [
     url: "https://www.modula.eu/wp-content/uploads/2024/07/Modula-Lift-ENG.pdf", brand: "MODULA", model: "MX50D", reviewedOn: "2026-11-25",
     reuse: { compatibility: { family: "almacen-vertical", firstYear: null, lastYear: null, anchoredCatalogOffer: true,
       sourceAnchors: { Marca: "MODULA", Modelo: "MX50D", Altura: "3100 mm" },
-      conflictingEvidence: /\b(?:paso (?:de (?:almacenamiento|bandejas)|entre bandejas)|separacion entre bandejas|tray storage pitch)\b/u }, fields: ["Paso de almacenamiento de bandejas"] }, facts: [
+      conflictingEvidence: /\b(?:paso (?:de (?:almacenamiento|bandejas)|entre bandejas)|separacion entre bandejas|tray storage pitch)\b/u }, fields: ["Paso de almacenamiento de bandejas", "Anchura de bandeja", "Profundidad de bandeja", "Carga neta por bandeja", "Anchura exterior del almacén"] }, facts: [
       { field: "Paso de almacenamiento de bandejas", value: "25 mm", support: "Modula LIFT, página 3, especificaciones técnicas: Tray storage pitch 25 mm; paso de posicionamiento de las bandejas, no separación fija ni altura útil de carga" }
     ]
   },
@@ -117,7 +117,7 @@ export const modulaDocuments: readonly ReviewedModelDocument[] = [
     url: "https://www.modula.eu/wp-content/uploads/2024/07/Modula-Lift-ENG.pdf", brand: "MODULA", model: "MX75D", reviewedOn: "2026-11-25",
     reuse: { compatibility: { family: "almacen-vertical", firstYear: null, lastYear: null, anchoredCatalogOffer: true,
       sourceAnchors: { Marca: "MODULA", Modelo: "MX75D", Altura: "3100 mm" },
-      conflictingEvidence: /\b(?:paso (?:de (?:almacenamiento|bandejas)|entre bandejas)|separacion entre bandejas|tray storage pitch)\b/u }, fields: ["Paso de almacenamiento de bandejas"] }, facts: [
+      conflictingEvidence: /\b(?:paso (?:de (?:almacenamiento|bandejas)|entre bandejas)|separacion entre bandejas|tray storage pitch)\b/u }, fields: ["Paso de almacenamiento de bandejas", "Anchura de bandeja", "Profundidad de bandeja", "Carga neta por bandeja", "Anchura exterior del almacén"] }, facts: [
       { field: "Paso de almacenamiento de bandejas", value: "25 mm", support: "Modula LIFT, página 3, especificaciones técnicas: Tray storage pitch 25 mm; paso de posicionamiento de las bandejas, no separación fija ni altura útil de carga" }
     ]
   },
@@ -125,7 +125,7 @@ export const modulaDocuments: readonly ReviewedModelDocument[] = [
     url: "https://www.modula.eu/wp-content/uploads/2024/07/Modula-Lift-ENG.pdf", brand: "MODULA", model: "ML25D", reviewedOn: "2026-11-25",
     reuse: { compatibility: { family: "almacen-vertical", firstYear: null, lastYear: null, anchoredCatalogOffer: true,
       sourceAnchors: { Marca: "MODULA", Modelo: "ML25D", Altura: "4100 mm" },
-      conflictingEvidence: /\b(?:paso (?:de (?:almacenamiento|bandejas)|entre bandejas)|separacion entre bandejas|tray storage pitch)\b/u }, fields: ["Paso de almacenamiento de bandejas"] }, facts: [
+      conflictingEvidence: /\b(?:paso (?:de (?:almacenamiento|bandejas)|entre bandejas)|separacion entre bandejas|tray storage pitch)\b/u }, fields: ["Paso de almacenamiento de bandejas", "Anchura de bandeja", "Profundidad de bandeja", "Carga neta por bandeja", "Anchura exterior del almacén"] }, facts: [
       { field: "Paso de almacenamiento de bandejas", value: "25 mm", support: "Modula LIFT, página 3, especificaciones técnicas: Tray storage pitch 25 mm; paso de posicionamiento de las bandejas, no separación fija ni altura útil de carga" }
     ]
   },
@@ -133,7 +133,7 @@ export const modulaDocuments: readonly ReviewedModelDocument[] = [
     url: "https://www.modula.eu/wp-content/uploads/2024/07/Modula-Lift-ENG.pdf", brand: "MODULA", model: "ML50D", reviewedOn: "2026-11-25",
     reuse: { compatibility: { family: "almacen-vertical", firstYear: null, lastYear: null, anchoredCatalogOffer: true,
       sourceAnchors: { Marca: "MODULA", Modelo: "ML50D", Altura: "4100 mm" },
-      conflictingEvidence: /\b(?:paso (?:de (?:almacenamiento|bandejas)|entre bandejas)|separacion entre bandejas|tray storage pitch)\b/u }, fields: ["Paso de almacenamiento de bandejas"] }, facts: [
+      conflictingEvidence: /\b(?:paso (?:de (?:almacenamiento|bandejas)|entre bandejas)|separacion entre bandejas|tray storage pitch)\b/u }, fields: ["Paso de almacenamiento de bandejas", "Anchura de bandeja", "Profundidad de bandeja", "Carga neta por bandeja", "Anchura exterior del almacén"] }, facts: [
       { field: "Paso de almacenamiento de bandejas", value: "25 mm", support: "Modula LIFT, página 3, especificaciones técnicas: Tray storage pitch 25 mm; paso de posicionamiento de las bandejas, no separación fija ni altura útil de carga" }
     ]
   },
@@ -141,7 +141,7 @@ export const modulaDocuments: readonly ReviewedModelDocument[] = [
     url: "https://www.modula.eu/wp-content/uploads/2024/07/Modula-Lift-ENG.pdf", brand: "MODULA", model: "ML75D", reviewedOn: "2026-11-25",
     reuse: { compatibility: { family: "almacen-vertical", firstYear: null, lastYear: null, anchoredCatalogOffer: true,
       sourceAnchors: { Marca: "MODULA", Modelo: "ML75D", Altura: "4100 mm" },
-      conflictingEvidence: /\b(?:paso (?:de (?:almacenamiento|bandejas)|entre bandejas)|separacion entre bandejas|tray storage pitch)\b/u }, fields: ["Paso de almacenamiento de bandejas"] }, facts: [
+      conflictingEvidence: /\b(?:paso (?:de (?:almacenamiento|bandejas)|entre bandejas)|separacion entre bandejas|tray storage pitch)\b/u }, fields: ["Paso de almacenamiento de bandejas", "Anchura de bandeja", "Profundidad de bandeja", "Carga neta por bandeja", "Anchura exterior del almacén"] }, facts: [
       { field: "Paso de almacenamiento de bandejas", value: "25 mm", support: "Modula LIFT, página 3, especificaciones técnicas: Tray storage pitch 25 mm; paso de posicionamiento de las bandejas, no separación fija ni altura útil de carga" }
     ]
   },

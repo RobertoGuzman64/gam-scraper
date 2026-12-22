@@ -1,4 +1,4 @@
-import { isGamHttpsUrl } from "../../../shared/gam-domain.js";
+import { isGamHttpsUrl, isGamDomainMigration, legacyGamSourceUrl } from "../../../shared/gam-domain.js";
 import { createHash } from "node:crypto";
 import { matchesTechnicalDocumentVerification } from "../../../contracts/technical-provenance.js";
 import { originalRecordFingerprint } from "../../../catalog/identity-fingerprint.js";
@@ -8,7 +8,6 @@ import type { TechnicalRecoveryObservation } from "../../provenance/technical-re
 import { reviewedCatalogModelIdentity, matchesDocumentedTechnicalIdentity } from "./reviewed-catalog-model-identity.js";
 import { reusableReviewedModelClaims, reviewedModelDocumentVerification } from "./reviewed-model-claims.js";
 import { angularGeometry, combinedGeometry, explicitGeometry, geometryAliases, geometryAngle, geometryConfigurationConflict, reviewedExteriorTurningRadius, reviewedStowedGradeability, reviewedWheelbase } from "./reviewed-platform-geometry.js";
-
 import { editorialFamilyFromSourceGeneral, editorialFamilyOf } from "../../editorial/core/editorial-families.js";
 import { resolveEditorialLiteralTitleSource, resolveEditorialSource } from "../../editorial/core/editorial-source.js";
 import { resolveEditorialFacts } from "../../editorial/core/editorial-facts.js";
@@ -150,10 +149,15 @@ export const applyDocumentedTechnicalEvidence = (
     (source.requiredCondition !== undefined && record.condition !== source.requiredCondition) ||
     !source.isEligible(record)) return specs;
   const unit = units[record.reference];
+  const migrated = record.providerId === "gam" && typeof unit?.url === "string" &&
+    isGamDomainMigration(unit.url, record.url);
+  const historicalUrl = record.providerId === "gam" ? legacyGamSourceUrl(record.url) : null;
   if (!unit || record.brand !== unit.brand || record.model !== unit.model ||
     record.categoryKey !== unit.categoryKey ||
-    (source.exactTitleAndUrl === true && (record.title !== unit.title || record.url !== unit.url)) ||
-    createHash("sha256").update(JSON.stringify(record)).digest("hex") !== unit.fingerprint ||
+    (source.exactTitleAndUrl === true && (record.title !== unit.title ||
+      record.url !== unit.url && !migrated)) ||
+    ![record, ...(historicalUrl ? [{ ...record, url: historicalUrl }] : [])].some((candidate) =>
+      createHash("sha256").update(JSON.stringify(candidate)).digest("hex") === unit.fingerprint) ||
     Object.keys(unit.specifications).some((key) => key in specs)) return specs;
   const result = { ...specs, ...unit.specifications };
   if (mechanism) {

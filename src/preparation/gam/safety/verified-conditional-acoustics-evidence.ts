@@ -1,3 +1,4 @@
+import { matchesGamSourceUrl } from "../../../shared/gam-domain.js";
 import type { ProductRecord, SpecsMap } from "../../../contracts/catalog.js";
 import { verifiedGamSourceVariant } from "../identity/evidence/source-variant-identity.js";
 
@@ -18,14 +19,14 @@ const verifiedSeparateIdentity = (record: ProductRecord): boolean => {
   if (record.reference === "4030" && record.brand === "Tennant" &&
     record.model === "BCS S16L Descarga baja" && record.specs?.["Marca"] === "Tennant" &&
     record.specs?.["Modelo"] === record.model &&
-    record.url === "https://online.gamrentals.com/es/barredoras-industriales-nuevas/4030-bcs-s16l-descarga-baja") {
+    matchesGamSourceUrl(record.url, "https://online.gamrentals.com/es/barredoras-industriales-nuevas/4030-bcs-s16l-descarga-baja")) {
     return [record.title, record.shortDescription, record.longDescription].every((part) =>
       normalize(part ?? "").includes("bcss16l") && normalize(part ?? "").includes("descargabaja") &&
       normalize(part ?? "").includes("tennant"));
   }
   if (record.reference === "6423" && record.brand === null && record.model === "J3.0UTL" &&
     record.specs?.["Modelo"] === "J3.0UTL" &&
-    record.url === "https://online.gamrentals.com/es/marcas/6423-carretilla-elevadora-electrica-hyster-j30utl") {
+    matchesGamSourceUrl(record.url, "https://online.gamrentals.com/es/marcas/6423-carretilla-elevadora-electrica-hyster-j30utl")) {
     return [record.title, record.shortDescription, record.longDescription].every((part) =>
       normalize(part ?? "").includes("hysterj30utl"));
   }

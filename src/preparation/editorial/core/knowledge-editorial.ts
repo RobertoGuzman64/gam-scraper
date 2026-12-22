@@ -1,5 +1,5 @@
 import type { ProductRecord } from "../../../contracts/catalog.js";
-import { loadEditorialKnowledge, editorialSourceDigest } from "../../../infrastructure/filesystem/editorial-knowledge.js";
+import { loadEditorialKnowledge, editorialSourceDigest, editorialLegacyGamSource } from "../../../infrastructure/filesystem/editorial-knowledge.js";
 import { reconcileInitialTechnicalEvidence } from "../../technical/preparation-technical-stages.js";
 import { resolveEditorialFacts } from "./editorial-facts.js";
 import { hasCorroboratedEditorialCapacityReconciliation, sameEditorialUnit, verifiedEditorialIdentity } from "./editorial-source-contract.js";
@@ -45,9 +45,10 @@ export const resolveKnowledgeEditorial = (record: ProductRecord, sourceUnitRecor
       hasCorroboratedEditorialModelReconciliation(sourceUnitRecord, record));
   const matchingIdentity = resolveEditorialUnitIdentity(sourceUnitRecord);
   const originalDigest = matchingIdentity ? editorialSourceDigest(sourceUnitRecord) : null;
+  const migratedSource = matchingIdentity ? editorialLegacyGamSource(sourceUnitRecord) : null;
   const exception = sameEditorialOrigin(sourceUnitRecord, record) && matchingIdentity && originalDigest
-    ? selectIdentityOverrideKnowledge(matchingIdentity, knowledge, originalDigest) : null;
-  const unit = sameIdentity && matchingIdentity && originalDigest ? selectUnitKnowledge(matchingIdentity, knowledge, originalDigest) :
+    ? selectIdentityOverrideKnowledge(matchingIdentity, knowledge, originalDigest, migratedSource) : null;
+  const unit = sameIdentity && matchingIdentity && originalDigest ? selectUnitKnowledge(matchingIdentity, knowledge, originalDigest, migratedSource) :
     exception ?? { short: null, general: null, fallbackGeneral: null, title: null };
   return {
     familyOverride: rule?.family ?? null,

@@ -86,13 +86,23 @@ export type EditorialUnitIdentity = {
   readonly model: string;
 };
 
+export type EditorialMigratedSource = {
+  readonly sourceUrl: string;
+  readonly sourceDigest: string;
+};
+
 const matchingUnitKnowledge = (
   identity: EditorialUnitIdentity,
   knowledge: EditorialKnowledge,
-  digest: string
-): readonly EditorialUnitKnowledge[] => knowledge.units.get(identity.key)?.filter((entry) =>
-  entry.sourceUrl === identity.sourceUrl && entry.sourceDigest === digest &&
-  fold(entry.brand) === fold(identity.brand) && fold(entry.model) === fold(identity.model)) ?? [];
+  digest: string,
+  migratedSource?: EditorialMigratedSource | null
+): readonly EditorialUnitKnowledge[] => {
+  const entries = knowledge.units.get(identity.key)?.filter((entry) =>
+    fold(entry.brand) === fold(identity.brand) && fold(entry.model) === fold(identity.model)) ?? [];
+  const current = entries.filter((entry) => entry.sourceUrl === identity.sourceUrl && entry.sourceDigest === digest);
+  return current.length > 0 || !migratedSource ? current : entries.filter((entry) =>
+    entry.sourceUrl === migratedSource.sourceUrl && entry.sourceDigest === migratedSource.sourceDigest);
+};
 
 type SelectedUnitKnowledge = {
   readonly short: string | null;
@@ -111,14 +121,17 @@ const selectEditorialTexts = (matching: readonly EditorialUnitKnowledge[]): Sele
 export const selectUnitKnowledge = (
   identity: EditorialUnitIdentity,
   knowledge: EditorialKnowledge,
-  digest: string
-): SelectedUnitKnowledge => selectEditorialTexts(matchingUnitKnowledge(identity, knowledge, digest));
+  digest: string,
+  migratedSource?: EditorialMigratedSource | null
+): SelectedUnitKnowledge => selectEditorialTexts(matchingUnitKnowledge(identity, knowledge, digest, migratedSource));
 
 export const selectIdentityOverrideKnowledge = (
   identity: EditorialUnitIdentity,
   knowledge: EditorialKnowledge,
-  digest: string
+  digest: string,
+  migratedSource?: EditorialMigratedSource | null
 ): SelectedUnitKnowledge | null => {
-  const matching = matchingUnitKnowledge(identity, knowledge, digest).filter((entry) => entry.identityOverride === true);
+  const matching = matchingUnitKnowledge(identity, knowledge, digest, migratedSource)
+    .filter((entry) => entry.identityOverride === true);
   return matching.length > 0 ? selectEditorialTexts(matching) : null;
 };

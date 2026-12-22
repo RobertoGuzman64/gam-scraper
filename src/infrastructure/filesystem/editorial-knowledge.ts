@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { ProductRecord } from "../../contracts/catalog.js";
+import { GAM_LEGACY_HOSTNAME, GAM_CANONICAL_HOSTNAME, gamUrl } from "../../shared/gam-domain.js";
 import type {
   EditorialConsensusMetric, EditorialFamilyGuidance, EditorialKnowledge, EditorialModelKnowledge,
   EditorialUnitKnowledge, EditorialVerifiedModelRule, EditorialTechnicalModelReference
@@ -151,4 +152,15 @@ export const editorialSourceDigest = (record: ProductRecord): string => {
   const values: Record<string, unknown> = {};
   for (const field of digestFields) if (record[field] !== undefined) values[field] = record[field];
   return createHash("sha256").update(JSON.stringify(values)).digest("hex");
+};
+
+export const editorialLegacyGamSource = (record: ProductRecord): {
+  readonly sourceUrl: string; readonly sourceDigest: string
+} | null => {
+  if (record.providerId !== "gam") return null;
+  const url = gamUrl(record.url);
+  if (!url || url.hostname !== GAM_CANONICAL_HOSTNAME) return null;
+  url.hostname = GAM_LEGACY_HOSTNAME;
+  const sourceUrl = url.href;
+  return { sourceUrl, sourceDigest: editorialSourceDigest({ ...record, url: sourceUrl }) };
 };

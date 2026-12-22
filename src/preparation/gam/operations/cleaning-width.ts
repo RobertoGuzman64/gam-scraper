@@ -1,3 +1,4 @@
+import { matchesGamSourceUrl } from "../../../shared/gam-domain.js";
 import { createHash } from "node:crypto";
 import type { ProductRecord } from "../../../contracts/catalog.js";
 import { numberToken, scalar } from "../../classification/attribute-utils.js";
@@ -148,7 +149,7 @@ const corroboratedCleaningWidth = (record: ProductRecord): number | null => {
 const verifiedTennantT600eD80Width = (record: ProductRecord): number | null => {
   if (record.providerId !== "gam" || record.reference !== "4004" ||
     record.categoryKey !== "limpieza-fregadoras" || record.condition !== "Nuevo" ||
-    record.url !== "https://online.gamrentals.com/es/fregadoras-industriales-nuevas/4004-fca-t600e-d80" ||
+    !matchesGamSourceUrl(record.url, "https://online.gamrentals.com/es/fregadoras-industriales-nuevas/4004-fca-t600e-d80") ||
     record.title !== "Fregadora TENNANT FCA T600e D80" ||
     record.shortDescription !== "➨ TENNANT FCA T600e D80 Nueva ➨ Venta de fregadora industrial" ||
     record.brand !== "Tennant" || record.model !== "FCA T600e D80" ||

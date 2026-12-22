@@ -1,12 +1,15 @@
-import type { ProductRecord } from "../../../contracts/catalog.js";
+import type { ProductRecord, SpecsMap, SpecValue } from "../../../contracts/catalog.js";
+import { isGamProductRouteMigration, matchesGamSourceUrl } from "../../../shared/gam-domain.js";
+import { reviewedGamMigrationHandlingClaims } from "./reviewed-gam-migration-handling-claims.js";
+import { reviewedGamMigrationOtherClaims } from "./reviewed-gam-migration-other-claims.js";
 
 type ReviewedUnitDescriptionFact = {
   readonly field: string;
-  readonly value: string;
+  readonly value: SpecValue;
   readonly excerpt: string;
 };
 
-type ReviewedUnitDescriptionClaim = {
+export type ReviewedUnitDescriptionClaim = {
   readonly providerId: ProductRecord["providerId"];
   readonly reference: string;
   readonly sourceUrl: string;
@@ -78,7 +81,7 @@ const reviewed: readonly ReviewedUnitDescriptionClaim[] = [
     facts: [
       { field: "Alcance horizontal (m)", value: "8,22 m", excerpt: "alcance horizontal de 8,22 metros" },
       { field: "Altura de trabajo (m)", value: "16,3 m", excerpt: "altura máxima de trabajo de 16,3 metros" },
-      { field: "Tracción 4x4", value: "true", excerpt: "sistema de tracción en las cuatro ruedas" }
+      { field: "Tracción 4x4", value: true, excerpt: "sistema de tracción en las cuatro ruedas" }
     ]
   },
   {
@@ -93,21 +96,21 @@ const reviewed: readonly ReviewedUnitDescriptionClaim[] = [
     providerId: "gam", reference: "2159", brand: "BRAVI", model: "Lui 460",
     sourceUrl: "https://online.gamrentals.com/es/plataformas-elevadoras-bravi/2159-plataforma-elevadora-bravi-lui-460",
     facts: [
-      { field: "Sensor de inclinación", value: "true", excerpt: "sensor de inclinación incorporado" }
+      { field: "Sensor de inclinación", value: true, excerpt: "sensor de inclinación incorporado" }
     ]
   },
   {
     providerId: "gam", reference: "2237", brand: "YALE", model: "MO10L",
     sourceUrl: "https://online.gamrentals.com/es/recogepedidos-yale/2237-preparapedidos-2000-k-yale-mo10l",
     facts: [
-      { field: "Dirección asistida", value: "true", excerpt: "sistema de dirección asistida" }
+      { field: "Dirección asistida", value: true, excerpt: "sistema de dirección asistida" }
     ]
   },
   {
     providerId: "gam", reference: "2240", brand: "YALE", model: "MO25",
     sourceUrl: "https://online.gamrentals.com/es/recogepedidos-yale/2240-preparapedidos-2000-k-yale-mo25",
     facts: [
-      { field: "Dirección asistida", value: "true", excerpt: "sistema de dirección asistida" }
+      { field: "Dirección asistida", value: true, excerpt: "sistema de dirección asistida" }
     ]
   },
   {
@@ -204,7 +207,7 @@ const reviewed: readonly ReviewedUnitDescriptionClaim[] = [
     sourceUrl: "https://online.gamrentals.com/es/tennant/4015-fcs-t17-d",
     facts: [
       { field: "Anchura máxima de fregado con cepillo lateral", value: "1320 mm", excerpt: "ancho de restregado de 1320 mm cuando se utiliza el cepillo lateral" },
-      { field: "Presión máxima de fregado (kg)", value: "250", excerpt: "presión descendente de hasta 250 kg" }
+      { field: "Presión máxima de fregado (kg)", value: 250, excerpt: "presión descendente de hasta 250 kg" }
     ]
   },
   {
@@ -212,7 +215,7 @@ const reviewed: readonly ReviewedUnitDescriptionClaim[] = [
     sourceUrl: "https://online.gamrentals.com/es/cte/6953-plataforma-sobre-furgon-cte-vj12",
     facts: [
       { field: "Bomba eléctrica de emergencia", value: "12 V", excerpt: "bomba eléctrica de emergencia de 12 V" },
-      { field: "Bomba manual de emergencia", value: "true", excerpt: "bomba manual de emergencia" }
+      { field: "Bomba manual de emergencia", value: true, excerpt: "bomba manual de emergencia" }
     ]
   },
   {
@@ -427,18 +430,48 @@ const reviewed: readonly ReviewedUnitDescriptionClaim[] = [
       { field: "Marca del motor", value: "Bosch", excerpt: "Con un motor Bosch de alta eficiencia" },
       { field: "Modos de conducción", value: "Eco y Sport", excerpt: "modos de conducción Eco y Sport" }
     ]
-  }
+  },
+  ...reviewedGamMigrationHandlingClaims,
+  ...reviewedGamMigrationOtherClaims
 ];
+
+const matchesReviewedSourceUrl = (original: ProductRecord, claim: ReviewedUnitDescriptionClaim): boolean => {
+  if (original.providerId !== "gam") return claim.sourceUrl === original.url;
+  if (matchesGamSourceUrl(original.url, claim.sourceUrl)) return true;
+  if (!isGamProductRouteMigration(claim.sourceUrl, original.url, claim.reference)) return false;
+  const previous = new URL(claim.sourceUrl).pathname.split("/").at(-1);
+  const current = new URL(original.url).pathname.split("/").at(-1);
+  return previous !== undefined && previous === current;
+};
+
+const matchingReviewedUnitClaims = (original: ProductRecord): readonly ReviewedUnitDescriptionClaim[] =>
+  reviewed.filter((claim) => claim.providerId === original.providerId &&
+    claim.reference === original.reference &&
+    matchesReviewedSourceUrl(original, claim) &&
+    claim.brand === original.brand && claim.model === original.model);
+
+export const recoverGamReviewedUnitDescriptionSpecs = (original: ProductRecord, specs: SpecsMap): SpecsMap => {
+  if (original.providerId !== "gam" || !original.longDescription) return specs;
+  const claims = matchingReviewedUnitClaims(original);
+  if (claims.length === 0) return specs;
+  const supportedFacts = claims.flatMap((claim) => claim.facts.filter((fact) =>
+    original.longDescription?.includes(fact.excerpt)));
+  let recovered: Record<string, SpecValue> | null = null;
+  for (const fact of supportedFacts) {
+    if (fact.field in specs || supportedFacts.some((other) => other !== fact && other.field === fact.field)) continue;
+    recovered ??= { ...specs };
+    recovered[fact.field] = fact.value;
+  }
+  return recovered ?? specs;
+};
 
 export const reviewedUnitDescriptionEvidence = (
   original: ProductRecord, field: string, value: string
 ): { readonly scope: "unit"; readonly sourceField: "longDescription"; readonly sourceValue: string } | null => {
   const description = original.longDescription;
   if (!description) return null;
-  const matching = reviewed.filter((claim) => claim.providerId === original.providerId &&
-    claim.reference === original.reference && claim.sourceUrl === original.url &&
-    claim.brand === original.brand && claim.model === original.model).flatMap((claim) =>
-    claim.facts.filter((fact) => fact.field === field && fact.value === value &&
+  const matching = matchingReviewedUnitClaims(original).flatMap((claim) =>
+    claim.facts.filter((fact) => fact.field === field && String(fact.value) === value &&
       description.includes(fact.excerpt)));
   if (matching.length > 1) throw new Error("Evidencia original duplicada");
   return matching.length === 1 ? { scope: "unit", sourceField: "longDescription", sourceValue: description } : null;

@@ -2,6 +2,7 @@ import type { ImportCandidate } from "../commercial/legacy-export/contracts.js";
 import type { ProductRecord } from "../contracts/catalog.js";
 import type { PublicationDifference } from "./publication-contracts.js";
 import { reconcileRemovedSpecifications } from "./specification-reconciliations.js";
+import { isGamDomainMigration, isGamProductRouteMigration } from "../shared/gam-domain.js";
 
 export type PublicationAcceptance = {
   readonly accepted: boolean;
@@ -34,8 +35,58 @@ const isApprovedGamIndividual = (providerId: string, approval: unknown): approva
   return true;
 };
 
+const gamOriginalsByReference = (originalProducts: readonly ProductRecord[] | undefined): ReadonlyMap<string, ProductRecord | null> => {
+  const originals = new Map<string, ProductRecord | null>();
+  for (const product of originalProducts ?? []) {
+    if (product.providerId !== "gam" || !product.reference?.trim()) continue;
+    const reference = product.reference.trim().toLowerCase();
+    originals.set(reference, originals.has(reference) ? null : product);
+  }
+  return originals;
+};
+
+const verifiedGamPublishedIdentity = (
+  previous: ImportCandidate, current: ProductRecord, nextUrl: string
+): boolean => previous.providerId === "gam" && current.providerId === "gam" &&
+  Boolean(previous.reference?.trim() && current.reference?.trim()) &&
+  previous.reference === current.reference && current.url === nextUrl &&
+  previous.externalReference === (current.externalReference ?? null) &&
+  isGamProductRouteMigration(previous.sourceUrl, current.url, previous.reference ?? "") &&
+  previous.condition === (current.condition === "Segunda mano" ? "Segunda_Mano" :
+    current.condition === "Nuevo" ? "Nuevo" : null);
+
+const approvedGamSourceChanges = (
+  difference: PublicationDifference,
+  previousProducts: readonly ImportCandidate[], nextProducts: readonly ImportCandidate[],
+  originalProducts: readonly ProductRecord[] | undefined
+): readonly string[] => {
+  const originals = gamOriginalsByReference(originalProducts);
+  const previous = new Map<string, ImportCandidate>();
+  const next = new Map<string, ImportCandidate>();
+  for (const product of previousProducts) {
+    if (product.reference?.trim()) previous.set(`ref:${product.reference.trim().toLowerCase()}`, product);
+  }
+  for (const product of nextProducts) {
+    if (product.reference?.trim()) next.set(`ref:${product.reference.trim().toLowerCase()}`, product);
+  }
+  return difference.changedSources.filter((identity) => {
+    const old = previous.get(identity);
+    const updated = next.get(identity);
+    const source = originals.get(identity.slice(4));
+    if (!old || !updated || !source || !verifiedGamPublishedIdentity(old, source, updated.sourceUrl) ||
+      updated.providerId !== "gam" || old.reference !== updated.reference ||
+      old.externalReference !== updated.externalReference || old.condition !== updated.condition) return true;
+    if (!isGamDomainMigration(old.sourceUrl, updated.sourceUrl) &&
+      (!old.spec.Marca || !old.spec.Modelo || old.spec.Marca !== updated.spec.Marca ||
+        old.spec.Modelo !== updated.spec.Modelo || source.specs?.Marca !== updated.spec.Marca ||
+        source.specs?.Modelo !== updated.spec.Modelo)) return true;
+    return false;
+  });
+};
+
 const approvedIndividualExclusions = (
-  providerId: string, approval: unknown, previousProducts: readonly ImportCandidate[]
+  providerId: string, approval: unknown, previousProducts: readonly ImportCandidate[],
+  originalProducts: readonly ProductRecord[] | undefined
 ): ReadonlySet<string> => {
   if (!isApprovedGamIndividual(providerId, approval) || !Array.isArray(approval.exclusions)) return new Set();
   const originals = new Map<string, ImportCandidate>();
@@ -43,6 +94,7 @@ const approvedIndividualExclusions = (
     const reference = product.reference?.trim().toLowerCase();
     if (reference) originals.set(reference, product);
   }
+  const sources = gamOriginalsByReference(originalProducts);
   const approved = new Set<string>();
   for (const candidate of approval.exclusions) {
     if (!isRecord(candidate) || candidate.providerId !== providerId ||
@@ -54,7 +106,10 @@ const approvedIndividualExclusions = (
       !Array.isArray(candidate.issues) || candidate.issues.length === 0 ||
       !candidate.issues.every((issue: unknown) => typeof issue === "string" && issue.trim().length > 0)) continue;
     const reference = candidate.reference.trim().toLowerCase();
-    if (originals.get(reference)?.sourceUrl === candidate.sourceUrl) approved.add(`ref:${reference}`);
+    const old = originals.get(reference);
+    const source = sources.get(reference);
+    if (old && (old.sourceUrl === candidate.sourceUrl ||
+      source && verifiedGamPublishedIdentity(old, source, candidate.sourceUrl))) approved.add(`ref:${reference}`);
   }
   return approved;
 };
@@ -117,7 +172,7 @@ export const evaluateIndividualPublicationDifference = (
   approval: unknown,
   originalProducts?: readonly ProductRecord[]
 ): PublicationAcceptance => {
-  const exclusions = approvedIndividualExclusions(providerId, approval, previousProducts);
+  const exclusions = approvedIndividualExclusions(providerId, approval, previousProducts, originalProducts);
   const published = new Map<string, ImportCandidate>();
   const next = new Map<string, ImportCandidate>();
   for (const product of previousProducts) {
@@ -143,7 +198,10 @@ export const evaluateIndividualPublicationDifference = (
     return !original || !prepared || typeof reading !== "string" ||
       !isUnavailableGamHorometer(reading) || Object.hasOwn(prepared.spec, "Horómetro");
   });
-  return evaluatePublicationDifference({ ...difference, removed, removedSpecifications });
+  const changedSources = providerId === "gam"
+    ? approvedGamSourceChanges(difference, previousProducts, nextProducts, originalProducts)
+    : difference.changedSources;
+  return evaluatePublicationDifference({ ...difference, removed, removedSpecifications, changedSources });
 };
 
 export class PublicationAcceptanceError extends Error {

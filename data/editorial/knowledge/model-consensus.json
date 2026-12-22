@@ -17,24 +17,6 @@
       }
     },
     {
-      "brand": "CESAB",
-      "model": "B318LII",
-      "family": "carretilla-elevadora",
-      "samples": 7,
-      "catalogReferences": [
-        "gam:6819",
-        "gam:6820",
-        "gam:6823",
-        "gam:6821",
-        "gam:6822",
-        "gam:6816",
-        "gam:6817"
-      ],
-      "stable": {
-        "loadCapacityKg": 1800
-      }
-    },
-    {
       "brand": "CROWN",
       "model": "GPC 3020 2.0",
       "family": "recogepedidos",
@@ -84,16 +66,13 @@
       "brand": "GENIE",
       "model": "GS-2632",
       "family": "plataforma-tijera",
-      "samples": 3,
+      "samples": 2,
       "catalogReferences": [
-        "gam:6362",
         "gam:6284",
         "gomariz:TE584"
       ],
       "stable": {
-        "liftingHeightM": 10,
-        "loadCapacityKg": 227,
-        "gradeabilityPercent": 30
+        "loadCapacityKg": 227
       }
     },
     {
@@ -376,9 +355,8 @@
       "brand": "HAULOTTE",
       "model": "COMPACT 12",
       "family": "plataforma-tijera",
-      "samples": 13,
+      "samples": 12,
       "catalogReferences": [
-        "gam:6063",
         "gam:6064",
         "gam:6065",
         "gam:6109",
@@ -423,9 +401,8 @@
       "brand": "HAULOTTE",
       "model": "COMPACT 8",
       "family": "plataforma-tijera",
-      "samples": 4,
+      "samples": 3,
       "catalogReferences": [
-        "gam:6845",
         "gam:6130",
         "gomariz:TE661",
         "gomariz:TE716"
@@ -433,8 +410,7 @@
       "stable": {
         "workingHeightM": 8,
         "platformHeightM": 6,
-        "liftingHeightM": 8,
-        "gradeabilityPercent": 25,
+        "loadCapacityKg": 350,
         "energy": "eléctrica"
       }
     },
@@ -503,10 +479,11 @@
       "brand": "HAULOTTE",
       "model": "H18SX",
       "family": "plataforma-tijera",
-      "samples": 2,
+      "samples": 3,
       "catalogReferences": [
         "gam:6051",
-        "gam:6759"
+        "gam:6759",
+        "gam:7073"
       ],
       "stable": {
         "liftingHeightM": 18,
@@ -515,11 +492,12 @@
       }
     },
     {
-      "brand": "Haulotte",
+      "brand": "HAULOTTE",
       "model": "HA12IP",
       "family": "plataforma-articulada",
-      "samples": 21,
+      "samples": 22,
       "catalogReferences": [
+        "gam:7082",
         "gomariz:BA1410",
         "gomariz:BA1542",
         "gomariz:BA1411",
@@ -713,11 +691,10 @@
       "brand": "HAULOTTE",
       "model": "HA20PX",
       "family": "plataforma-articulada",
-      "samples": 5,
+      "samples": 4,
       "catalogReferences": [
         "gam:6311",
         "gam:6630",
-        "gam:6632",
         "gomariz:BA1191",
         "mercaeleva:M141-6600"
       ],
@@ -732,9 +709,10 @@
       "brand": "HAULOTTE",
       "model": "HA260PX",
       "family": "plataforma-articulada",
-      "samples": 6,
+      "samples": 7,
       "catalogReferences": [
         "gam:6572",
+        "gam:7099",
         "gomariz:BA1090",
         "gomariz:BA575",
         "gomariz:BA481",
@@ -744,7 +722,9 @@
       "stable": {
         "platformHeightM": 23.6,
         "lateralReachM": 16.2,
+        "liftingHeightM": 26,
         "loadCapacityKg": 230,
+        "gradeabilityPercent": 40,
         "energy": "diésel"
       }
     },
@@ -771,13 +751,11 @@
       }
     },
     {
-      "brand": "HAULOTTE",
-      "model": "OPTIMUM 8",
+      "brand": "Haulotte",
+      "model": "Optimum 8",
       "family": "plataforma-tijera",
-      "samples": 9,
+      "samples": 7,
       "catalogReferences": [
-        "gam:6937",
-        "gam:6967",
         "gomariz:TE900",
         "mercaeleva:M131-5855",
         "mercaeleva:M281-3486",
@@ -788,9 +766,6 @@
       ],
       "stable": {
         "workingHeightM": 8,
-        "liftingHeightM": 8,
-        "loadCapacityKg": 230,
-        "gradeabilityPercent": 25,
         "energy": "eléctrica"
       }
     },
@@ -876,20 +851,11 @@
       "brand": "HYSTER",
       "model": "H2.5FT",
       "family": "carretilla-elevadora",
-      "samples": 12,
+      "samples": 3,
       "catalogReferences": [
         "gam:5227",
-        "gam:6694",
         "gam:6695",
-        "gam:6696",
-        "gam:6662",
-        "gam:6884",
-        "gam:6677",
-        "gam:6678",
-        "gam:6697",
-        "gam:6657",
-        "gam:5280",
-        "gam:6885"
+        "gam:6662"
       ],
       "stable": {
         "loadCapacityKg": 2500
@@ -899,9 +865,8 @@
       "brand": "HYSTER",
       "model": "H3.5FT",
       "family": "carretilla-elevadora",
-      "samples": 6,
+      "samples": 5,
       "catalogReferences": [
-        "gam:6682",
         "gam:6683",
         "gam:6679",
         "gam:6703",
@@ -914,16 +879,17 @@
     },
     {
       "brand": "HYSTER",
-      "model": "H5.0FT",
+      "model": "J2.5XN",
       "family": "carretilla-elevadora",
-      "samples": 2,
+      "samples": 4,
       "catalogReferences": [
-        "gam:6686",
-        "gam:6684"
+        "gam:7021",
+        "gam:7022",
+        "gam:7040",
+        "gam:26"
       ],
       "stable": {
-        "liftingHeightM": 3.4,
-        "loadCapacityKg": 5000
+        "loadCapacityKg": 2500
       }
     },
     {
@@ -1113,22 +1079,6 @@
       }
     },
     {
-      "brand": "JLG",
-      "model": "10RS",
-      "family": "plataforma-tijera",
-      "samples": 3,
-      "catalogReferences": [
-        "gam:5845",
-        "gam:6883",
-        "gam:6797"
-      ],
-      "stable": {
-        "liftingHeightM": 12,
-        "loadCapacityKg": 320,
-        "gradeabilityPercent": 25
-      }
-    },
-    {
       "brand": "Jlg",
       "model": "1230ES",
       "family": "plataforma-mastil",
@@ -1186,12 +1136,10 @@
       "brand": "JLG",
       "model": "1930 ES",
       "family": "plataforma-tijera",
-      "samples": 14,
+      "samples": 12,
       "catalogReferences": [
-        "gam:6911",
         "gam:6196",
         "gam:6195",
-        "gam:6486",
         "mercaeleva:M373-1461",
         "mercaeleva:M352-1310",
         "mercaeleva:M032-4313",
@@ -1212,13 +1160,11 @@
       }
     },
     {
-      "brand": "JLG",
+      "brand": "Jlg",
       "model": "1930ES",
       "family": "plataforma-tijera",
-      "samples": 14,
+      "samples": 12,
       "catalogReferences": [
-        "gam:6930",
-        "gam:6980",
         "gomariz:TE1222",
         "gomariz:TE961",
         "gomariz:TE980",
@@ -1360,21 +1306,6 @@
     },
     {
       "brand": "JLG",
-      "model": "4394RT",
-      "family": "plataforma-tijera",
-      "samples": 4,
-      "catalogReferences": [
-        "gam:6614",
-        "gam:6616",
-        "gam:6615",
-        "gomariz:TD578"
-      ],
-      "stable": {
-        "liftingHeightM": 15
-      }
-    },
-    {
-      "brand": "JLG",
       "model": "450 AJ SIII",
       "family": "plataforma-articulada",
       "samples": 2,
@@ -1434,12 +1365,11 @@
       }
     },
     {
-      "brand": "JLG",
+      "brand": "Jlg",
       "model": "450AJ",
       "family": "plataforma-articulada",
-      "samples": 10,
+      "samples": 9,
       "catalogReferences": [
-        "gam:6139",
         "gomariz:BA1340",
         "gomariz:BA1036",
         "gomariz:BA914",
@@ -1472,12 +1402,11 @@
       }
     },
     {
-      "brand": "JLG",
+      "brand": "Jlg",
       "model": "510AJ",
       "family": "plataforma-articulada",
-      "samples": 7,
+      "samples": 6,
       "catalogReferences": [
-        "gam:6846",
         "gomariz:BA1300",
         "gomariz:BA888",
         "gomariz:BA741",
@@ -1494,12 +1423,11 @@
       }
     },
     {
-      "brand": "JLG",
+      "brand": "Jlg",
       "model": "600AJ",
       "family": "plataforma-articulada",
-      "samples": 11,
+      "samples": 10,
       "catalogReferences": [
-        "gam:6752",
         "gomariz:BA948",
         "gomariz:BA931",
         "gomariz:BA950",
@@ -1540,10 +1468,9 @@
       "brand": "JLG",
       "model": "800AJ",
       "family": "plataforma-articulada",
-      "samples": 9,
+      "samples": 8,
       "catalogReferences": [
         "gam:6977",
-        "gam:6945",
         "gomariz:BA1517",
         "gomariz:BA497",
         "gomariz:BA1290",
@@ -1555,9 +1482,7 @@
       "stable": {
         "platformHeightM": 24.38,
         "lateralReachM": 15.8,
-        "liftingHeightM": 26,
         "loadCapacityKg": 230,
-        "gradeabilityPercent": 45,
         "energy": "diésel"
       }
     },
@@ -1583,11 +1508,10 @@
       "brand": "JLG",
       "model": "E300AJP",
       "family": "plataforma-articulada",
-      "samples": 12,
+      "samples": 11,
       "catalogReferences": [
         "gam:6650",
-        "gam:5730",
-        "gam:6998",
+        "gam:7070",
         "gomariz:BA1555",
         "gomariz:BA1554",
         "gomariz:BA611",
@@ -1601,7 +1525,6 @@
       "stable": {
         "platformHeightM": 9.14,
         "lateralReachM": 6.25,
-        "liftingHeightM": 11,
         "energy": "eléctrica"
       }
     },
@@ -2232,13 +2155,12 @@
       "family": "plataforma-articulada",
       "samples": 2,
       "catalogReferences": [
-        "gam:6979",
-        "gam:6985"
+        "gam:7014",
+        "gam:7062"
       ],
       "stable": {
         "liftingHeightM": 20,
-        "loadCapacityKg": 230,
-        "gradeabilityPercent": 40
+        "loadCapacityKg": 230
       }
     },
     {
@@ -2433,28 +2355,24 @@
       "family": "plataforma-articulada",
       "samples": 2,
       "catalogReferences": [
-        "gam:6901",
-        "gam:6912"
+        "gam:6730",
+        "gam:7060"
       ],
       "stable": {
         "liftingHeightM": 16,
-        "loadCapacityKg": 227,
-        "gradeabilityPercent": 40
+        "loadCapacityKg": 227
       }
     },
     {
       "brand": "SNORKEL",
       "model": "S3219E",
       "family": "plataforma-tijera",
-      "samples": 9,
+      "samples": 6,
       "catalogReferences": [
         "gam:6854",
-        "gam:6921",
         "gam:6778",
-        "gam:6779",
         "gam:6855",
         "gam:6856",
-        "gam:6859",
         "gam:6864",
         "gam:5979"
       ],
@@ -2542,34 +2460,6 @@
       }
     },
     {
-      "brand": "UNICARRIERS",
-      "model": "A1N1L18Q",
-      "family": "carretilla-elevadora",
-      "samples": 2,
-      "catalogReferences": [
-        "gam:6146",
-        "gam:6738"
-      ],
-      "stable": {
-        "liftingHeightM": 4.75,
-        "loadCapacityKg": 1800
-      }
-    },
-    {
-      "brand": "UNICARRIERS",
-      "model": "G1Q2L30Q",
-      "family": "carretilla-elevadora",
-      "samples": 2,
-      "catalogReferences": [
-        "gam:6649",
-        "gam:6865"
-      ],
-      "stable": {
-        "liftingHeightM": 4.75,
-        "loadCapacityKg": 3000
-      }
-    },
-    {
       "brand": "XCMG",
       "model": "XGA43K",
       "family": "plataforma-articulada",
@@ -2582,20 +2472,6 @@
         "liftingHeightM": 43,
         "loadCapacityKg": 460,
         "energy": "diésel"
-      }
-    },
-    {
-      "brand": "YALE",
-      "model": "ERP35VL",
-      "family": "carretilla-elevadora",
-      "samples": 2,
-      "catalogReferences": [
-        "gam:6835",
-        "gam:6858"
-      ],
-      "stable": {
-        "liftingHeightM": 4.1,
-        "loadCapacityKg": 3500
       }
     },
     {

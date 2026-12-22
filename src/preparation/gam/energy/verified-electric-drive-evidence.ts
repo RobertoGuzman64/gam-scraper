@@ -1,3 +1,4 @@
+import { matchesGamSourceUrl } from "../../../shared/gam-domain.js";
 import { createHash } from "node:crypto";
 import type { ProductRecord, SpecsMap } from "../../../contracts/catalog.js";
 import type { TechnicalRecoveryObservation } from "../../provenance/technical-recovery-observation.js";
@@ -27,10 +28,10 @@ export const recoverGamVerifiedElectricDriveSpec = (record: ProductRecord, obser
   const item = byReference.get(record.reference ?? "");
   if (!item || record.providerId !== "gam" || record.condition !== "Segunda mano" ||
     (record.categoryKey !== "elevacion" && record.categoryKey !== "manutencion") ||
-    record.url !== item.url || record.brand !== item.brand || record.model !== item.model ||
+    !matchesGamSourceUrl(record.url, item.url) || record.brand !== item.brand || record.model !== item.model ||
     source["Marca"] !== item.brand || source["Modelo"] !== item.model ||
     Object.keys(source).some((key) => /motor|motoriz|propulsi[oó]n|combustible/iu.test(key)) ||
-    sourceHash(record) !== item.sourceHash) return source;
+    sourceHash({ ...record, url: item.url }) !== item.sourceHash) return source;
   const recovered = { ...source, "Motorización": "Eléctrico" };
   const lead = record.longDescription?.slice(0, 240) ?? "";
   const explicitlyElectric = /\bel[eé]ctric[oa]s?\b/iu.test(lead) &&

@@ -35,7 +35,9 @@ const confirmedDescriptions = (record: ProductRecord): readonly string[] =>
 
 const mastNames: Readonly<Record<string, string>> = {
   "simple": "Simple",
+  "doble": "Dúplex",
   "duplex": "Dúplex",
+  "triple": "Tríplex",
   "triplex": "Tríplex",
   "cuadruplex": "Cuádruplex"
 };

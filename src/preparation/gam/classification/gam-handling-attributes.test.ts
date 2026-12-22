@@ -67,6 +67,8 @@ test("GAM manutención: carga nominal explícita, sin confundir alternativas", (
 test("GAM manutención: normaliza mástiles acreditados sin elegir entre configuraciones", () => {
   assert.equal(resolved(example("Carretilla elevadora HYSTER J3.0UTL", "Ficha", { "Tipo Mástil": "TRIPLEX" }), "Tipo de mástil"), "Tríplex");
   assert.equal(resolved(example("Carretilla elevadora HYSTER J3.0UTL", "Ficha", { "Tipo Mástil": "Duplex" }), "Tipo de mástil"), "Dúplex");
+  assert.equal(resolved(example("Carretilla elevadora HYSTER J3.0UTL", "Ficha", { "Tipo Mástil": "DOBLE" }), "Tipo de mástil"), "Dúplex");
+  assert.equal(resolved(example("Carretilla elevadora HYSTER J3.0UTL", "Ficha", { "Tipo Mástil": "TRIPLE" }), "Tipo de mástil"), "Tríplex");
   assert.equal(resolved(example("Carretilla elevadora HYSTER J3.0UTL", "La HYSTER J3.0UTL monta un mástil tríplex."), "Tipo de mástil"), "Tríplex");
   assert.equal(resolved(example("Carretilla elevadora HYSTER J3.0UTL", "La HYSTER J3.0UTL permite mástiles de 2 o 3 etapas, con hasta 6000 mm en configuración triplex."), "Tipo de mástil"), null);
   assert.equal(resolved(example("Carretilla elevadora HYSTER J3.0UTL", "Con distintas opciones de mástil dúplex o tríplex."), "Tipo de mástil"), null);

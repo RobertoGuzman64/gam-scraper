@@ -12,6 +12,7 @@ import { resolveCommercialCondition } from "./product/condition.js";
 import type { ImportCandidate, ImportCatalog } from "../commercial/legacy-export/contracts.js";
 import type { PreparedProduct } from "./contracts.js";
 import { captureTechnicalProvenance, recoveredUnitAttributeSpecs } from "./provenance/technical-provenance.js";
+import { recoverGamReviewedUnitDescriptionSpecs } from "./technical/evidence/reviewed-unit-description-claims.js";
 import { applyReconciledTechnicalSpecs } from "./technical/technical-specifications.js";
 import { captureSourceEditorialEvidence } from "./editorial/claims/source-editorial-evidence.js";
 import { reconcileSourceCategoryTitle, reconcileVerifiedSourceReviewClaims, reconcileVerifiedSourceFamily, reconcileVerifiedSourceFuel, reconcileVerifiedSourceIdentity, reconcileVerifiedManufacturerSourceLoad, reconcileInitialTechnicalEvidence, resolveSourceTechnicalSemanticRecord, reconcileTechnicalSourceForRecovery, reconcileTechnicalBeforeEditorial, reconcileTechnicalAfterEditorial, normalizePreparedTechnicalSpecs } from "./technical/preparation-technical-stages.js";
@@ -83,7 +84,11 @@ const prepare = (record: ProductRecord, catalog: ImportCatalog | null, observePr
   technicalProvenance.observe(limitedSpecs, handledSpecs,
     "src/preparation/shared/technical/reconciliation/handling-family-specifications.ts",
     { spec: "Capacidad de carga (kg)" });
-  const presentedSpecs = reconcileOriginalTechnicalPresentation(originalRecord, handledSpecs, (...observation) => {
+  const reviewedUnitSpecs = originalRecord.providerId === "gam" ?
+    recoverGamReviewedUnitDescriptionSpecs(originalRecord, handledSpecs) : handledSpecs;
+  technicalProvenance.observe(handledSpecs, reviewedUnitSpecs,
+    "src/preparation/technical/evidence/reviewed-unit-description-claims.ts", "longDescription");
+  const presentedSpecs = reconcileOriginalTechnicalPresentation(originalRecord, reviewedUnitSpecs, (...observation) => {
     technicalProvenance.observe(...observation);
     observePresentation?.(...observation);
   });

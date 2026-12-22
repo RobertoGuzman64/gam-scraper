@@ -1,3 +1,4 @@
+import { matchesGamSourceUrl } from "../../../shared/gam-domain.js";
 import { isGamHostname } from "../../../shared/gam-domain.js";
 import type { ProductRecord, SpecsMap } from "../../../contracts/catalog.js";
 import { fold } from "../../classification/attribute-utils.js";
@@ -58,7 +59,7 @@ export const presentGamVerifiedRestrictedCapacity = (record: ProductRecord, spec
     !record.shortDescription || !record.longDescription || !verifiedUrl(record)) return specs;
   const evidence = verified.find((item) => item.reference === record.reference && item.specPresentation);
   const presentation = evidence?.specPresentation;
-  if (!evidence || !presentation || record.url !== (evidence.listing ?? evidence.source) ||
+  if (!evidence || !presentation || !matchesGamSourceUrl(record.url, (evidence.listing ?? evidence.source)) ||
     compact(record.brand) !== compact(evidence.brand) ||
     compact(record.model) !== compact(evidence.model) ||
     compact(String(record.specs?.Marca ?? "")) !== compact(evidence.brand) ||

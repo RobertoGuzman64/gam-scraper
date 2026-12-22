@@ -1,3 +1,4 @@
+import { matchesGamSourceUrl } from "../../../../shared/gam-domain.js";
 import { createHash } from "node:crypto";
 import type { ProductRecord } from "../../../../contracts/catalog.js";
 import { containsEditorialIdentity } from "../../../editorial/identity/editorial-identity-match.js";
@@ -98,7 +99,7 @@ const replaceOnce = (value: string, replacements: readonly TextReplacement[]): s
 export const reconcileGamVerifiedSourceClaims = (record: ProductRecord): ProductRecord => {
   if (record.providerId !== "gam" || !record.brand || !record.model || !record.title ||
     !record.shortDescription || !record.longDescription || !record.specs) return record;
-  const evidence = verified.find((item) => item.reference === record.reference && item.url === record.url &&
+  const evidence = verified.find((item) => item.reference === record.reference && matchesGamSourceUrl(record.url, item.url) &&
     item.brand === record.brand && item.model === record.model && item.condition === record.condition &&
     item.categoryKey === record.categoryKey);
   if (!evidence || sourceHash(record) !== evidence.sourceHash ||

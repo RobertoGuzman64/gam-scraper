@@ -128,7 +128,9 @@ const describe = async (root: string, providerId: string, sha: string): Promise<
   const difference = differenceBetween(previous, sha, old, candidate.products);
   const approval: unknown = JSON.parse(await readFile(join(dirname(candidate.path), "accreditation.json"), "utf8"));
   const withoutOriginal = evaluateIndividualPublicationDifference(providerId, difference, old, candidate.products, approval);
-  const needsOriginal = difference.removedSpecifications.length > 0 && !withoutOriginal.accepted;
+  const needsOriginal = !withoutOriginal.accepted &&
+    (difference.removedSpecifications.length > 0 || providerId === "gam" &&
+      (difference.changedSources.length > 0 || difference.removed.length > 0));
   const originalDirectory = join(root, "catalogs", "providers", providerId, "original");
   const originalAvailable = needsOriginal && await lstat(originalDirectory).then(() => true, (error: unknown) => {
     if (missing(error)) return false;

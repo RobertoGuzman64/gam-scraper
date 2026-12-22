@@ -1,3 +1,4 @@
+import { matchesGamSourceUrl } from "../../../../shared/gam-domain.js";
 import { createHash } from "node:crypto";
 import type { ProductRecord } from "../../../../contracts/catalog.js";
 import type { findSerialNumberCollisions } from "../../../../catalog/identity-conflicts.js";
@@ -22,7 +23,7 @@ const accreditedSnapshots: Readonly<Record<"6835" | "6858", readonly { readonly 
 
 const originalYale = (record: ProductRecord, reference: "6835" | "6858", specsHash: string): boolean =>
   record.providerId === "gam" && record.reference === reference &&
-  record.url === `https://online.gamrentals.com/es/carretillas-elevadoras-electricas-segunda-mano/${reference}-2019-yale-erp35vl` &&
+  matchesGamSourceUrl(record.url, `https://online.gamrentals.com/es/carretillas-elevadoras-electricas-segunda-mano/${reference}-2019-yale-erp35vl`) &&
   record.categoryKey === "manutencion" && record.condition === "Segunda mano" &&
   accreditedSnapshots[reference].some((snapshot) => record.externalReference === snapshot.stock &&
     digest(JSON.stringify(record.images)) === snapshot.imagesHash) &&

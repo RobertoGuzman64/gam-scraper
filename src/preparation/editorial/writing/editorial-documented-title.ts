@@ -10,7 +10,7 @@ import { containsEditorialBrandModel, containsEditorialIdentity } from "../ident
 import { containsEditorialSourceSlugModel } from "../source/editorial-source-url.js";
 import { findBrandTypo } from "../../../catalog/normalization/technical-title-identity.js";
 import { verifiedEditorialLiteralUnitPair, verifiedEditorialUnitPair } from "../identity/editorial-unit-provenance.js";
-import { editorialSourceDigest, loadEditorialKnowledge } from "../../../infrastructure/filesystem/editorial-knowledge.js";
+import { editorialSourceDigest, editorialLegacyGamSource, loadEditorialKnowledge } from "../../../infrastructure/filesystem/editorial-knowledge.js";
 import { editorialIdentityKey, selectIdentityOverrideKnowledge } from "../core/editorial-knowledge.js";
 import { resolveEditorialUnitIdentity } from "../core/knowledge-editorial.js";
 import type { EditorialKnowledge, EditorialVerifiedModelRule } from "../core/editorial-knowledge.js";
@@ -194,7 +194,7 @@ const documentedElectricMobilityTitle = (
     }));
   const originalMatching = matches(originalTexts, false);
   const identity = originalMatching.length === 0 ? resolveEditorialUnitIdentity(record) : null;
-  const signed = identity ? selectIdentityOverrideKnowledge(identity, knowledge, editorialSourceDigest(record)) : null;
+  const signed = identity ? selectIdentityOverrideKnowledge(identity, knowledge, editorialSourceDigest(record), editorialLegacyGamSource(record)) : null;
   const signedTexts = signed?.short && signed.general ? [fold(signed.short), fold(signed.general)] : null;
   const texts = originalMatching.length === 0 && signedTexts ? signedTexts : originalTexts;
   const matching = texts === originalTexts ? originalMatching : matches(texts, true);

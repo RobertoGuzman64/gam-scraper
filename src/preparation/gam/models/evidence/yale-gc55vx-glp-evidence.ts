@@ -1,3 +1,4 @@
+import { matchesGamSourceUrl } from "../../../../shared/gam-domain.js";
 import { createHash } from "node:crypto";
 import type { ProductRecord } from "../../../../contracts/catalog.js";
 
@@ -18,7 +19,7 @@ const digest = (value: string): string => createHash("sha256").update(value).dig
 const identified = (record: ProductRecord): boolean =>
   record.providerId === "gam" && record.reference === evidence.reference &&
   record.categoryKey === "carretillas-nuevas" && record.condition === "Nuevo" &&
-  record.url === evidence.sourceUrl && record.externalReference === evidence.model &&
+  matchesGamSourceUrl(record.url, evidence.sourceUrl) && record.externalReference === evidence.model &&
   record.brand === "YALE" && record.model === evidence.model &&
   record.specs?.["Marca"] === "YALE" && record.specs?.["Modelo"] === evidence.model &&
   record.specs?.["Tipo motor"] === "Kubota 3.8L LPG" &&
@@ -44,7 +45,7 @@ export const reconcileGamVerifiedYaleGc55vxGlp = (record: ProductRecord): Produc
 export const isGamVerifiedYaleGc55vxGlp = (record: ProductRecord): boolean => {
   return record.providerId === "gam" && record.reference === evidence.reference &&
     record.categoryKey === "carretillas-nuevas" && record.condition === "Nuevo" &&
-    record.url === evidence.sourceUrl && record.externalReference === evidence.model &&
+    matchesGamSourceUrl(record.url, evidence.sourceUrl) && record.externalReference === evidence.model &&
     record.brand === "YALE" && record.model === evidence.model &&
     record.title === correctedTitle && record.shortDescription !== null &&
     record.longDescription !== null &&
