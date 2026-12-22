@@ -14,7 +14,7 @@ type DocumentedGamUnit = {
 
 const documentedUnits: Readonly<Record<string, DocumentedGamUnit>> = {
   "211": {
-    "fingerprint": "bae1ad7f23d736489f4b61e312a8d1afc09097bc8744ae9bc0dd275307ea11c5",
+    "fingerprint": "b2836818c3f636d12aefe1cae90dbb0108df08203655efb4a78c8250cf7a4913",
     "brand": "LOGITRANS",
     "model": "ELFRA/SELFRA",
     "categoryKey": "otros-nuevos",
@@ -26,7 +26,7 @@ const documentedUnits: Readonly<Record<string, DocumentedGamUnit>> = {
     }
   },
   "212": {
-    "fingerprint": "55c825f7c9d73a3141b5c3924ada4cb71272d05639898a2727ed9de26258e0c4",
+    "fingerprint": "e59607768ea700d0ceb4a25cc934a615e4b78b0eed3e1994dc7746fe794ac0aa",
     "brand": "LOGITRANS",
     "model": "ELFR/SELFR",
     "categoryKey": "otros-nuevos",
@@ -51,7 +51,7 @@ const documentedUnits: Readonly<Record<string, DocumentedGamUnit>> = {
     }
   },
   "218": {
-    "fingerprint": "b0a0d0bd844945f861d56d063aec07bbe6697ce245e9fa30069739fbb38d29d0",
+    "fingerprint": "ab41f11c03d85128a70c435b44ec13a3c8300d4929306933c294d1b89ace5f76",
     "brand": "LOGITRANS",
     "model": "Logiflex M",
     "categoryKey": "apiladores-nuevos",
@@ -63,7 +63,7 @@ const documentedUnits: Readonly<Record<string, DocumentedGamUnit>> = {
     }
   },
   "219": {
-    "fingerprint": "938ace9090c7d4b587e7a1dabb72c45e922901fe73c18aa68ff4a448938fe3ab",
+    "fingerprint": "7b25363e6d2bc0c9fc352bbfd77828b6d8fffdf121f0bccdb58c5b898779b25c",
     "brand": "LOGITRANS",
     "model": "Logiflex MS",
     "categoryKey": "apiladores-nuevos",
@@ -75,7 +75,7 @@ const documentedUnits: Readonly<Record<string, DocumentedGamUnit>> = {
     }
   },
   "235": {
-    "fingerprint": "f5f612fe626c665fce38eaa0481fecdc5e6469848207dccb8a3b834cec72c11e",
+    "fingerprint": "25e513603b77717dd4d2eed5cdc098fd2dce4757540f755f54e4f4c7d7b950c6",
     "brand": "LOGITRANS",
     "model": "Panther",
     "categoryKey": "marcas-nuevas",
@@ -87,7 +87,7 @@ const documentedUnits: Readonly<Record<string, DocumentedGamUnit>> = {
     }
   },
   "237": {
-    "fingerprint": "39da611d0a7f5a59f4805338e3c1c5b293c11200d1f87ef38721118955365d1b",
+    "fingerprint": "a6bc248ebe267636c389795968267cb53f8da60fc427bea457cd75594a7d7883",
     "brand": "LOGITRANS",
     "model": "Panther Flex",
     "categoryKey": "marcas-nuevas",
@@ -99,7 +99,7 @@ const documentedUnits: Readonly<Record<string, DocumentedGamUnit>> = {
     }
   },
   "239": {
-    "fingerprint": "2a57c02242c6d919cb0d127d95794000d7874a3452ae648e7c5232bae894e656",
+    "fingerprint": "0061c74fc042246d5a25a0cb0bbd0fe6b87e20525ea368dd2afc5aab6367240a",
     "brand": "LOGITRANS",
     "model": "LogiQ 200/300",
     "categoryKey": "marcas-nuevas",
@@ -123,7 +123,7 @@ const documentedUnits: Readonly<Record<string, DocumentedGamUnit>> = {
     }
   },
   "242": {
-    "fingerprint": "8594271eabdbf2f5df0d77b45006513f2a6b038faca79491d89eea6a9d521759",
+    "fingerprint": "fdaf3c067f6754c1a4891a76a8c989073f094001c6bedc2666e80813666639ea",
     "brand": "LOGITRANS",
     "model": "Panther Inox Plus",
     "categoryKey": "marcas-nuevas",
@@ -135,7 +135,7 @@ const documentedUnits: Readonly<Record<string, DocumentedGamUnit>> = {
     }
   },
   "243": {
-    "fingerprint": "c5a1366f2f790b83b050b2c0467d122f5f225e53f10e8bdd67df8d250b612288",
+    "fingerprint": "56b66df068fa6a9e6386dda9e4097442142fed8ec5403e6f043d7b3ce5b96c67",
     "brand": "LOGITRANS",
     "model": "HLI",
     "categoryKey": "marcas-nuevas",
@@ -147,7 +147,7 @@ const documentedUnits: Readonly<Record<string, DocumentedGamUnit>> = {
     }
   },
   "244": {
-    "fingerprint": "065c2dde0afc02407e2c76d0f647bf5a66f39b0064077e364cde7db67c335ca1",
+    "fingerprint": "e6f5d4c9e36cb3b493d0654c151b1a9830f209a4de63a64eb9ac84c5cf40ba82",
     "brand": "LOGITRANS",
     "model": "HLI Plus",
     "categoryKey": "marcas-nuevas",
@@ -159,7 +159,7 @@ const documentedUnits: Readonly<Record<string, DocumentedGamUnit>> = {
     }
   },
   "297": {
-    "fingerprint": "f90ecc189cd7144673888a2252d4ef3cb76cb48727af6dd16dadd91e99e7a23f",
+    "fingerprint": "bfb50593f042d8d653fc8c45ef36079f4d75e8c7ac187891910e219181566d19",
     "brand": "TECNA",
     "model": "E-Frame Simple",
     "categoryKey": "marcas-nuevas",
@@ -171,7 +171,7 @@ const documentedUnits: Readonly<Record<string, DocumentedGamUnit>> = {
     }
   },
   "298": {
-    "fingerprint": "e65904c7c176c731f06180a7fc2e693a6ea8539afcdbaf91e874b0e05775ab19",
+    "fingerprint": "ef65b185e615fcb20da387a59229622ecaacc78f7ca430e384cc33972367a265",
     "brand": "TECNA",
     "model": "E-Frame Doble",
     "categoryKey": "marcas-nuevas",
@@ -183,7 +183,7 @@ const documentedUnits: Readonly<Record<string, DocumentedGamUnit>> = {
     }
   },
   "299": {
-    "fingerprint": "056753b979bc407bb70bbb21d2478563abec3347d174c314323c890da00cd56b",
+    "fingerprint": "a87b06d501c755a79972a9113b515ecf58ddfe56340f3dc28de6fd110f19f9a6",
     "brand": "TECNA",
     "model": "R-Portal",
     "categoryKey": "marcas-nuevas",
@@ -195,7 +195,7 @@ const documentedUnits: Readonly<Record<string, DocumentedGamUnit>> = {
     }
   },
   "4814": {
-    "fingerprint": "e61100a9b22678dba4d6fd06589b3890434035bab58d215f3cc8269b83d1c8c3",
+    "fingerprint": "5a3a7cbe9b43ff651ea4303e83f5131905afec1d1f3dd3e017607061a457bbd3",
     "brand": "XCMG",
     "model": "XT3207KH",
     "categoryKey": "otros-nuevos",
@@ -206,7 +206,7 @@ const documentedUnits: Readonly<Record<string, DocumentedGamUnit>> = {
     }
   },
   "4817": {
-    "fingerprint": "7ce19a79ae5990924b2336fd365173d11be6ffa7cb2af1927780729fa8ba4571",
+    "fingerprint": "2a48c87df954a18eb819a558d3408aebd2c853eafcd2e79631a40e9b689ff8f4",
     "brand": "XCMG",
     "model": "XT4014KH",
     "categoryKey": "otros-nuevos",
@@ -217,7 +217,7 @@ const documentedUnits: Readonly<Record<string, DocumentedGamUnit>> = {
     }
   },
   "4819": {
-    "fingerprint": "6bc72ac2114c6e3625d2992845eb940889745399ed0f8031a4f8acd74cd1d10f",
+    "fingerprint": "5048e45c9acfce3ca5fa5ee120e6508d4461ec82d02c023190b397ee9d4287ff",
     "brand": "XCMG",
     "model": "XT4018KH",
     "categoryKey": "otros-nuevos",
@@ -228,7 +228,7 @@ const documentedUnits: Readonly<Record<string, DocumentedGamUnit>> = {
     }
   },
   "4031": {
-    "fingerprint": "b60c7933534224da0212754ec79f2c0cc72d053e112653b4817ae8612c0b9b6e",
+    "fingerprint": "c0207013b35a74be95e32057b16398ba23bb98d9b6b1b99fae24311913043a95",
     "brand": "Tennant",
     "model": "BCS S20 Batería",
     "categoryKey": "limpieza-barredoras",
@@ -239,7 +239,7 @@ const documentedUnits: Readonly<Record<string, DocumentedGamUnit>> = {
     }
   },
   "4040": {
-    "fingerprint": "7fcf133cc83c16fcc8fc39680a60e2c86cf7ec2aaf2c44298c54534eef9e3ac9",
+    "fingerprint": "7d5ac3789aedc2322c126dd825922e594a16ff33aaf0dc4aaea352c44eff8709",
     "brand": "Tennant",
     "model": "APL V-WD-72",
     "categoryKey": "marcas-nuevas",

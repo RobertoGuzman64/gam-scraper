@@ -15,7 +15,7 @@ type DocumentedLogitransUnit = {
 
 const documentedUnits: Readonly<Record<string, DocumentedLogitransUnit>> = {
   "220": {
-    "fingerprint": "4576fcc1e91dc5301b0bd261bd13ef3884adde88dd8e10abe765d4c7f53a7bc5",
+    "fingerprint": "f720c0bf147da82b6db05163a42d8229c53333cb78a39420a51caa53a1931e05",
     "brand": "LOGITRANS",
     "model": "Logiflex SE",
     "categoryKey": "apiladores-nuevos",
@@ -26,7 +26,7 @@ const documentedUnits: Readonly<Record<string, DocumentedLogitransUnit>> = {
     }
   },
   "221": {
-    "fingerprint": "0b74a37842c2796079797effe51da0a87187f8668d623f6ef7ff39444644370f",
+    "fingerprint": "802b474ccd5ad0f2762a10fc578e546b28e50f77ccf285d95a6c3e9bef75ccc0",
     "brand": "LOGITRANS",
     "model": "Logiflex SE-ARTICULADAS",
     "categoryKey": "apiladores-nuevos",
@@ -37,7 +37,7 @@ const documentedUnits: Readonly<Record<string, DocumentedLogitransUnit>> = {
     }
   },
   "222": {
-    "fingerprint": "75cff4300aab35a801cf11c401af6df9c1a76112b4f10cf3b4d1223b48e74dc2",
+    "fingerprint": "40b6ca7efc60c07b22526f5709049b82e0e20886827b815019d772ae2c015293",
     "brand": "LOGITRANS",
     "model": "Self Maxi",
     "categoryKey": "apiladores-nuevos",
@@ -48,7 +48,7 @@ const documentedUnits: Readonly<Record<string, DocumentedLogitransUnit>> = {
     }
   },
   "223": {
-    "fingerprint": "f7668841225a6064808a3f86d6b600a095c7ba8c013261c31b39649015958180",
+    "fingerprint": "5e42ffeea2180fa7d1ed3738935f8eaaa73df1ce804e8f498e367f89fd5a483d",
     "brand": "LOGITRANS",
     "model": "Self Maxi S",
     "categoryKey": "apiladores-nuevos",
@@ -59,7 +59,7 @@ const documentedUnits: Readonly<Record<string, DocumentedLogitransUnit>> = {
     }
   },
   "224": {
-    "fingerprint": "00acedeaa9328c8f2254c2133d99b5ce94a042df2d5d4d00ade04cf713bfe34e",
+    "fingerprint": "f74d4193d80af50ad243cc420e88afe8a52936707c6cdbc5782e7ad9fadfa64b",
     "brand": "LOGITRANS",
     "model": "Self Mini",
     "categoryKey": "apiladores-nuevos",
@@ -70,7 +70,7 @@ const documentedUnits: Readonly<Record<string, DocumentedLogitransUnit>> = {
     }
   },
   "225": {
-    "fingerprint": "f9ce10116ec305ef1d376325bb9e1906e99c6d82ba0f68095ec3fe0ab14c6ebf",
+    "fingerprint": "b032fbc2a12965b479659be57879556a1cb47f6bad6bffd33ec2f035985cb511",
     "brand": "LOGITRANS",
     "model": "Self Mini S",
     "categoryKey": "apiladores-nuevos",
@@ -81,7 +81,7 @@ const documentedUnits: Readonly<Record<string, DocumentedLogitransUnit>> = {
     }
   },
   "226": {
-    "fingerprint": "f849042aa15e1d4bab49e6d857df3aabf9801b0dae54ce5a27ba12c26729954b",
+    "fingerprint": "c3c8e0d548f5345bed3c2edf8f606df0ee4ff5c1e3cab245c528ad750d2ad44d",
     "brand": "LOGITRANS",
     "model": "HSI HSSI",
     "categoryKey": "apiladores-nuevos",
@@ -93,7 +93,7 @@ const documentedUnits: Readonly<Record<string, DocumentedLogitransUnit>> = {
     }
   },
   "227": {
-    "fingerprint": "bb01cd50fdbd22f4760cba264b7d1e59314f7b426ca85e815bfd6ae2e4c736f0",
+    "fingerprint": "4661df6e6b061ba8b5bddd7a45acfa26edc9caa03260672ea8a0bb40c92339c0",
     "brand": "LOGITRANS",
     "model": "EHSI",
     "categoryKey": "apiladores-nuevos",
@@ -105,7 +105,7 @@ const documentedUnits: Readonly<Record<string, DocumentedLogitransUnit>> = {
     }
   },
   "228": {
-    "fingerprint": "aa2e96d5eddb6717a32f8e8de939195794dc4664c1177b8db3fcc3c2b4ae44aa",
+    "fingerprint": "b0d8fc7acd9fcba17b8b9fa58f72fbdb663510593b79613fdf02d0521645a924",
     "brand": "LOGITRANS",
     "model": "EHSS",
     "categoryKey": "apiladores-nuevos",
@@ -129,7 +129,7 @@ const documentedUnits: Readonly<Record<string, DocumentedLogitransUnit>> = {
     }
   },
   "230": {
-    "fingerprint": "504690685890e5b756184fe8f9c74f3ff070abbb594a5ac2bb321d6efcc0577c",
+    "fingerprint": "b8f0a9641b12f12e46ea59a40b69832a57b5f5ccec2d71de74f0261f07ce6a79",
     "brand": "LOGITRANS",
     "model": "EHL",
     "categoryKey": "marcas-nuevas",
@@ -140,7 +140,7 @@ const documentedUnits: Readonly<Record<string, DocumentedLogitransUnit>> = {
     }
   },
   "231": {
-    "fingerprint": "600213e6aeead70cbffe7bf9633985b5694759b93f1618c31fa1cb110d0db81c",
+    "fingerprint": "2ad4f39f7b770a8abbf260d1c2cd80cd8818d67e1623934b06c6925d86eb448f",
     "brand": "LOGITRANS",
     "model": "Logitilt LT",
     "categoryKey": "marcas-nuevas",
@@ -151,7 +151,7 @@ const documentedUnits: Readonly<Record<string, DocumentedLogitransUnit>> = {
     }
   },
   "232": {
-    "fingerprint": "d3115431daa7f6318e037fef8ec34c7e2146990aaf741d5ea45fe7eea00f5cf0",
+    "fingerprint": "a3f99eecb17b4a5457bc1244a02efe1d87fad4f0838aca4f77b0c0749b4fbf51",
     "brand": "LOGITRANS",
     "model": "Logitilt LTS",
     "categoryKey": "marcas-nuevas",
@@ -162,7 +162,7 @@ const documentedUnits: Readonly<Record<string, DocumentedLogitransUnit>> = {
     }
   },
   "233": {
-    "fingerprint": "c11439addcf34066a7f29010ff319df39d32c6b715893f69769602032db73547",
+    "fingerprint": "a9e9efc20470513d52fe356091fb910370950e15fcc9e2fa5ba8ec123e489494",
     "brand": "LOGITRANS",
     "model": "Panther Maxi",
     "categoryKey": "marcas-nuevas",
@@ -173,7 +173,7 @@ const documentedUnits: Readonly<Record<string, DocumentedLogitransUnit>> = {
     }
   },
   "234": {
-    "fingerprint": "fd117daafee5d86d419668f13a61da2f36e0e293251296f49d9cb1b803db9016",
+    "fingerprint": "fe294bbab309b0dd09efd672f96cfdde4f1e6050355a1f57b12d12e484ec6d94",
     "brand": "LOGITRANS",
     "model": "Mover",
     "categoryKey": "marcas-nuevas",
@@ -184,7 +184,7 @@ const documentedUnits: Readonly<Record<string, DocumentedLogitransUnit>> = {
     }
   },
   "236": {
-    "fingerprint": "0fc9eb5fea1523366d7da8394f9462c01bc99c6236ccfe0106711a8a0eec8810",
+    "fingerprint": "115d871d0a7d5c8487daefc373e1ef03b5d7206cfdf4f27f1adc918712432fd6",
     "brand": "LOGITRANS",
     "model": "Panther Silent",
     "categoryKey": "marcas-nuevas",
@@ -196,7 +196,7 @@ const documentedUnits: Readonly<Record<string, DocumentedLogitransUnit>> = {
     }
   },
   "238": {
-    "fingerprint": "36529e79eaf0bc343c99c3dc2bf2421dcc6032272775f4953134be93ec3f9bce",
+    "fingerprint": "801521eb780b21b7af03def364f9785e349428897ee35382bee813f3eb14b1ff",
     "brand": "LOGITRANS",
     "model": "WSP 2200",
     "categoryKey": "marcas-nuevas",
@@ -208,7 +208,7 @@ const documentedUnits: Readonly<Record<string, DocumentedLogitransUnit>> = {
     }
   },
   "240": {
-    "fingerprint": "dbce9f73a817f7345e0741b85d21e175e56bb7ae46598f5b11969f7acd7a2d48",
+    "fingerprint": "105b8d423ea538ec88215c1b4c708df11a63e75f42209cf4931fc65e2db954f5",
     "brand": "LOGITRANS",
     "model": "Logitilt LTI",
     "categoryKey": "marcas-nuevas",
@@ -219,7 +219,7 @@ const documentedUnits: Readonly<Record<string, DocumentedLogitransUnit>> = {
     }
   },
   "245": {
-    "fingerprint": "3ec38ac8bfcb6119f35cdd9f2c8dad97e7bd3c3cbb1a52729a3e5ac354306df3",
+    "fingerprint": "d4c86325a1f2ed6e146367cae8685126c3da4abdb8be964ea564068d99119efa",
     "brand": "LOGITRANS",
     "model": "EHLI",
     "categoryKey": "marcas-nuevas",
@@ -230,7 +230,7 @@ const documentedUnits: Readonly<Record<string, DocumentedLogitransUnit>> = {
     }
   },
   "246": {
-    "fingerprint": "3e77ce50643a8da7c74e95bc34da5552736844225876d9d6955b9052615b3c2e",
+    "fingerprint": "93c962dc5b9091668f8bc50a6d351c0309118025354e9367f51dbfa709d82305",
     "brand": "LOGITRANS",
     "model": "EHLI Plus",
     "categoryKey": "marcas-nuevas",

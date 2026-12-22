@@ -14,7 +14,7 @@ type DocumentedUnit = {
 
 const documentedUnits: Readonly<Record<string, DocumentedUnit>> = {
   "4029": {
-    "fingerprint": "286527207f66b9e61e5e5ce865cd14d3b6c24f201117c9084df69edf3d382e64",
+    "fingerprint": "b22bd25dcc50956c9a805c52cf588effa8182e69cb43ce27013e03e36cb81199",
     "brand": "Tennant",
     "model": "BCS S16H Descarga alto",
     "categoryKey": "limpieza-barredoras",
@@ -27,7 +27,7 @@ const documentedUnits: Readonly<Record<string, DocumentedUnit>> = {
     }
   },
   "3034": {
-    "fingerprint": "00c396477a25ce104b130f15a4483bd16d65d9bc93ff33e05ee01b507a0f226a",
+    "fingerprint": "d28725c8e266102a7e0e3abfd00a4327714aee6c7809af23ca982cc15cb3e1a8",
     "brand": "YALE",
     "model": "PLHP25",
     "categoryKey": "marcas-nuevas",
@@ -39,7 +39,7 @@ const documentedUnits: Readonly<Record<string, DocumentedUnit>> = {
     }
   },
   "171": {
-    "fingerprint": "46d7af40b8aac37b4822fa9b956f0cd7b7cbadc076a04041d52e4023301dd902",
+    "fingerprint": "82b17db486c1984ff8479e84c8f14af6c7afdc9078701486e0655915d16ff96e",
     "brand": null,
     "model": "T16",
     "categoryKey": "limpieza-fregadoras",
@@ -51,7 +51,7 @@ const documentedUnits: Readonly<Record<string, DocumentedUnit>> = {
     }
   },
   "4683": {
-    "fingerprint": "a522ec6b5bc4a4e5c508ca62c955e7f7d40da17f8f53024a68f76b0470aba9cd",
+    "fingerprint": "c9b2bb616eb4c196514091d592a6b5c516f75cd50e3a6c1c11b5f516cce5dc5a",
     "brand": "HELI",
     "model": "CPQYD25-RC1H",
     "categoryKey": "carretillas-nuevas",
@@ -63,7 +63,7 @@ const documentedUnits: Readonly<Record<string, DocumentedUnit>> = {
     }
   },
   "4691": {
-    "fingerprint": "0ce0f8fb917f006982789ba45795f163eddee02708bd84bf8123675f9f194bc5",
+    "fingerprint": "a5441782db6b322d1189e36185adb1ee464398a72656e96fa1be7e0aafecfed8",
     "brand": "HELI",
     "model": "CPQYD30-RC1H",
     "categoryKey": "carretillas-nuevas",
@@ -75,7 +75,7 @@ const documentedUnits: Readonly<Record<string, DocumentedUnit>> = {
     }
   },
   "6186": {
-    "fingerprint": "baa69c66efadb62f48d9ee5fd428deb55833966c8cd974f9460167f6a7ea8307",
+    "fingerprint": "cf6047d730f3b4b24f4e93c2a409adaf00646588168d526617a09783e069a5fb",
     "brand": null,
     "model": null,
     "categoryKey": "elevacion-nueva",
@@ -87,7 +87,7 @@ const documentedUnits: Readonly<Record<string, DocumentedUnit>> = {
     }
   },
   "6187": {
-    "fingerprint": "e947e7f6b63176b2540ed597015f8c21fba6a27e59d7a81951aaf2c1d678880e",
+    "fingerprint": "2334916d57a27311e9c3741743df031641858d31f8bf497893c346f6d26998d4",
     "brand": null,
     "model": null,
     "categoryKey": "elevacion-nueva",
@@ -99,7 +99,7 @@ const documentedUnits: Readonly<Record<string, DocumentedUnit>> = {
     }
   },
   "6191": {
-    "fingerprint": "23a9a4d8bb6257c94b3d50495da21238ccd6a04bb640da992075eecce7af59c2",
+    "fingerprint": "07c01c8b4b181c3a351f4ba7a99cf290e54897fe99714e207cc5ce36ac239d21",
     "brand": null,
     "model": null,
     "categoryKey": "elevacion-nueva",
@@ -111,7 +111,7 @@ const documentedUnits: Readonly<Record<string, DocumentedUnit>> = {
     }
   },
   "6192": {
-    "fingerprint": "657a9c0c6749eb7a0f4ef8471fc184fd2c6bccc1e1e45111d0cf46be86d57707",
+    "fingerprint": "534531faec29fb27ad8f97f3f0f9a89b4836bfb2ab98828854675e81b0e827af",
     "brand": null,
     "model": null,
     "categoryKey": "elevacion-nueva",
@@ -135,7 +135,7 @@ const documentedUnits: Readonly<Record<string, DocumentedUnit>> = {
     }
   },
   "2365": {
-    "fingerprint": "35d34f6a5e07cb6f848b2696b6edc9c92b5f7b998a9d01849ac74499d163d908",
+    "fingerprint": "853af60e5dddbb17e5432fffb3dbf3344bb2be97fed086f856dd567fa4c210f2",
     "brand": "BRAVI",
     "model": "SOLO GYPS",
     "categoryKey": "marcas-nuevas",

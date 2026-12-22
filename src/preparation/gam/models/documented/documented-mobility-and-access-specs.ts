@@ -68,7 +68,7 @@ const documentedUnits: Readonly<Record<string, DocumentedUnit>> = {
     }
   },
   "6358": {
-    "fingerprint": "d378b17b3a8d1d76d2fc3cae6a67d1838ccde6e6917e96f543ade491192ebcea",
+    "fingerprint": "0db9a728474965e8d66d46f5649f80b7b39539df9fe84a21b33b09dc16fc537b",
     "brand": "KNOTT",
     "model": "KRV20",
     "categoryKey": "otros",
@@ -80,7 +80,7 @@ const documentedUnits: Readonly<Record<string, DocumentedUnit>> = {
     }
   },
   "6367": {
-    "fingerprint": "9e517d22804bdd2d802268a49440a9c222541323124dfbc069fcfa33e546f8d1",
+    "fingerprint": "d8d5109ec1a599eeefd2d462667b8d3a12e4f7f820b79c54822ba9676b053d0d",
     "brand": "KNOTT",
     "model": "KRV20",
     "categoryKey": "otros",
@@ -92,7 +92,7 @@ const documentedUnits: Readonly<Record<string, DocumentedUnit>> = {
     }
   },
   "2737": {
-    "fingerprint": "c859bf1bd183a4acefa7de0499ed823d03ffc8b7064d430a19b6f099a907d8ef",
+    "fingerprint": "2313ab95c6db34e762b07806dc0985caca75133335abd07845f618ccfd19b002",
     "brand": null,
     "model": "6K 36V BR",
     "categoryKey": "marcas-nuevas",
@@ -105,7 +105,7 @@ const documentedUnits: Readonly<Record<string, DocumentedUnit>> = {
     }
   },
   "6688": {
-    "fingerprint": "9cb17123489cd9f7cef0250e6102f0187fa9ac2e616f1a91bc543effab32df49",
+    "fingerprint": "21d42aceeaffbb043dcbd76c69a4f357687e70412948548232f0f10d0f24805c",
     "brand": null,
     "model": "SPIDE JUNIOR",
     "categoryKey": "movilidad",
@@ -120,7 +120,7 @@ const documentedUnits: Readonly<Record<string, DocumentedUnit>> = {
     }
   },
   "6689": {
-    "fingerprint": "c42da846c3aa5b34218af6f2de199b5b005905835d6bca99078d522d3538beb1",
+    "fingerprint": "55a739dcbe903a3dd345d35b40acc0546d3073c9f8eed9c5397d4a3bcd871bc9",
     "brand": null,
     "model": "6 CABRIO 80 2",
     "categoryKey": "movilidad",
@@ -133,7 +133,7 @@ const documentedUnits: Readonly<Record<string, DocumentedUnit>> = {
     }
   },
   "6690": {
-    "fingerprint": "1a1a14cb5b3f2a19f9ad0ef4b888263cfe14ae3845752ce51730ccc3d59d6ecb",
+    "fingerprint": "653e337fbefc3ac531e2c52e5e595b74c3577468739f273fb34dbb1e06f5ff42",
     "brand": null,
     "model": "304 S CABRIOLET",
     "categoryKey": "movilidad",
@@ -170,7 +170,7 @@ const documentedUnits: Readonly<Record<string, DocumentedUnit>> = {
     }
   },
   "5918": {
-    "fingerprint": "2a76d69593e54d85889e18fa467a4f2c8cb1f89e44c2eeebcb109b81d8262b4a",
+    "fingerprint": "c7c0364580c30f3154e65cf154ab0f8e6ce06dec72fd8ddefdecd27a426343c6",
     "brand": "Paxster",
     "model": "Gen 2.2",
     "categoryKey": "maquinaria",
@@ -202,7 +202,7 @@ const documentedUnits: Readonly<Record<string, DocumentedUnit>> = {
     }
   },
   "5254": {
-    "fingerprint": "0115132aa28480abc9b0781fbf62ac5148888a43531436ba085b2533d538e763",
+    "fingerprint": "16156cb82efb8e0ab58305da83c92ade1eea3556e215c3bfc6491610c66b541b",
     "brand": "LAND ROVER",
     "model": "SANTANA",
     "categoryKey": "movilidad",

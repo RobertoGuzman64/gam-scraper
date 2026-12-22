@@ -37,7 +37,7 @@ const documentedUnits: Readonly<Record<string, DocumentedGamUnit>> = {
     }
   },
   "2266": {
-    "fingerprint": "f07d041db9a58ba557163b802586ad5475f27bea85d72d526deee8c668452281",
+    "fingerprint": "9b02b1852f378c3aaa52860e199723f3264b6dc9de9cc63e9ebff7df66705fcc",
     "brand": "YALE",
     "model": "MTC15",
     "categoryKey": "carretillas-nuevas",
@@ -57,7 +57,7 @@ const documentedUnits: Readonly<Record<string, DocumentedGamUnit>> = {
     }
   },
   "171": {
-    "fingerprint": "b45d5ea281220d5ff88e903884edf0fcf88ad73751329403a29b2a241c17c745",
+    "fingerprint": "82b17db486c1984ff8479e84c8f14af6c7afdc9078701486e0655915d16ff96e",
     "brand": null,
     "model": "T16",
     "categoryKey": "limpieza-fregadoras",
@@ -69,7 +69,7 @@ const documentedUnits: Readonly<Record<string, DocumentedGamUnit>> = {
     }
   },
   "4013": {
-    "fingerprint": "aec5f616a4b7d0ac6958b6d3c9d79c26c128b0a4259f60614bf7c34016cd95b9",
+    "fingerprint": "9434f01e55890931cc9bc2f70c6b1bcd3deb4477f18c3e919c6f218df4d84703",
     "brand": "Tennant",
     "model": "FCS T16 D",
     "categoryKey": "limpieza-fregadoras",
@@ -80,7 +80,7 @@ const documentedUnits: Readonly<Record<string, DocumentedGamUnit>> = {
     }
   },
   "4014": {
-    "fingerprint": "af793ce15ba48515040a1133465b4baf14d3a932b630c286da65b6b443139be9",
+    "fingerprint": "adfd8459b887ee1820c7f4a8fb7f5b635f5fef7501611905e72484111159922e",
     "brand": "Tennant",
     "model": "FCS T16 C",
     "categoryKey": "limpieza-fregadoras",
@@ -91,7 +91,7 @@ const documentedUnits: Readonly<Record<string, DocumentedGamUnit>> = {
     }
   },
   "4018": {
-    "fingerprint": "fd49b8f70cf0d20a7addc56c8ea504dd9c5b8dd83df155ba1d40ee8443ee368a",
+    "fingerprint": "5eb074c29d05b1c58e08a5dee71915007b2d2b0c602e7690f810fab66dd84c4b",
     "brand": "Tennant",
     "model": "T20",
     "categoryKey": "limpieza-fregadoras",
@@ -123,7 +123,7 @@ const documentedUnits: Readonly<Record<string, DocumentedGamUnit>> = {
     }
   },
   "4659": {
-    "fingerprint": "f719c232d4ca9bf5b5c235153f125c213ec92c4c35feb2d2b3c38d0fbef059e7",
+    "fingerprint": "0a21b1be39b142003d1d93a461afc135496936e583a16b5470ab3ac4b00c37bb",
     "brand": "CTE",
     "model": "TRACCESS 230",
     "categoryKey": "elevacion-nueva",
@@ -155,7 +155,7 @@ const documentedUnits: Readonly<Record<string, DocumentedGamUnit>> = {
     }
   },
   "6189": {
-    "fingerprint": "723d19f71ae2fe092fff6e6332d9d93a0ed93dd71f3bccc8a9f84f9d731d8f4f",
+    "fingerprint": "36eea30a5b5647ddd20a21b72cf8f2c628b7625667af0007c8a3e979551064f5",
     "brand": null,
     "model": null,
     "categoryKey": "elevacion-nueva",
@@ -165,7 +165,7 @@ const documentedUnits: Readonly<Record<string, DocumentedGamUnit>> = {
     }
   },
   "6190": {
-    "fingerprint": "4bc3edf9754ce4ce94c8ac0cf5d8b4d2a1183830f5ec42e00258c7c087affbee",
+    "fingerprint": "9151c7d4f0c74b2ed8c2459c7b4319e1d347ba4988c29385015065e4b1a087f5",
     "brand": null,
     "model": null,
     "categoryKey": "elevacion-nueva",
@@ -218,7 +218,7 @@ const documentedUnits: Readonly<Record<string, DocumentedGamUnit>> = {
     }
   },
   "73": {
-    "fingerprint": "d9a8b608bfaabfa722ec3f39d08f5c88a4aeda96ab7295f25474f9241447d176",
+    "fingerprint": "fc9ee1f34dbc24da6445c2319c861da20d514f029c93e6f1a2fb9d2880759d1d",
     "brand": "HYSTER",
     "model": "T8.0HS4",
     "categoryKey": "marcas-nuevas",
@@ -230,7 +230,7 @@ const documentedUnits: Readonly<Record<string, DocumentedGamUnit>> = {
     }
   },
   "214": {
-    "fingerprint": "ff4aa8e5be6bacf805780d11d8b4edfb41ab3ca9f5ae1cf0b5b2ab85898993d4",
+    "fingerprint": "b0b041574b7fc766546806f4a15b9f7efde23247c877bf639798b3561e29fb6b",
     "brand": "LOGITRANS",
     "model": "RR",
     "categoryKey": "otros-nuevos",
@@ -242,7 +242,7 @@ const documentedUnits: Readonly<Record<string, DocumentedGamUnit>> = {
     }
   },
   "215": {
-    "fingerprint": "241be568d741d877cdc3a6d0c6141d006d3dddb49a7b5313f39afbe4cc24d1ef",
+    "fingerprint": "7c738a1029ea5b906f6c8422492eedc4d4eb69ccadab5aa871ac714bdbdbb328",
     "brand": "LOGITRANS",
     "model": "RR S",
     "categoryKey": "otros-nuevos",
@@ -254,7 +254,7 @@ const documentedUnits: Readonly<Record<string, DocumentedGamUnit>> = {
     }
   },
   "216": {
-    "fingerprint": "35ff6d6e1cc70b477412e64f99cc0f3e0ed7301fa5ae35588d486fd24c307ba7",
+    "fingerprint": "edfaa91370f82da8710b48d4072e6492371eb80a38c6cffc0251a6d33ab73815",
     "brand": "LOGITRANS",
     "model": "RL 500",
     "categoryKey": "otros-nuevos",
@@ -266,7 +266,7 @@ const documentedUnits: Readonly<Record<string, DocumentedGamUnit>> = {
     }
   },
   "217": {
-    "fingerprint": "3614e12bf4b90ec5f92bdfff82333d852d5e42a1fbd0ab489fe76b9b3106bc1c",
+    "fingerprint": "75c46eb120ff4c4d0445f67f820faa9298e42f94bcf676fd212cee9b93efb799",
     "brand": "LOGITRANS",
     "model": "MDT",
     "categoryKey": "otros-nuevos",
